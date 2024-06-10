@@ -1,40 +1,49 @@
-# The memolab code consesion
+# # The memolab code consesion
 
-# import some libraries
-import numpy as np
-import pandas as pd
-import os
-import matplotlib.pyplot as plt
-import seaborn as sns
-import scipy
+# # import some libraries
+# import numpy as np
+# import pandas as pd
+# import os
+# import matplotlib.pyplot as plt
+# import seaborn as sns
+# import scipy
 
-## Define some functions
+# ## Define some functions
 
-def se(data): # standard error
-    return np.sqrt(np.var(data)/len(data))
+# def se(data): # standard error
+#     return np.sqrt(np.var(data)/len(data))
 
-def ci(data): # confidence interval
-    return se(data) * 1.96
+# def ci(data): # confidence interval
+#     return se(data) * 1.96
 
-## Create event boundary windows
-my_TR = 2.47
-nTime = 193
-# boundaries = pd.read_csv(r"/home/cdbrkr/data/Cam_CANN_preprocessed_Movie_watching_fMRI\EventsBYD.csv")
-boundaries = pd.read_csv(r"/home/cdbrkr/data/Cam_CANN_preprocessed_Movie_watching_fMRI/EventsBYD.csv")
+# ## Create event boundary windows
+# my_TR = 2.47
+# nTime = 193
+# # boundaries = pd.read_csv(r"/home/cdbrkr/data/Cam_CANN_preprocessed_Movie_watching_fMRI/EventsBYD.csv")
+# boundaries = pd.read_csv(r"/home/cdbrkr/data/Cam_CANN_preprocessed_Movie_watching_fMRI/EventsBYD.csv")
 
-boundaries['TR'] = boundaries['Events']/my_TR
-# window size
-window_TR = 2
+# boundaries['TR'] = boundaries['Events']/my_TR
+# # window size
+# window_TR = 2
 
-boundary_windows = np.array((0,nTime))
+# boundary_windows = np.array((0,nTime))
 
 
 ##### Tired of self | gpt conversion version #####
 # define sample to analyze (discovery or replication)
+# Libraries:
+import os
+import numpy as np
+import pandas as pd
+import seaborn as sns 
+import matplotlib.pyplot as plt
+
+from scipy import loadmat
+
+
 this_group = "Replication"
 print(this_group, 'sample')
 
-import numpy as np
 
 # define functions
 def se(x):
@@ -54,9 +63,6 @@ gray_colors = mcolors.LinearSegmentedColormap.from_list("gray_scale", ["gray90",
 heat_colors = mcolors.LinearSegmentedColormap.from_list("heat_scale", ["#009FFF", "white", "#ff5858"])
 blue_colors = mcolors.LinearSegmentedColormap.from_list("blue_scale", ["gray70", "gray90", "#56CCF2", "#2F80ED", "#0575E6"])
 
-import pandas as pd
-import numpy as np
-
 # create event boundary windows
 my_TR = 2.47
 nTime = 193  # total number of movie TRs
@@ -75,19 +81,19 @@ for b in range(len(boundaries)):
     max_point = int(boundaries['adjustedTR'].iloc[b] + window_TR)
     boundary_windows[min_point:max_point] = 1
 
-import pandas as pd
 
 # option to re-define nTime if we only want to analyze up to a certain point.
 # added to check the influence of the "gun shot" event toward the end of the movie (no change to results)
 # nTime = 162
 boundary_windows = boundary_windows[:nTime]
 
-print('Analyzing PMN connectivity over', nTime, 'TRs (', round(nTime * my_TR, 2), 'seconds ) of movie watching')
+# print('Analyzing PMN connectivity over', nTime, 'TRs (', round(nTime * my_TR, 2), 'seconds ) of movie watching')
 
-timeseries_file = '../submission-orig/{}/PM_node_timeseries_{}.csv'.format(this_group, this_group)
-print('Loading PMN time series from:', timeseries_file)
+# timeseries_file = '../submission-orig/{}/PM_node_timeseries_{}.csv'.format(this_group, this_group)
+# print('Loading PMN time series from:', timeseries_file)
+timeseries_file = "/home/cdbrkr/data/fMRI/Movie_watching/movie-20240529T082525Z-001/movie/movie_old.mat"
 
-all_data = pd.read_csv(timeseries_file)
+all_data = loadmat(timeseries_file)
 # for testing -- analyze subset of time points
 all_data = all_data[all_data['Time'] <= nTime]
 
@@ -136,3 +142,30 @@ plt.xlabel('Time (seconds)')
 plt.ylabel('Mean Z')
 plt.grid(True)
 plt.show()
+
+
+#### gettign the timeseries datasets ####
+# Exploring the dataset
+import pandas as pd
+import numpy as np
+
+from scipy.io import loadmat
+
+
+filepath = r"/home/cdbrkr/data/fMRI/Movie_watching/movie-20240529T082525Z-001/movie/movie_old.mat"
+
+# import the mat file
+data = loadmat(filepath)
+
+# explore the mat file
+for key in data.keys():
+    print(key)
+
+# explore movie old
+movie_old = data['movie_old'] ## (instances,timeseries,voxels)
+print(movie_old.shape) # check shape
+movie_old = pd.DataFrame(movie_old) # convert to pandas dataframe
+movie_old.head() # check the first few rows
+
+print(movie_old[1][0]) # check the first element
+movie_old[1][0].shape # check the shape of the first element

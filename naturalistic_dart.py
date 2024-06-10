@@ -1,3 +1,0 @@
-
-## libraries
-import numpy as 

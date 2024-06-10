@@ -1,3 +1,19 @@
+# List of packages
+packages <- c("tidyverse", "plotly", "ggnetwork", "cowplot", "ggpubr", "knitr", "psych", "rstatix", 
+                            "reshape2", "pracma", "mosaic", "NetworkToolbox", "pander", "lessR", "fmri", "ppcor", 
+                            "corpcor", "network", "GGally", "igraph", "tidygraph", "lsa", "prodlim", "stringr", 
+                            "caret", "abind")
+
+# Function to check and install packages
+check_and_install <- function(pkg){
+    if (!require(pkg, character.only = TRUE)){
+        install.packages(pkg, dependencies = TRUE)
+    }
+}
+
+# Apply the function to each package
+sapply(packages, check_and_install)
+
 library(tidyverse)
 library(plotly)
 library(ggnetwork)
@@ -98,6 +114,9 @@ cat('ROIs =',rois,'\n')
 # number of unique connections for 8x8 rois
 nConnections <- ((length(rois)*length(rois)) - length(rois))/2
 
+
+# To facilitate data inspection, here is an interactive plot showing the denoised, mean time series of each ROI per subject.
+# Each time series has been standardized within subject and ROI.
 scaled_data <- allData %>% group_by(Subject, Node) %>%
                    mutate(Z = scale(Value))
 
