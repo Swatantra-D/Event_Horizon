@@ -8,7 +8,8 @@ addpath('C:\Codes\Event_Horizon\Work')
 % add spm path
 % addpath('C:\MatlabToolboxes\spm12');
 % filepath
-path = 'C:\Datasets\Cam_CANN_preprocessed_Movie_watching_fMRI\young';
+path = 'C:\Datasets\CamCAN\Data_Old_movie';
+outpath = 'C:\Datasets\output_4d';
 % number of folders
 all_files = dir(path);
 all_dir = all_files([all_files(:).isdir]);
@@ -16,7 +17,7 @@ n = numel(all_dir);
 % get names of all folders
 folders = {all_dir.name};
 % loop over the folders and merge the time series save the output in the same folder
-for i = 3:n % starts from 3 to not take . and .. folders
+for i = 3:5 % starts from 3 to not take . and .. folders
     % get the folder name
     folder_name = folders{i};
     % get the path
