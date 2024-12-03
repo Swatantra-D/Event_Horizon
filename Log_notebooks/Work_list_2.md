@@ -1,7 +1,7 @@
 # Analysis
 1. Update the event names in the plot | Done
 2. Plot amplitude of old and young subjects of a brain region together. | Done
-3. Extract boundary data and away from boundary data and calculate FC. | On it
+3. Extract boundary data and away from boundary data and calculate FC. | Done but modify it
 4. Do within group analysis
 5. Do between group analysis
 6. Devide the data in young, mid age, old suvbjects and do analysis again.

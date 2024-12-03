@@ -1,0 +1,16 @@
+The fundamental research question now:
+
+""How the dorsal and ventral subnetworks of the posterior medial network
+change with age.""
+
+Checking activity at the transition
+1. Check FC matrices at different event transistion points.
+2. Correlation of different FC matrices at the event transition point.
+3. Indivisual difference of FC withing group and between group.
+4. Calculate connectivity with hippocampus to all other regions of PM network.
+5. Calculate connectivity with the hippocampus to the PM subnetworks.
+6. Check dominant activity over all others.
+7. t-test of 
+8. Check if age(young,midage,old) adds any difference. H0 = There is no age related diff in FC.
+9. Check if gender adds any difference.
+10. 
