@@ -4,6 +4,8 @@ The fundamental research question now:
 change with age.""
 
 Checking activity at the transition
+0. I was using a single voxel to get time series data . However in the paper 
+    they used 100 voxels for each region.
 1. Check FC matrices at different event transistion points.
 2. Correlation of different FC matrices at the event transition point.
 3. Indivisual difference of FC withing group and between group.
