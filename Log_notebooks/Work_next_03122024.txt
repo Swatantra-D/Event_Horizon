@@ -15,4 +15,9 @@ Checking activity at the transition
 7. t-test of 
 8. Check if age(young,midage,old) adds any difference. H0 = There is no age related diff in FC.
 9. Check if gender adds any difference.
-10. 
+08.01.2025
+10. global signal change for age 
+11. Change of amplitude at different regions
+12. add ohter regions which were mentioned by charan ranganath: amy, tp, aPHC, PRC, PMC - precuneous isthmus;
+    MTG, VC - lateral occipital, lingual gyrus, cuneus,
+13. 

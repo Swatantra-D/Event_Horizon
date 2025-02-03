@@ -4,6 +4,8 @@
 addpath('/iitjhome/r23ab0003/softwares/spm12');
 addpath('/iitjhome/r23ab0003/softwares/conn');
 
+% Suppress specific warnings
+
 % Define the folder containing the subjects
 data_folder = '/scratch/data/r23ab0003/dataset/camcan/raw_data/raw_mov_small';
 cd(data_folder);
@@ -38,14 +40,14 @@ batch.filename=fullfile(cwd,'Middleage_Movie_camCAN.mat');            % New conn
 % CONN Setup       
 % 
 % 
-%                                      % Default options (uses all ROIs in conn/rois/ directory); see conn_batch for additional options 
+%                                      % Default options  
 % CONN Setup fields                               (realignment/coregistration/segmentation/normalization/smoothing)
 batch.Setup.isnew=1;
-batch.parallel.N=NSUBJECTS;
+% batch.parallel.N=NSUBJECTS;
 batch.Setup.nsubjects=NSUBJECTS;
 batch.Setup.RT=TR;                                        % TR (seconds)
 batch.Setup.functionals=repmat({{}},[NSUBJECTS,1]);       % Point to functional volumes for each subject/session
-for nsub=1:NSUBJECTS,for nses=1:nsessions,batch.Setup.functionals{nsub}{nses}{1}=FUNCTIONAL_FILE{nses,nsub}; end; end %note: each subject's data is defined by three sessions and one single (4d) file per session
+for nsub=1:NSUBJECTS,for nses=1:nsessions,batch.Setup.functionals{nsub}{nses}{1}=FUNCTIONAL_FILE{nses,nsub}; end; end %note: each subject's data is defined by one sessions and one single (4d) file per session
 batch.Setup.structurals=STRUCTURAL_FILE;                  % Point to anatomical volumes for each subject
 nconditions=nsessions;                                  % treats each session as a different condition (comment the following three lines and lines 84-86 below if you do not wish to analyze between-session differences)
 batch.Setup.conditions.names={'Movie'}; % setting up Movie condition
@@ -54,7 +56,8 @@ for ncond=1,for nsub=1:NSUBJECTS,for nses=1:nsessions, batch.Setup.conditions.on
 
 
 % CONN Setup.preprocessing                               (realignment/coregistration/segmentation/normalization/smoothing)
-batch.Setup.preprocessing.steps={'functional_label','functional_realign&unwarp','functional_center', 'functional_slicetime', 'functional_art','structural_center', 'functional_segment&normalize_indirect','functional_smooth','functional_label'};
+batch.Setup.preprocessing.steps={'functional_label','functional_realign&unwarp','functional_center', 'functional_slicetime', 'functional_art','structural_center', 'functional_segment&normalize_indirect','functional_smooth'};
+batch.Setup.preprocessing.label=['functional_label_as_original','functional_label_as_smoothed']; % setting the first label as oroginal data and second as smoothed
 batch.Setup.preprocessing.sliceorder='descending';
 batch.Setup.preprocessing.art_thresholds=[3, 0.5]; % global and motion thresholds "Conservative"
 batch.Setup.done=1;
@@ -71,9 +74,6 @@ batch.Setup.overwrite='Yes';
 
 % DENOISING step
 % CONN Denoising                                    % Default options (uses White Matter+CSF+realignment+scrubbing+conditions as confound regressors); see conn_batch for additional options 
-batch.Denoising.filter=[0.01, 0.1];                 % frequency filter (band-pass values, in Hz)
-batch.Denoising.done=1;
-batch.Denoising.overwrite='Yes';
 
 
 batch.Denoising.filter = [0.008, 0.1];
@@ -90,9 +90,10 @@ batch.Denoising.overwrite='Yes';  % Ensure the specified denoising settings over
 
 % FIRST-LEVEL ANALYSIS step
 % CONN Analysis                                     % Default options (uses all ROIs in conn/rois/ as connectivity sources); see conn_batch for additional options 
-batch.Analysis.done=0;
-batch.Results.done=0;
 
 % Run all analyses
+tic;
 conn_batch(batch);
+elapsed_time = toc;
 
+disp(['Elapsed time: ', num2str(elapsed_time), ' seconds']);
