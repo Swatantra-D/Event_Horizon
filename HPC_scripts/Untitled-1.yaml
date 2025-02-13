@@ -32,3 +32,4 @@ done
 for folder in sub-CC610028 sub-CC610039 sub-CC610040 sub-CC610046 sub-CC520560 sub-CC510208 sub-CC510220 sub-CC510237; do
     cp -r /scratch/data/r23ab0003/dataset/camcan/raw_data/Raw_movie_BIDS/$folder /scratch/data/r23ab0003/dataset/camcan/raw_data/conn_test14/$folder
 done
+
