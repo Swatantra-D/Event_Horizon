@@ -33,3 +33,6 @@ for folder in sub-CC610028 sub-CC610039 sub-CC610040 sub-CC610046 sub-CC520560 s
     cp -r /scratch/data/r23ab0003/dataset/camcan/raw_data/Raw_movie_BIDS/$folder /scratch/data/r23ab0003/dataset/camcan/raw_data/conn_test14/$folder
 done
 
+for folder in sub-CC110045 sub-CC110174 sub-CC110606 sub-CC120065 sub-CC120182 sub-CC120276 sub-CC120319 sub-CC120469 sub-CC120727 sub-CC120987 sub-CC121158 sub-CC121397 sub-CC110069 sub-CC110182 sub-CC112141 sub-CC120120 sub-CC120218 sub-CC120286 sub-CC120347 sub-CC120470 sub-CC120764 sub-CC121106 sub-CC121194 sub-CC121411 sub-CC110098 sub-CC110187 sub-CC120049 sub-CC120123 sub-CC120234 sub-CC120309 sub-CC120409 sub-CC120550 sub-CC120795 sub-CC121111 sub-CC121200 sub-CC110126 sub-CC110411 sub-CC120061 sub-CC120166 sub-CC120264 sub-CC120313 sub-CC120462 sub-CC120640 sub-CC120816 sub-CC121144 sub-CC121317; do
+    cp -r /scratch/data/r23ab0003/dataset/camcan/raw_data/young_mov_BIDS_backup/$folder /scratch/data/r23ab0003/dataset/camcan/raw_data/young_mov_BIDS/group1/$folder
+done
