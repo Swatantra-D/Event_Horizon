@@ -1,0 +1,65 @@
+last two jobs:
+
+the first is with analysis done =1 because there has been some trouble running 
+
+test 2 
+
+the middle functional_label is being removed
+
+
+job 59 came with error; too many filed open
+I'm assuming its coming from uploading all the files for the analysis pipeline;
+
+running conn text 16
+with removing all functional_labels; setting all analysis and results to = 0; removing condition's effect; setting parallel job as 3;
+asking for 12 cpu and 40 gb of ram 
+also have set conn default jobmanager to Background
+
+worked like a charm:
+
+conn test 16
+doing the same with effect of movie
+
+## 
+appearently all the trouble is coming from ulimit of too many files openned:
+the further analysis would be run with splitting the dataset with 50 subjects each from now
+
+
+# culprit: 
+Step 1/1: Checking ROI data consistency across subjects : this loads all subject data which is the main trouble
+
+## conn test 17 with effect of movie woked like a charm
+
+#### Preprocessing and denoising actual data now
+1. starting with middle age:
+2. splitting the data into groups of 50 for ease
+    - this has been done; the data are at /scratch/data/r23ab0003/dataset/camcan/raw_data/middle_mov_BIDS/middle_mov_<3/1/2/4>
+3. The steps are same. pw
+
+
+
+#### running Preprocessing for all subjects now:
+sub-cc 121144 doesnt have anat anywh
+
+### old group 4 ==> jobid 79012
+sub-CC720180  sub-CC720304  sub-CC720407  sub-CC720622  sub-CC720941  sub-CC721291  sub-CC721504  sub-CC721618  sub-CC721888  sub-CC722536  sub-CC723395
+sub-CC720188  sub-CC720329  sub-CC720497  sub-CC720646  sub-CC720986  sub-CC721292  sub-CC721519  sub-CC721648  sub-CC721891  sub-CC722542
+sub-CC720238  sub-CC720358  sub-CC720511  sub-CC720670  sub-CC721107  sub-CC721374  sub-CC721532  sub-CC721704  sub-CC721894  sub-CC722891
+sub-CC720290  sub-CC720400  sub-CC720516  sub-CC720685  sub-CC721224  sub-CC721434  sub-CC721585  sub-CC721707  sub-CC722216  sub-CC723197
+
+## new run with Preprocessing and compression to gz
+
+
+### running all Preprocessing again
+
+adjustments:
+1. removed troubling folders and kept them in discarded2 for middle age
+2. changed movement thresold to intermediate since some subs had too many scrubbing (25!)
+3. added realignment for motion denoising, "Motion" is not the right word.
+4. lowercased scrubbing and checked that it is infact working
+5. added qa plot requests.
+
+
+# submitted young group4
+
+# submitting young group1 | missing sub-CC121144 T1w | uploaded

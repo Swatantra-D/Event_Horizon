@@ -1,3 +1,24 @@
+### This script is used to calculate the boundary evoked PSC for the ROI's ###
+
+#   The nifti files are denoised 
+
+
+#     GPT suggested that we get PSC for two conditions and then subtract them to get the boundary evoked PSC
+#     The two conditions are: 
+#         1. At the boundary
+#         2. Between the boundaries
+#         
+#         Might need to install specific tools:
+#         check what kind of troubles are there
+#
+#         Getting started with parcellation
+#         The parcellation requires denoised smoothed preprocessed data | which is done
+#         1. the data is needed to be imported
+#
+#         
+
+
+
 # library imports
 import os
 import sys
@@ -8,6 +29,8 @@ import numpy as np
 import pandas as pd
 import nibabel as nib
 import seaborn as sns
+# import nltools as nlt
+# import nistats as nst
 import matplotlib.pyplot as plt
 
 
