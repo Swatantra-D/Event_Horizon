@@ -35,7 +35,9 @@ import matplotlib.pyplot as plt
 
 
 
-# data imports
+## data imports ##
+# ROIs: AMY, TP, aPHC, PRC, isthmus, MTG, VC (Lateral Occipital Lingual Gyrus, Cuneus)
+
 roi_file = "/iitjhome/r23ab0003/roi_files/PM_voxel_clusters.nii"
 base_data_dir = "/scratch/data/r23ab0003/dataset/camcan/raw_data/"
 files = ['middle_mov_BIDS', 'young_mov_BIDS', 'old_mov_BIDS']
