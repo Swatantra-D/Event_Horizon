@@ -38,7 +38,7 @@ import matplotlib.pyplot as plt
 
 
 ## data imports ##
-# ROIs: AMY*, TP, aPHC*, PRC*, isthmus, MTG, VC (Lateral Occipital Lingual Gyrus, Cuneus)
+# ROIs: AMY, TP, aPHC*, PRC*, isthmus, MTG, VC (Lateral Occipital Lingual Gyrus, Cuneus)
 
 # Indices from the Desikan-Killiany atlas
 # 6   L_cuneus_cortex
@@ -51,8 +51,11 @@ import matplotlib.pyplot as plt
 # 26  L_precuneus_cortex
 # 34  L_temporal_pole
 
+# other
 # ROI for AMY, aPHC, PRC
-# AMY
+# AMY can be found from harvard oxford subcortical atlas | or at neurovault
+# aPHC is found at neurovault
+# PRC is found | Neurovault 
 
 # data directories
 base_data_dir = "/scratch/data/r23ab0003/dataset/camcan/raw_data/"  # the base data directory
@@ -63,11 +66,14 @@ folders = ['middle_mov_BIDS', 'young_mov_BIDS', 'old_mov_BIDS']
 
 ## roi files
 
-# pmn rois
+## pmn rois
 pmn_roi = "/iitjhome/r23ab0003/roi_files/PM_voxel_clusters.nii"    # the roi file for the PMN atlas
 
-# rest of the roi from the desikan killiany atlas
+## rest of the cortical roi from the desikan killiany atlas
 # getting only the necessary rois
+# this would require to download the atlas and making of individual roi masks
+
+## 
 
 
 
