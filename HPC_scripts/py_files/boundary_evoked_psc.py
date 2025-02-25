@@ -41,29 +41,34 @@ import matplotlib.pyplot as plt
 # ROIs: AMY*, TP, aPHC*, PRC*, isthmus, MTG, VC (Lateral Occipital Lingual Gyrus, Cuneus)
 
 # Indices from the Desikan-Killiany atlas
-# 11 L_isthmus-cingulate_cortex
-# 12	L_lateral_occipital_cortex
-# 14	L_lingual_gyrus
-# 26	L_precuneus_cortex
-# 6	L_cuneus_cortex
-# 7	L_entorhinal_cortex
-# 34 L_temporal_pole
-# 17	L_parahippocampal_gyrus
-# 16	L_middle_temporal_gyrus
+# 6   L_cuneus_cortex
+# 7   L_entorhinal_cortex
+# 11  L_isthmus-cingulate_cortex
+# 12  L_lateral_occipital_cortex
+# 14  L_lingual_gyrus
+# 16  L_middle_temporal_gyrus
+# 17  L_parahippocampal_gyrus
+# 26  L_precuneus_cortex
+# 34  L_temporal_pole
 
 # ROI for AMY, aPHC, PRC
 # AMY
 
 # data directories
 base_data_dir = "/scratch/data/r23ab0003/dataset/camcan/raw_data/"  # the base data directory
-folders = ['middle_mov_BIDS', 'young_mov_BIDS', 'old_mov_BIDS']
 # getting the files
 folders = ['middle_mov_BIDS', 'young_mov_BIDS', 'old_mov_BIDS']
 
 
 
-# roi files
+## roi files
+
+# pmn rois
 pmn_roi = "/iitjhome/r23ab0003/roi_files/PM_voxel_clusters.nii"    # the roi file for the PMN atlas
+
+# rest of the roi from the desikan killiany atlas
+# getting only the necessary rois
+
 
 
 
