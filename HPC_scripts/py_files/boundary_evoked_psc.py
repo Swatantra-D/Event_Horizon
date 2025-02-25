@@ -2,7 +2,6 @@
 
 #   The nifti files are denoised 
 
-
 #     GPT suggested that we get PSC for two conditions and then subtract them to get the boundary evoked PSC
 #     The two conditions are: 
 #         1. At the boundary
@@ -14,7 +13,10 @@
 #         Getting started with parcellation
 #         The parcellation requires denoised smoothed preprocessed data | which is done
 #         1. the data is needed to be imported
-#
+#         2. The roi data is to be imported and
+#            - mask data is to be fixed        # using the desican atlas for default now
+#            - time series is to be extracted
+#                                                  Tried importing scefar and destriux: both of them don't include the subcortical regions
 #         
 
 
@@ -36,10 +38,34 @@ import matplotlib.pyplot as plt
 
 
 ## data imports ##
-# ROIs: AMY, TP, aPHC, PRC, isthmus, MTG, VC (Lateral Occipital Lingual Gyrus, Cuneus)
+# ROIs: AMY*, TP, aPHC*, PRC*, isthmus, MTG, VC (Lateral Occipital Lingual Gyrus, Cuneus)
 
-roi_file = "/iitjhome/r23ab0003/roi_files/PM_voxel_clusters.nii"
-base_data_dir = "/scratch/data/r23ab0003/dataset/camcan/raw_data/"
-files = ['middle_mov_BIDS', 'young_mov_BIDS', 'old_mov_BIDS']
+# Indices from the Desikan-Killiany atlas
+# 11 L_isthmus-cingulate_cortex
+# 12	L_lateral_occipital_cortex
+# 14	L_lingual_gyrus
+# 26	L_precuneus_cortex
+# 6	L_cuneus_cortex
+# 7	L_entorhinal_cortex
+# 34 L_temporal_pole
+# 17	L_parahippocampal_gyrus
+# 16	L_middle_temporal_gyrus
+
+# ROI for AMY, aPHC, PRC
+# AMY
+
+# data directories
+base_data_dir = "/scratch/data/r23ab0003/dataset/camcan/raw_data/"  # the base data directory
+folders = ['middle_mov_BIDS', 'young_mov_BIDS', 'old_mov_BIDS']
+# getting the files
+folders = ['middle_mov_BIDS', 'young_mov_BIDS', 'old_mov_BIDS']
+
+
+
+# roi files
+pmn_roi = "/iitjhome/r23ab0003/roi_files/PM_voxel_clusters.nii"    # the roi file for the PMN atlas
+
+
+
 
 # get the paths of the files
