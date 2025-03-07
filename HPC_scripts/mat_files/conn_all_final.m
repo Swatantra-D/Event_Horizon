@@ -1,5 +1,6 @@
 %% This script is used to run preprocessing of all middleage subjects with CONN toolbox
 
+
 % add spm and conn to path
 addpath('/iitjhome/r23ab0003/softwares/spm12');
 addpath('/iitjhome/r23ab0003/softwares/conn');
