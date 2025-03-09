@@ -1,0 +1,84 @@
+### Code for parcellation and time series extraction from all of the ROIs ###
+
+
+# import sys
+# import subprocess
+
+# packages = [
+#     "nilearn",
+#     "pandas",
+#     "numpy",
+#     "seaborn",
+#     "matplotlib",
+#     "ipywidgets",
+#     "jupyter_rfb",
+#     # os, re, sys, glob are built-in modules and do not need pip installation
+# ]
+
+# for pkg in packages:
+#     subprocess.run(["pip3", "install", pkg], check=True)
+
+
+# Importing necessary libraries
+
+import os
+import re
+import sys
+import glob
+import nilearn
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib
+import nilearn.connectome
+# import ipywidgets as widgets
+# import matplotlib.pyplot as plt
+# import jupyter_rfb
+
+
+from nilearn import masking
+from nilearn.maskers import *
+
+
+
+# get the paths of the files
+
+# data directories
+base_data_dir = "/scratch/data/r23ab0003/dataset/camcan/raw_data/"  # the base data directory
+# getting the files
+folders = ['middle_mov_BIDS', 'young_mov_BIDS', 'old_mov_BIDS']
+# roi file
+roi = "roi_files/combined_mask.nii.gz"
+
+# get all the files starting with "dswausub-CC" for each group
+file_list = []
+for folder in folders:
+    data_dir = os.path.join(base_data_dir, folder)
+    file_pattern = os.path.join(data_dir, "dswausub-CC*.nii")
+    file_list.extend(glob.glob(file_pattern,recursive=True))
+# file_pattern = os.path.join(data_dir, "dswausub-CC*.nii")
+# save the 8 chars after "dswausub-" as the subject id
+subject_ids = [file.split("-")[1][:8] for file in file_list]
+# file_list = glob.glob(file_pattern,recursive=True)
+# sort the files
+# file_list.sort()
+# get the number of files
+num_files = len(file_list)
+
+# setup nifti masker
+masker = MultiNiftiLabelsMasker(labels_img=roi, standardize="psc", memory='nilearn_cache', verbose=3, n_jobs=148)
+
+masker.fit(file_list[0])
+
+# masker fit and get the time series
+# time_series_all = []
+# for file in file_list:
+#     time_series = masker.fit_transform(file)
+#     time_series_all.append(time_series)
+
+# # convert the time series to numpy array
+# time_series_all = np.array(time_series_all)
+
+# # save the time series to a file
+# time_series_file = "/scratch/data/r23ab0003/dataset/camcan/raw_data/middle_mov_BIDS/Middle_age_PMN_time_series.npy"
+# np.save(time_series_file, time_series_all)
