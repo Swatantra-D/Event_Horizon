@@ -67,9 +67,9 @@ subject_ids = [file.split("-")[1][:8] for file in file_list]
 num_files = len(file_list)
 
 # setup nifti masker
-masker = MultiNiftiLabelsMasker(labels_img=roi, standardize="psc", memory='nilearn_cache', verbose=3, n_jobs=150)
+masker = MultiNiftiLabelsMasker(labels_img=roi, standardize="psc", memory='nilearn_cache', verbose=3, n_jobs=100)
 
-masker.fit(file_list[0])
+# masker.fit(file_list[0])
 
 print("Masker fit done")
 print("number of files", num_files)

@@ -1,0 +1,154 @@
+[MultiNiftiLabelsMasker.fit] loading data from /iitjhome/r23ab0003/roi_files/combined_mask.nii.gz
+Masker fit done
+number of files 543
+[MultiNiftiLabelsMasker.wrapped] loading data from /iitjhome/r23ab0003/roi_files/combined_mask.nii.gz
+________________________________________________________________________________
+[Memory] Calling nilearn.maskers.nifti_labels_masker.NiftiLabelsMasker.transform_single_imgs...
+transform_single_imgs(imgs=<nibabel.nifti1.Nifti1Image object at 0x14ef0d8a7550>, confounds=None, sample_mask=None)
+________________________________________________________________________________
+[Memory] Calling nilearn.maskers.base_masker._filter_and_extract...
+_filter_and_extract(<nibabel.nifti1.Nifti1Image object at 0x14ef0d8a7550>, <nilearn.maskers.nifti_labels_masker._ExtractionFunctor object at 0x14ef0e4a8c10>, 
+{ 'background_label': 0,
+  'clean_kwargs': {},
+  'detrend': False,
+  'dtype': None,
+  'high_pass': None,
+  'high_variance_confounds': False,
+  'keep_masked_labels': True,
+  'labels': None,
+  'labels_img': '/iitjhome/r23ab0003/roi_files/combined_mask.nii.gz',
+  'low_pass': None,
+  'mask_img': None,
+  'reports': True,
+  'smoothing_fwhm': None,
+  'standardize': 'psc',
+  'standardize_confounds': True,
+  'strategy': 'mean',
+  't_r': None,
+  'target_affine': None,
+  'target_shape': None}, confounds=None, sample_mask=None, dtype=None, memory=Memory(location=nilearn_cache/joblib), memory_level=1, verbose=3)
+[MultiNiftiLabelsMasker.transform_single_imgs] Loading data from Nifti1Image('/scratch/data/r23ab0003/dataset/camcan/raw_data/middle_mov_BIDS/group4/sub-CC510648/func/dswausub-CC510648_task-Movie_bold.nii.gz')
+[MultiNiftiLabelsMasker.transform_single_imgs] Extracting region signals
+[MultiNiftiLabelsMasker.transform_single_imgs] Cleaning extracted signals
+______________________________________________filter_and_extract - 51.7s, 0.9min
+___________________________________________transform_single_imgs - 53.2s, 0.9min
+________________________________________________________________________________
+[Memory] Calling nilearn.maskers.nifti_labels_masker.NiftiLabelsMasker.transform_single_imgs...
+transform_single_imgs(imgs=<nibabel.nifti1.Nifti1Image object at 0x154f68a5ab50>, confounds=None, sample_mask=None)
+________________________________________________________________________________
+[Memory] Calling nilearn.maskers.base_masker._filter_and_extract...
+_filter_and_extract(<nibabel.nifti1.Nifti1Image object at 0x154f68a5ab50>, <nilearn.maskers.nifti_labels_masker._ExtractionFunctor object at 0x154f696b7490>, 
+{ 'background_label': 0,
+  'clean_kwargs': {},
+  'detrend': False,
+  'dtype': None,
+  'high_pass': None,
+  'high_variance_confounds': False,
+  'keep_masked_labels': True,
+  'labels': None,
+  'labels_img': '/iitjhome/r23ab0003/roi_files/combined_mask.nii.gz',
+  'low_pass': None,
+  'mask_img': None,
+  'reports': True,
+  'smoothing_fwhm': None,
+  'standardize': 'psc',
+  'standardize_confounds': True,
+  'strategy': 'mean',
+  't_r': None,
+  'target_affine': None,
+  'target_shape': None}, confounds=None, sample_mask=None, dtype=None, memory=Memory(location=nilearn_cache/joblib), memory_level=1, verbose=3)
+[MultiNiftiLabelsMasker.transform_single_imgs] Loading data from Nifti1Image('/scratch/data/r23ab0003/dataset/camcan/raw_data/middle_mov_BIDS/group4/sub-CC320870/func/dswausub-CC320870_task-Movie_bold.nii.gz')
+[MultiNiftiLabelsMasker.transform_single_imgs] Extracting region signals
+[MultiNiftiLabelsMasker.transform_single_imgs] Cleaning extracted signals
+______________________________________________filter_and_extract - 49.4s, 0.8min
+___________________________________________transform_single_imgs - 50.9s, 0.8min
+________________________________________________________________________________
+[Memory] Calling nilearn.maskers.nifti_labels_masker.NiftiLabelsMasker.transform_single_imgs...
+transform_single_imgs(imgs=<nibabel.nifti1.Nifti1Image object at 0x150fdf302710>, confounds=None, sample_mask=None)
+________________________________________________________________________________
+[Memory] Calling nilearn.maskers.base_masker._filter_and_extract...
+_filter_and_extract(<nibabel.nifti1.Nifti1Image object at 0x150fdf302710>, <nilearn.maskers.nifti_labels_masker._ExtractionFunctor object at 0x150fe0595b10>, 
+{ 'background_label': 0,
+  'clean_kwargs': {},
+  'detrend': False,
+  'dtype': None,
+  'high_pass': None,
+  'high_variance_confounds': False,
+  'keep_masked_labels': True,
+  'labels': None,
+  'labels_img': '/iitjhome/r23ab0003/roi_files/combined_mask.nii.gz',
+  'low_pass': None,
+  'mask_img': None,
+  'reports': True,
+  'smoothing_fwhm': None,
+  'standardize': 'psc',
+  'standardize_confounds': True,
+  'strategy': 'mean',
+  't_r': None,
+  'target_affine': None,
+  'target_shape': None}, confounds=None, sample_mask=None, dtype=None, memory=Memory(location=nilearn_cache/joblib), memory_level=1, verbose=3)
+[MultiNiftiLabelsMasker.transform_single_imgs] Loading data from Nifti1Image('/scratch/data/r23ab0003/dataset/camcan/raw_data/middle_mov_BIDS/group4/sub-CC420241/func/dswausub-CC420241_task-Movie_bold.nii.gz')
+[MultiNiftiLabelsMasker.transform_single_imgs] Extracting region signals
+[MultiNiftiLabelsMasker.transform_single_imgs] Cleaning extracted signals
+______________________________________________filter_and_extract - 49.4s, 0.8min
+___________________________________________transform_single_imgs - 50.9s, 0.8min
+________________________________________________________________________________
+[Memory] Calling nilearn.maskers.nifti_labels_masker.NiftiLabelsMasker.transform_single_imgs...
+transform_single_imgs(imgs=<nibabel.nifti1.Nifti1Image object at 0x14bc3d7de110>, confounds=None, sample_mask=None)
+________________________________________________________________________________
+[Memory] Calling nilearn.maskers.base_masker._filter_and_extract...
+_filter_and_extract(<nibabel.nifti1.Nifti1Image object at 0x14bc3d7de110>, <nilearn.maskers.nifti_labels_masker._ExtractionFunctor object at 0x14bc3f013a90>, 
+{ 'background_label': 0,
+  'clean_kwargs': {},
+  'detrend': False,
+  'dtype': None,
+  'high_pass': None,
+  'high_variance_confounds': False,
+  'keep_masked_labels': True,
+  'labels': None,
+  'labels_img': '/iitjhome/r23ab0003/roi_files/combined_mask.nii.gz',
+  'low_pass': None,
+  'mask_img': None,
+  'reports': True,
+  'smoothing_fwhm': None,
+  'standardize': 'psc',
+  'standardize_confounds': True,
+  'strategy': 'mean',
+  't_r': None,
+  'target_affine': None,
+  'target_shape': None}, confounds=None, sample_mask=None, dtype=None, memory=Memory(location=nilearn_cache/joblib), memory_level=1, verbose=3)
+[MultiNiftiLabelsMasker.transform_single_imgs] Loading data from Nifti1Image('/scratch/data/r23ab0003/dataset/camcan/raw_data/middle_mov_BIDS/group4/sub-CC420226/func/dswausub-CC420226_task-Movie_bold.nii.gz')
+[MultiNiftiLabelsMasker.transform_single_imgs] Extracting region signals
+[MultiNiftiLabelsMasker.transform_single_imgs] Cleaning extracted signals
+______________________________________________filter_and_extract - 55.0s, 0.9min
+___________________________________________transform_single_imgs - 56.4s, 0.9min
+________________________________________________________________________________
+[Memory] Calling nilearn.maskers.nifti_labels_masker.NiftiLabelsMasker.transform_single_imgs...
+transform_single_imgs(imgs=<nibabel.nifti1.Nifti1Image object at 0x15007eb3e250>, confounds=None, sample_mask=None)
+________________________________________________________________________________
+[Memory] Calling nilearn.maskers.base_masker._filter_and_extract...
+_filter_and_extract(<nibabel.nifti1.Nifti1Image object at 0x15007eb3e250>, <nilearn.maskers.nifti_labels_masker._ExtractionFunctor object at 0x150082da1290>, 
+{ 'background_label': 0,
+  'clean_kwargs': {},
+  'detrend': False,
+  'dtype': None,
+  'high_pass': None,
+  'high_variance_confounds': False,
+  'keep_masked_labels': True,
+  'labels': None,
+  'labels_img': '/iitjhome/r23ab0003/roi_files/combined_mask.nii.gz',
+  'low_pass': None,
+  'mask_img': None,
+  'reports': True,
+  'smoothing_fwhm': None,
+  'standardize': 'psc',
+  'standardize_confounds': True,
+  'strategy': 'mean',
+  't_r': None,
+  'target_affine': None,
+  'target_shape': None}, confounds=None, sample_mask=None, dtype=None, memory=Memory(location=nilearn_cache/joblib), memory_level=1, verbose=3)
+[MultiNiftiLabelsMasker.transform_single_imgs] Loading data from Nifti1Image('/scratch/data/r23ab0003/dataset/camcan/raw_data/middle_mov_BIDS/group4/sub-CC410251/func/dswausub-CC410251_task-Movie_bold.nii.gz')
+[MultiNiftiLabelsMasker.transform_single_imgs] Extracting region signals
+[MultiNiftiLabelsMasker.transform_single_imgs] Cleaning extracted signals
+______________________________________________filter_and_extract - 54.6s, 0.9min
+___________________________________________transform_single_imgs - 56.0s, 0.9min
