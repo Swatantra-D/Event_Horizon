@@ -24,6 +24,7 @@
 import os
 import re
 import sys
+import time
 import glob
 import nilearn
 import pandas as pd
@@ -39,7 +40,8 @@ import nilearn.connectome
 # from nilearn import masking
 from nilearn.maskers import *
 
-
+# start the timer
+start_time = time.time()
 
 # get the paths of the files
 
@@ -74,14 +76,13 @@ masker = MultiNiftiLabelsMasker(labels_img=roi, standardize="psc", memory='nilea
 print("Masker fit done")
 print("number of files", num_files)
 # masker fit and get the time series
-time_series_all = []
 
 # get the time series for all subjects
 time_series = masker.fit_transform(file_list)
 
 
 # convert the time series to numpy array
-time_series_all = np.array(time_series_all)
+time_series_all = np.array(time_series)
 
 # save the time series to a file
 time_series_file = "/iitjhome/r23ab0003/event_horizon/Event_Horizon/Work/data/time_series_allroi.npy"
@@ -101,3 +102,7 @@ print("Subject ids shape", subject_ids_df.shape)
 
 # print the subject ids
 print(subject_ids_df)
+
+end_time = time.time()
+# print the time for the script to run
+print("Script run time:", end_time - start_time)
