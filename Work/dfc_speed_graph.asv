@@ -1,0 +1,73 @@
+%% Setup and loading
+
+% Script to generate dFC streams for all subjects
+clear all; close all; clc;
+
+% Add dFCwalk toolbox to path if not already added
+addpath('c:\Codes\Event_Horizon\dFCwalk-main\');
+
+% Define paths and load data
+data_path = 'c:\Codes\Event_Horizon\Work\data\';
+
+
+% Load the data into structures
+load("C:\Codes\Event_Horizon\Work\data\young_time_series.mat")
+load("C:\Codes\Event_Horizon\Work\data\old_time_series.mat")
+load("C:\Codes\Event_Horizon\Work\data\middle_dfc.mat")
+
+% Access the variables loaded (assuming they are named consistently)
+
+%%
+
+% Parameters for dFC calculation
+W = 20;        % Window size
+lag = 5;       % Shift size (smaller = more overlap)
+format = '3D'; % Output format (3D = full matrices, 2D = vectorized)
+
+% Get dimensions
+[num_subjects, num_timepoints, num_regions] = size(timeseries);
+fprintf('Processing %d subjects, %d timepoints, %d regions\n', ...
+    num_subjects, num_timepoints, num_regions);
+
+% Initialize cell array to store results (using cell array because each subject
+% might have different number of windows depending on time series length)
+all_dfc_streams = cell(num_subjects, 1);
+
+% Process each subject
+for subj = 1:num_subjects
+    % Extract this subject's data
+    subj_ts = squeeze(timeseries(subj, :, :)); % Now [timepoints, regions]
+    
+    % Check if dimensions are correct (rows=timepoints, columns=regions)
+    if size(subj_ts, 1) ~= num_timepoints || size(subj_ts, 2) ~= num_regions
+        % If not, transpose (this should rarely happen given your data structure)
+        subj_ts = subj_ts';
+    end
+    
+    % Apply TS2dFCstream function
+    all_dfc_streams{subj} = TS2dFCstream(subj_ts, W, lag, format);
+    
+    % Display progress
+    if mod(subj, 10) == 0 || subj == num_subjects
+        fprintf('Processed %d/%d subjects\n', subj, num_subjects);
+    end
+end
+
+% Save results
+save(fullfile(data_path, 'all_dfc_streams.mat'), 'all_dfc_streams', ...
+     'W', 'lag', 'format', '-v7.3'); % Use -v7.3 for large files
+
+fprintf('Processing complete! All dFC streams saved.\n');
+
+% Optional: Calculate and save summary statistics
+all_speeds = cell(num_subjects, 1);
+all_typ_speeds = zeros(num_subjects, 1);
+
+% Calculate speeds for each subject
+for subj = 1:num_subjects
+    [all_typ_speeds(subj), all_speeds{subj}] = dFC_Speeds(all_dfc_streams{subj}, 1);
+end
+
+% Save speeds
+save(fullfile(data_path, 'all_dfc_speeds.mat'), 'all_speeds', 'all_typ_speeds', '-v7.3');
+fprintf('Speed calculations complete and saved.\n');
