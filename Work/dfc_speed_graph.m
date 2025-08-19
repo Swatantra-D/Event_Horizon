@@ -11,9 +11,9 @@ data_path = 'c:\Codes\Event_Horizon\Work\data\';
 
 
 % Load the data into structures
-load("C:\Codes\Event_Horizon\Work\data\young_time_series.mat")
-load("C:\Codes\Event_Horizon\Work\data\old_time_series.mat")
-load("C:\Codes\Event_Horizon\Work\data\middle_time_series.mat")
+load("C:\Codes\Event_Horizon\Work\data\young_time_series_desikan_all.mat")
+load("C:\Codes\Event_Horizon\Work\data\middle_time_series_desikan_all.mat")
+load("C:\Codes\Event_Horizon\Work\data\old_time_series_desikan_all.mat")
 
 % image out dir
 output_dir = 'C:\Codes\Event_Horizon\Work\data\images\age_vs_vDFC';
@@ -32,9 +32,9 @@ fprintf('Old group: %d subjects, %d timepoints, %d regions\n', n_old_subjects, n
 
 %% Loop for Multiple Window Sizes and Groups - Parallelized Version
 % Define different window sizes to test
-window_sizes = [4:90];
-lag = 1;       % Keep lag constant
-format = '3D'; % Keep format constant
+window_sizes = [4:85]; % keep it 3-85 preferebly to follow the paper
+lag = 1;       % stride
+format = '3D'; % series of dfc mats
 
 % Define group information
 groups = {'young', 'middle', 'old'};
@@ -243,103 +243,515 @@ end
 
 %% Plot the vDFC histograms vs age
 
-% concatenate all ages
-all_ages = [young_ages; middle_ages; old_ages];
-
-% remove the first two windows
-
-% Create output directory if it doesn't exist
-
-if ~exist(output_dir, 'dir')
-    mkdir(output_dir);
-end
-
-% Loop through each window size
-for w_idx = 1:length(window_sizes)
-    W = window_sizes(w_idx);
-    field_name = ['W' num2str(W)];
-    
-    % concatenate all vDFCs for current window size
-    all_vdfc_speeds = [results_all_windows.(field_name).young_dfc_speeds; ...
-                       results_all_windows.(field_name).middle_dfc_speeds; ...
-                       results_all_windows.(field_name).old_dfc_speeds];
-    
-    % Create figure (but don't display)
-    fig = figure('Position', [100 + (w_idx-1)*300, 100, 800, 600], 'Visible', 'off');
-    
-    % plot vdfc (dfc_speeds) vs age
-    scatter(all_ages, all_vdfc_speeds, 20);
-    
-    % Add trend line
-    hold on;
-    p = polyfit(all_ages, all_vdfc_speeds, 1);  % Linear fit
-    age_range = linspace(min(all_ages), max(all_ages), 100);
-    trend_line = polyval(p, age_range);
-    plot(age_range, trend_line, 'r-', 'LineWidth', 2);
-    
-    % Calculate correlation
-    [r, p_corr] = corr(all_ages, all_vdfc_speeds);
-    
-    % Labels and title
-    xlabel('Age (years)');
-    ylabel('vDFC');
-    title(sprintf('vDFC vs Age (W=%d)\nr=%.3f, p=%.3f', W, r, p_corr));
-    grid on;
-    
-    % Add text with correlation info
-    text(0.05, 0.95, sprintf('r = %.3f\np = %.3f', r, p_corr), ...
-        'Units', 'normalized', 'VerticalAlignment', 'top', ...
-        'BackgroundColor', 'white', 'EdgeColor', 'black');
-    
-    hold off;
-    
-    % Save figure
-    saveas(fig, fullfile(output_dir, sprintf('vDFC_vs_age_W%d.png', W)));
-    close(fig);  % Close figure to avoid displaying
-end
+% % concatenate all ages
+% all_ages = [young_ages; middle_ages; old_ages];
+% 
+% % remove the first two windows
+% 
+% % Create output directory if it doesn't exist
+% 
+% if ~exist(output_dir, 'dir')
+%     mkdir(output_dir);
+% end
+% 
+% % Loop through each window size
+% for w_idx = 1:length(window_sizes)
+%     W = window_sizes(w_idx);
+%     field_name = ['W' num2str(W)];
+% 
+%     % concatenate all vDFCs for current window size
+%     all_vdfc_speeds = [results_all_windows.(field_name).young_dfc_speeds; ...
+%                        results_all_windows.(field_name).middle_dfc_speeds; ...
+%                        results_all_windows.(field_name).old_dfc_speeds];
+% 
+%     % Create figure (but don't display)
+%     fig = figure('Position', [100 + (w_idx-1)*300, 100, 800, 600], 'Visible', 'off');
+% 
+%     % plot vdfc (dfc_speeds) vs age
+%     scatter(all_ages, all_vdfc_speeds, 20);
+% 
+%     % Add trend line
+%     hold on;
+%     p = polyfit(all_ages, all_vdfc_speeds, 1);  % Linear fit
+%     age_range = linspace(min(all_ages), max(all_ages), 100);
+%     trend_line = polyval(p, age_range);
+%     plot(age_range, trend_line, 'r-', 'LineWidth', 2);
+% 
+%     % Calculate correlation
+%     [r, p_corr] = corr(all_ages, all_vdfc_speeds);
+% 
+%     % Labels and title
+%     xlabel('Age (years)');
+%     ylabel('vDFC');
+%     title(sprintf('vDFC vs Age (W=%d)\nr=%.3f, p=%.3f', W, r, p_corr));
+%     grid on;
+% 
+%     % Add text with correlation info
+%     text(0.05, 0.95, sprintf('r = %.3f\np = %.3f', r, p_corr), ...
+%         'Units', 'normalized', 'VerticalAlignment', 'top', ...
+%         'BackgroundColor', 'white', 'EdgeColor', 'black');
+% 
+%     hold off;
+% 
+%     % Save figure
+%     saveas(fig, fullfile(output_dir, sprintf('vDFC_vs_age_W%d.png', W)));
+%     close(fig);  % Close figure to avoid displaying
+% end
 
 
 %% Plot significance results from Kolmogorov-Smirnov tests
 % Calculate KS test results for each window size
-ks_results = zeros(3, length(window_sizes)); % 3 comparisons x window sizes
-
-for w_idx = 1:length(window_sizes)
-    W = window_sizes(w_idx);
-    field_name = ['W' num2str(W)];
-    % Get data for current window
-    young_data = results_all_windows.(field_name).young_dfc_speeds;
-    middle_data = results_all_windows.(field_name).middle_dfc_speeds;
-    old_data = results_all_windows.(field_name).old_dfc_speeds;
-
-    % Perform KS tests
-    [~, p_ym] = kstest2(young_data, middle_data);
-    [~, p_mo] = kstest2(middle_data, old_data);
-    [~, p_yo] = kstest2(young_data, old_data);
-
-    % Store significance (1 if p < 0.05, 0 otherwise)
-    ks_results(1, w_idx) = p_ym < 0.05; % Young vs Middle
-    ks_results(2, w_idx) = p_mo < 0.05; % Middle vs Old
-    ks_results(3, w_idx) = p_yo < 0.05; % Young vs Old
-end
-
-% Create plot: 3 rows (comparisons) x window_sizes (columns)
-figure('Position', [100, 100, 1200, 300]);
-imagesc(ks_results);
-colormap([1 1 1; 0.2 0.6 1]); % White = not significant, blue = significant
-colorbar('Ticks',[0 1],'TickLabels',{'Not Sig','Significant'});
-xlabel('Window Size Index');
-ylabel('Group Comparison');
-yticks(1:3);
-yticklabels({'Young vs Middle','Middle vs Old','Young vs Old'});
-xticks(1:length(window_sizes));
-xticklabels(arrayfun(@num2str, window_sizes, 'UniformOutput', false));
-title('KS Test Significance Across Window Sizes');
-set(gca, 'FontSize', 12);
+% ks_results = zeros(3, length(window_sizes)); % 3 comparisons x window sizes
+% 
+% for w_idx = 1:length(window_sizes)
+%     W = window_sizes(w_idx);
+%     field_name = ['W' num2str(W)];
+%     % Get data for current window
+%     young_data = results_all_windows.(field_name).young_dfc_speeds;
+%     middle_data = results_all_windows.(field_name).middle_dfc_speeds;
+%     old_data = results_all_windows.(field_name).old_dfc_speeds;
+% 
+%     % Perform KS tests
+%     [~, p_ym] = kstest2(young_data, middle_data);
+%     [~, p_mo] = kstest2(middle_data, old_data);
+%     [~, p_yo] = kstest2(young_data, old_data);
+% 
+%     % Store significance (1 if p < 0.05, 0 otherwise)
+%     ks_results(1, w_idx) = p_ym < 0.05; % Young vs Middle
+%     ks_results(2, w_idx) = p_mo < 0.05; % Middle vs Old
+%     ks_results(3, w_idx) = p_yo < 0.05; % Young vs Old
+% end
+% 
+% % Create plot: 3 rows (comparisons) x window_sizes (columns)
+% figure('Position', [100, 100, 1200, 300]);
+% imagesc(ks_results);
+% colormap([1 1 1; 0.2 0.6 1]); % White = not significant, blue = significant
+% colorbar('Ticks',[0 1],'TickLabels',{'Not Sig','Significant'});
+% xlabel('Window Size Index');
+% ylabel('Group Comparison');
+% yticks(1:3);
+% yticklabels({'Young vs Middle','Middle vs Old','Young vs Old'});
+% xticks(1:length(window_sizes));
+% xticklabels(arrayfun(@num2str, window_sizes, 'UniformOutput', false));
+% title('KS Test Significance Across Window Sizes');
+% set(gca, 'FontSize', 12);
 
 % Optionally, save the figure
-saveas(gcf, fullfile(output_dir, 'ks_significance_matrix.png'));
+% saveas(gcf, fullfile(output_dir, 'ks_significance_matrix.png'));
 
-%% %% Plot vDFC vs Frequency for all three groups using BuildSpeedHistogram
+
+%% Kolmogorov-Smirnov for median dfc for three window bins and plot significance
+
+% Define the window bins
+window_bins = {'short', 'medium', 'long'};
+window_bin_ranges = {4:7, 8:24, 25:90};
+
+% Initialize a structure to store the binned results
+binned_ks_results = struct();
+
+fprintf('\n========== BINNED KS-TEST ANALYSIS ==========\n');
+
+% Loop through each defined bin
+for b_idx = 1:length(window_bins)
+    bin_name = window_bins{b_idx};
+    current_bin_windows = window_bin_ranges{b_idx};
+    
+    fprintf('\n--- Analyzing Window Bin: %s (W = %d to %d) ---\n', ...
+        upper(bin_name), min(current_bin_windows), max(current_bin_windows));
+    
+    % --- Step 1: Aggregate all dFC speeds within the current bin ---
+    % Initialize empty arrays to pool all speeds from all subjects across all windows in this bin
+    young_binned_speeds = [];
+    middle_binned_speeds = [];
+    old_binned_speeds = [];
+    
+    % Loop through the window sizes that fall into the current bin
+    for W = current_bin_windows
+        % Check if this window size was actually processed in your main loop
+        if ismember(W, window_sizes)
+            field_name = ['W' num2str(W)];
+            
+            % Append the speeds for this window to the aggregate array.
+            % This pools the data from all subjects for this window size.
+            young_binned_speeds = [young_binned_speeds; results_all_windows.(field_name).young_dfc_speeds];
+            middle_binned_speeds = [middle_binned_speeds; results_all_windows.(field_name).middle_dfc_speeds];
+            old_binned_speeds = [old_binned_speeds; results_all_windows.(field_name).old_dfc_speeds];
+        end
+    end
+    
+    % --- Step 2: Perform KS tests on the aggregated data for the bin ---
+    if isempty(young_binned_speeds) || isempty(middle_binned_speeds) || isempty(old_binned_speeds)
+        fprintf('  Skipping bin %s due to no data.\n', bin_name);
+        continue;
+    end
+    
+    [h_ym, p_ym] = kstest2(young_binned_speeds, middle_binned_speeds);
+    [h_mo, p_mo] = kstest2(middle_binned_speeds, old_binned_speeds);
+    [h_yo, p_yo] = kstest2(young_binned_speeds, old_binned_speeds);
+    
+    % --- Step 3: Store and display the results for the bin ---
+    binned_ks_results.(bin_name).p_young_vs_middle = p_ym;
+    binned_ks_results.(bin_name).h_young_vs_middle = h_ym;
+    
+    binned_ks_results.(bin_name).p_middle_vs_old = p_mo;
+    binned_ks_results.(bin_name).h_middle_vs_old = h_mo;
+    
+    binned_ks_results.(bin_name).p_young_vs_old = p_yo;
+    binned_ks_results.(bin_name).h_young_vs_old = h_yo;
+    
+    fprintf('  Young vs Middle: p = %.6f, significant = %d\n', p_ym, h_ym);
+    fprintf('  Middle vs Old:   p = %.6f, significant = %d\n', p_mo, h_mo);
+    fprintf('  Young vs Old:    p = %.6f, significant = %d\n', p_yo, h_yo);
+end
+
+% --- Step 4: Create a summary table for better visualization ---
+bin_names_col = window_bins';
+p_ym_col = cellfun(@(b) binned_ks_results.(b).p_young_vs_middle, window_bins)';
+p_mo_col = cellfun(@(b) binned_ks_results.(b).p_middle_vs_old, window_bins)';
+p_yo_col = cellfun(@(b) binned_ks_results.(b).p_young_vs_old, window_bins)';
+
+summary_table = table(bin_names_col, p_ym_col, p_mo_col, p_yo_col, ...
+    'VariableNames', {'WindowBin', 'p_Young_vs_Middle', 'p_Middle_vs_Old', 'p_Young_vs_Old'});
+
+fprintf('\n\n=== BINNED KS-TEST SUMMARY TABLE ===\n');
+disp(summary_table);
+
+% % Create plot: 3 rows (comparisons) x window_sizes (columns)
+% figure('Position', [100, 100, 1200, 300]);
+% imagesc(ks_results);
+% colormap([1 1 1; 0.2 0.6 1]); % White = not significant, blue = significant
+% colorbar('Ticks',[0 1],'TickLabels',{'Not Sig','Significant'});
+% xlabel('Window Size Index');
+% ylabel('Group Comparison');
+% yticks(1:3);
+% yticklabels({'Young vs Middle','Middle vs Old','Young vs Old'});
+% xticks(1:length(window_sizes));
+% xticklabels(arrayfun(@num2str, window_sizes, 'UniformOutput', false));
+% title('KS Test Significance Across Window Sizes');
+% set(gca, 'FontSize', 12);
+
+% Optionally, save the figure
+% saveas(gcf, fullfile(output_dir, 'ks_significance_matrix.png'));
+
+%% Kolmogorov-Smirnov of all dfc speed series for three window bins and plot significance
+
+% Define the window bins
+window_bins = {'short', 'medium', 'long'};
+window_bin_ranges = {4:7, 8:24, 25:90};
+
+% Initialize a structure to store the binned results
+binned_ks_results = struct();
+
+fprintf('\n========== BINNED KS-TEST ANALYSIS ==========\n');
+
+% Loop through each defined bin
+for b_idx = 1:length(window_bins)
+    bin_name = window_bins{b_idx};
+    current_bin_windows = window_bin_ranges{b_idx};
+    
+    fprintf('\n--- Analyzing Window Bin: %s (W = %d to %d) ---\n', ...
+        upper(bin_name), min(current_bin_windows), max(current_bin_windows));
+    
+    % --- Step 1: Aggregate all dFC speeds within the current bin ---
+    % Initialize empty arrays to pool all speeds from all subjects across all windows in this bin
+    young_binned_speeds = [];
+    middle_binned_speeds = [];
+    old_binned_speeds = [];
+    
+    % Loop through the window sizes that fall into the current bin
+    for W = current_bin_windows
+        % Check if this window size was actually processed in your main loop
+        if ismember(W, window_sizes)
+            field_name = ['W' num2str(W)];
+            
+            % Append the speeds for this window to the aggregate array.
+            % This pools the data from all subjects for this window size.
+            young_binned_speeds = [young_binned_speeds; vertcat(results_all_windows.(field_name).young_speed_series{:})];
+            middle_binned_speeds = [middle_binned_speeds; vertcat(results_all_windows.(field_name).middle_speed_series{:})];
+            old_binned_speeds = [old_binned_speeds; vertcat(results_all_windows.(field_name).old_speed_series{:})];
+        end
+    end
+    
+    % --- Step 2: Perform KS tests on the aggregated data for the bin ---
+    if isempty(young_binned_speeds) || isempty(middle_binned_speeds) || isempty(old_binned_speeds)
+        fprintf('  Skipping bin %s due to no data.\n', bin_name);
+        continue;
+    end
+    
+    [h_ym, p_ym] = kstest2(young_binned_speeds, middle_binned_speeds);
+    [h_mo, p_mo] = kstest2(middle_binned_speeds, old_binned_speeds);
+    [h_yo, p_yo] = kstest2(young_binned_speeds, old_binned_speeds);
+    
+    % --- Step 3: Store and display the results for the bin ---
+    binned_ks_results.(bin_name).p_young_vs_middle = p_ym;
+    binned_ks_results.(bin_name).h_young_vs_middle = h_ym;
+    
+    binned_ks_results.(bin_name).p_middle_vs_old = p_mo;
+    binned_ks_results.(bin_name).h_middle_vs_old = h_mo;
+    
+    binned_ks_results.(bin_name).p_young_vs_old = p_yo;
+    binned_ks_results.(bin_name).h_young_vs_old = h_yo;
+    
+    fprintf('  Young vs Middle: p = %.6f, significant = %d\n', p_ym, h_ym);
+    fprintf('  Middle vs Old:   p = %.6f, significant = %d\n', p_mo, h_mo);
+    fprintf('  Young vs Old:    p = %.6f, significant = %d\n', p_yo, h_yo);
+end
+
+% --- Step 4: Create a summary table for better visualization ---
+bin_names_col = window_bins';
+p_ym_col = cellfun(@(b) binned_ks_results.(b).p_young_vs_middle, window_bins)';
+p_mo_col = cellfun(@(b) binned_ks_results.(b).p_middle_vs_old, window_bins)';
+p_yo_col = cellfun(@(b) binned_ks_results.(b).p_young_vs_old, window_bins)';
+
+summary_table = table(bin_names_col, p_ym_col, p_mo_col, p_yo_col, ...
+    'VariableNames', {'WindowBin', 'p_Young_vs_Middle', 'p_Middle_vs_Old', 'p_Young_vs_Old'});
+
+fprintf('\n\n=== BINNED KS-TEST SUMMARY TABLE ===\n');
+disp(summary_table);
+
+% % Create plot: 3 rows (comparisons) x window_sizes (columns)
+% figure('Position', [100, 100, 1200, 300]);
+% imagesc(ks_results);
+% colormap([1 1 1; 0.2 0.6 1]); % White = not significant, blue = significant
+% colorbar('Ticks',[0 1],'TickLabels',{'Not Sig','Significant'});
+% xlabel('Window Size Index');
+% ylabel('Group Comparison');
+% yticks(1:3);
+% yticklabels({'Young vs Middle','Middle vs Old','Young vs Old'});
+% xticks(1:length(window_sizes));
+% xticklabels(arrayfun(@num2str, window_sizes, 'UniformOutput', false));
+% title('KS Test Significance Across Window Sizes');
+% set(gca, 'FontSize', 12);
+
+% Optionally, save the figure
+% saveas(gcf, fullfile(output_dir, 'ks_significance_matrix.png'));
+
+%% Plot vdFC values vs frequency for the three different window bins
+
+
+% Define the window bins and plotting parameters
+window_bins = {'short', 'medium', 'long'};
+window_bin_ranges = {4:7, 8:24, 25:90};
+colors = {[0.2 0.6 1], [0.2 0.8 0.2], [1 0.4 0.2]}; % Blue, Green, Orange for Young, Middle, Old
+group_names = {'Young', 'Middle', 'Old'};
+
+fprintf('\n========== PLOTTING SIMPLE BINNED HISTOGRAMS ==========\n');
+
+% Loop through each defined bin to create a separate plot
+bins = 25; % Number of bins for histogram
+
+for b_idx = 1:length(window_bins)
+    bin_name = window_bins{b_idx};
+    current_bin_windows = window_bin_ranges{b_idx};
+
+    fprintf('\n--- Aggregating data for bin: %s (W = %d to %d) ---\n', ...
+        upper(bin_name), min(current_bin_windows), max(current_bin_windows));
+
+    % --- Step 1: Aggregate all dFC speeds within the current bin ---
+    young_binned_speeds = [];
+    middle_binned_speeds = [];
+    old_binned_speeds = [];
+
+    for W = current_bin_windows
+        if ismember(W, window_sizes)
+            field_name = ['W' num2str(W)];
+            young_binned_speeds = [young_binned_speeds; vertcat(results_all_windows.(field_name).young_speed_series{:})];
+            middle_binned_speeds = [middle_binned_speeds; vertcat(results_all_windows.(field_name).middle_speed_series{:})];
+            old_binned_speeds = [old_binned_speeds; vertcat(results_all_windows.(field_name).old_speed_series{:})];
+        end
+    end
+
+    % Store aggregated data in a cell array for easier looping
+    binned_data = {young_binned_speeds, middle_binned_speeds, old_binned_speeds};
+
+    % --- Step 2: Create a single plot for the current bin ---
+    fig = figure('Position', [100, 100, 800, 600], 'Visible', 'on');
+    hold on;
+
+    % --- Step 3: Plot histograms for each group using BuildSpeedHistogram ---
+    for g_idx = 1:3
+        group_speeds = binned_data{g_idx};
+        if isempty(group_speeds)
+            fprintf('  Skipping histogram for %s group (no data in this bin).\n', group_names{g_idx});
+            continue;
+        end
+
+        histo = BuildSpeedHistogram(group_speeds, bins, 0);
+
+        plot(histo.BinCenters, histo.BinCounts, 'Color', colors{g_idx}, ...
+             'LineWidth', 2, 'DisplayName', group_names{g_idx});
+
+        fill([histo.BinCenters, fliplr(histo.BinCenters)], ...
+             [histo.BinCounts_low, fliplr(histo.Bincounts_high)], ...
+             colors{g_idx}, 'FaceAlpha', 0.2, 'EdgeColor', 'none', ...
+             'HandleVisibility', 'off');
+    end
+
+    % --- Step 4: Finalize and save the plot ---
+    hold off;
+    xlabel('vDFC Speed');
+    ylabel('Probability');
+    title(sprintf('vdFC Distribution for %s Windows (W = %d-%d)', ...
+        bin_name, min(current_bin_windows), max(current_bin_windows)));
+    legend('Location', 'northeast');
+    grid on;
+
+    % Save the figure
+    if ~exist(output_dir, 'dir')
+        mkdir(output_dir);
+    end
+    saveas(fig, fullfile(output_dir, sprintf('vdFC_distribution_windows_binned_%s.png', bin_name)));
+end
+
+%% Plot vDFC vs Frequency for all three groups with simple histogram for binned windows
+
+% Define the window bins and plotting parameters
+window_bins = {'short', 'medium', 'long'};
+window_bin_ranges = {4:7, 8:24, 25:90};
+colors = {[0.2 0.6 1], [0.2 0.8 0.2], [1 0.4 0.2]}; % Blue, Green, Orange for Young, Middle, Old
+group_names = {'Young', 'Middle', 'Old'};
+
+fprintf('\n========== PLOTTING SIMPLE BINNED HISTOGRAMS ==========\n');
+
+% Loop through each defined bin to create a separate plot
+for b_idx = 1:length(window_bins)
+    bin_name = window_bins{b_idx};
+    current_bin_windows = window_bin_ranges{b_idx};
+    
+    fprintf('\n--- Aggregating data for bin: %s (W = %d to %d) ---\n', ...
+        upper(bin_name), min(current_bin_windows), max(current_bin_windows));
+    
+    % --- Step 1: Aggregate all dFC speed_series within the current bin ---
+    young_binned_speeds = [];
+    middle_binned_speeds = [];
+    old_binned_speeds = [];
+    
+    for W = current_bin_windows
+        if ismember(W, window_sizes)
+            field_name = ['W' num2str(W)];
+            
+            % Append the full speed series for this window to the aggregate array.
+            young_binned_speeds = [young_binned_speeds; vertcat(results_all_windows.(field_name).young_speed_series{:})];
+            middle_binned_speeds = [middle_binned_speeds; vertcat(results_all_windows.(field_name).middle_speed_series{:})];
+            old_binned_speeds = [old_binned_speeds; vertcat(results_all_windows.(field_name).old_speed_series{:})];
+        end
+    end
+    
+    % Store aggregated data in a cell array for easier looping
+    binned_data = {young_binned_speeds, middle_binned_speeds, old_binned_speeds};
+    
+    % --- Step 2: Create a single plot for the current bin ---
+    fig = figure('Position', [100, 100, 800, 600], 'Visible', 'on');
+    hold on;
+    
+    % --- Step 3: Plot overlaid histograms for each age group ---
+    for g_idx = 1:length(group_names)
+        current_speeds = binned_data{g_idx};
+        
+        if isempty(current_speeds)
+            fprintf('  Skipping histogram for %s group (no data in this bin).\n', group_names{g_idx});
+            continue;
+        end
+        
+        % Use MATLAB's built-in histogram function
+        histogram(current_speeds, 'Normalization', 'probability', ...
+                  'FaceColor', colors{g_idx}, 'FaceAlpha', 0.6, ...
+                  'DisplayName', group_names{g_idx}, 'EdgeColor', 'none');
+    end
+    
+    % --- Step 4: Finalize and save the plot ---
+    hold off;
+    xlabel('vDFC Speed');
+    ylabel('Probability');
+    title(sprintf('vdFC Distribution for %s Windows (W = %d-%d)', ...
+        bin_name, min(current_bin_windows), max(current_bin_windows)));
+    legend('Location', 'northeast');
+    grid on;
+    
+    % Save the figure
+    if ~exist(output_dir, 'dir')
+        mkdir(output_dir);
+    end
+    % saveas(fig, fullfile(output_dir, sprintf('vDFC_simple_histogram_binned_%s.png', bin_name)));
+    fprintf('  Saved plot to: vDFC_simple_histogram_binned_%s.png\n', bin_name);
+    % close(fig); % Uncomment if you don't want the figures to remain open
+end
+
+fprintf('\nCompleted plotting simple histograms for all window bins.\n');
+
+%% make a image_matrix for dfc_speed_series with dfc_speed series for a single sibject
+fprintf('\n========== PLOTTING REPRESENTATIVE SUBJECT SELF-SIMILARITY MATRIX (W=21) ==========\n');
+
+% --- Step 1: Define window and subject indices ---
+W_rep = 21;
+field_name_rep = ['W' num2str(W_rep)];
+
+% Check if the specified window size exists in the results
+if ~isfield(results_all_windows, field_name_rep)
+    error('Results for window size W=%d not found. Please ensure it was processed.', W_rep);
+end
+
+% Define representative subject indices
+young_subj_idx = 5;
+middle_subj_idx = 8; % Middle subject
+old_subj_idx = n_old_subjects - 4; % 5th from the end
+
+fprintf('Selected representative subjects:\n');
+fprintf('  Young: Subject %d\n', young_subj_idx);
+fprintf('  Middle: Subject %d\n', middle_subj_idx);
+fprintf('  Old: Subject %d\n', old_subj_idx);
+
+% --- Step 2: Extract the speed series for these subjects ---
+young_rep_series = results_all_windows.(field_name_rep).young_speed_series{young_subj_idx};
+middle_rep_series = results_all_windows.(field_name_rep).middle_speed_series{middle_subj_idx};
+old_rep_series = results_all_windows.(field_name_rep).old_speed_series{old_subj_idx};
+
+% --- Step 3: Create the plot with 3 subplots ---
+fig_img = figure('Position', [100, 100, 1800, 500], 'Visible', 'on');
+
+% Store data in a cell array for easier looping
+rep_data = {young_rep_series, middle_rep_series, old_rep_series};
+rep_titles = {sprintf('Young Subject %d', young_subj_idx), ...
+              sprintf('Middle Subject %d', middle_subj_idx), ...
+              sprintf('Old Subject %d', old_subj_idx)};
+
+for i = 1:3
+    subplot(1, 3, i);
+    
+    % Get the current subject's speed series
+    current_series = rep_data{i};
+    
+    % --- Create the self-similarity (distance) matrix ---
+    % This matrix shows the absolute difference in speed between every pair of timepoints.
+    % Low values (dark colors) mean the speeds were similar at those two timepoints.
+    % This is calculated efficiently using broadcasting.
+    dist_matrix = abs(current_series(:) - current_series(:)');
+    
+    % Use imagesc to plot the matrix
+    imagesc(dist_matrix);
+    
+    % Adjust plot aesthetics
+    axis square;
+    colormap('parula'); % A good colormap for this kind of data
+    colorbar;
+    xlabel('Timepoint');
+    ylabel('Timepoint');
+    title(rep_titles{i});
+end
+
+% Add a main title to the figure
+sgtitle(sprintf('dFC Speed Self-Similarity Matrix (W=%d)', W_rep));
+
+% --- Step 4: Finalize and save the plot ---
+if ~exist(output_dir, 'dir')
+    mkdir(output_dir);
+end
+saveas(fig_img, fullfile(output_dir, sprintf('vDFC_self_similarity_matrix_W%d.png', W_rep)));
+fprintf('  Saved plot to: vDFC_self_similarity_matrix_W%d.png\n', W_rep);
+
+
+
+%% Plot vDFC vs Frequency for all three groups using BuildSpeedHistogram
 
 % Define common bins for all groups
 bins = 25;
@@ -383,11 +795,11 @@ for w_idx = 1:length(window_sizes)
     hold off;
     
     % Save figure
-    output_dir = 'C:\Codes\Event_Horizon\Work\data\images\age_vs_vDFC';
+    output_dir = 'C:\Codes\Event_Horizon\Work\data\images\';
     if ~exist(output_dir, 'dir')
         mkdir(output_dir);
     end
-    saveas(gcf, fullfile(output_dir, sprintf('vDFC_histogram_W%d.png', W)));
+    saveas(gcf, fullfile(output_dir, sprintf('vdFC_histogram_W%d.png', W)));
     close(gcf);
 end
 

@@ -1,0 +1,1873 @@
+%% Setup and loading
+
+% Script to generate dFC streams for all subjects
+clear all; close all; clc;
+
+% Add dFCwalk toolbox to path if not already added
+addpath('c:\Codes\Event_Horizon\dFCwalk-main\');
+
+% Define paths and load data
+data_path = 'c:\Codes\Event_Horizon\Work\data\';
+
+% load the age values for each group
+
+
+
+% Load the data into structures
+load("C:\Codes\Event_Horizon\Work\data\young_time_series.mat")
+load("C:\Codes\Event_Horizon\Work\data\old_time_series.mat")
+load("C:\Codes\Event_Horizon\Work\data\middle_time_series.mat")
+
+% image out dir
+output_dir = 'C:\Codes\Event_Horizon\Work\data\images\age_vs_vDFC';
+
+% Access the variables loaded (assuming they are named consistently)
+
+%% Get data dimensions for all groups
+[n_young_subjects, n_timepoints_young, n_regions_young] = size(young_time_series);
+[n_middle_subjects, n_timepoints_middle, n_regions_middle] = size(middle_time_series);
+[n_old_subjects, n_timepoints_old, n_regions_old] = size(old_time_series);
+
+fprintf('Data dimensions:\n');
+fprintf('Young group: %d subjects, %d timepoints, %d regions\n', n_young_subjects, n_timepoints_young, n_regions_young);
+fprintf('Middle group: %d subjects, %d timepoints, %d regions\n', n_middle_subjects, n_timepoints_middle, n_regions_middle);
+fprintf('Old group: %d subjects, %d timepoints, %d regions\n', n_old_subjects, n_timepoints_old, n_regions_old);
+
+%% Loop for Multiple Window Sizes and Groups - Parallelized Version
+% Define different window sizes to test
+window_sizes = [4:90];
+lag = 1;       % Keep lag constant
+format = '3D'; % Keep format constant
+
+% Define group information
+groups = {'young', 'middle', 'old'};
+time_series_data = {young_time_series, middle_time_series, old_time_series};
+n_subjects = [n_young_subjects, n_middle_subjects, n_old_subjects];
+
+% Initialize storage for results across window sizes and groups
+results_all_windows = struct();
+
+% Start parallel pool if not already running
+if isempty(gcp('nocreate'))
+    parpool(6);
+end
+
+% Parallelized loop over window sizes
+parfor w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    fprintf('Processing window size W = %d\n', W);
+    
+    % Initialize temporary storage for this window size
+    temp_results = struct();
+    
+    for g_idx = 1:length(groups)
+        group_name = groups{g_idx};
+        current_data = time_series_data{g_idx};
+        n_subj = n_subjects(g_idx);
+        
+        % Initialize storage for this group and window size
+        dfc_speeds = zeros(n_subj, 1);
+        speed_series = cell(n_subj, 1);
+        MC_streams = cell(n_subj, 1);
+        
+        % Process each subject in current group
+        for subj = 1:n_subj
+            % Extract this subject's time series
+            subj_ts = squeeze(current_data(subj, :, :));
+            
+            % Create dFC stream and calculate speeds
+            dfc_stream = TS2dFCstream(subj_ts, W, lag, format);
+            [dfc_speeds(subj), speed_series{subj}] = dFC_Speeds(dfc_stream, 1);
+            
+            % Calculate MC stream
+            %MC_streams{subj} = dFCstream2MC(dfc_stream, 0);
+        end
+        
+        % Store results for this group and window size
+        temp_results.([group_name '_dfc_speeds']) = dfc_speeds;
+        temp_results.([group_name '_speed_series']) = speed_series;
+        %temp_results.([group_name '_MC_streams']) = MC_streams;
+    end
+    
+    % Store temporary results
+    results_cell{w_idx} = temp_results;
+end
+
+% Combine results from parallel processing
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    results_all_windows.(field_name) = results_cell{w_idx};
+end
+
+
+%% Loop for Multiple Window Sizes and Groups to get the data
+% Define different window sizes to test
+% window_sizes = [3, 12, 40];
+% lag = 1;       % Keep lag constant
+% format = '3D'; % Keep format constant
+
+% % Define group information
+% groups = {'young', 'middle', 'old'};
+% time_series_data = {young_time_series, middle_time_series, old_time_series};
+% n_subjects = [n_young_subjects, n_middle_subjects, n_old_subjects];
+
+% % Initialize storage for results across window sizes and groups
+% results_all_windows = struct();
+
+% for w_idx = 1:length(window_sizes)
+%     W = window_sizes(w_idx);
+%     fprintf('\n========== ANALYZING WINDOW SIZE W = %d ==========\n', W);
+    
+%     for g_idx = 1:length(groups)
+%         group_name = groups{g_idx};
+%         current_data = time_series_data{g_idx};
+%         n_subj = n_subjects(g_idx);
+        
+%         fprintf('\nProcessing %s subjects (W=%d)...\n', group_name, W);
+        
+%         % Initialize storage for this group and window size
+%         dfc_speeds = zeros(n_subj, 1);
+%         speed_series = cell(n_subj, 1);
+%         MC_streams = cell(n_subj, 1);
+        
+%         % Process each subject in current group
+%         for subj = 1:n_subj
+%             % Extract this subject's time series
+%             subj_ts = squeeze(current_data(subj, :, :)); % Now [timepoints, regions]
+            
+%             % Create dFC stream and calculate speeds
+%             dfc_stream = TS2dFCstream(subj_ts, W, lag, format);
+%             [dfc_speeds(subj), speed_series{subj}] = dFC_Speeds(dfc_stream, 1);
+            
+%             % Calculate MC stream
+%             MC_streams{subj} = dFCstream2MC(dfc_stream, 0);
+            
+%             % Display progress
+%             if mod(subj, 10) == 0 || subj == n_subj
+%                 fprintf('Processed %s subject %d/%d (speed = %.4f)\n', ...
+%                     group_name, subj, n_subj, dfc_speeds(subj));
+%             end
+%         end
+        
+%         % Store results for this group and window size
+%         field_name = ['W' num2str(W)];
+%         results_all_windows.(field_name).([group_name '_dfc_speeds']) = dfc_speeds;
+%         results_all_windows.(field_name).([group_name '_speed_series']) = speed_series;
+%         results_all_windows.(field_name).([group_name '_MC_streams']) = MC_streams;
+        
+%         fprintf('Completed processing %s group for W = %d\n', group_name, W);
+%     end
+    
+%     fprintf('\nCompleted all groups for W = %d\n', W);
+% end
+
+% %% Display Summary of Processed Data
+% fprintf('\n========== PREPROCESSING SUMMARY ==========\n');
+% for w_idx = 1:length(window_sizes)
+%     W = window_sizes(w_idx);
+%     field_name = ['W' num2str(W)];
+    
+%     fprintf('\nWindow Size %d:\n', W);
+%     for g_idx = 1:length(groups)
+%         group_name = groups{g_idx};
+%         speeds = results_all_windows.(field_name).([group_name '_dfc_speeds']);
+%         fprintf('  %s: %d subjects, mean speed = %.4f ± %.4f\n', ...
+%             group_name, length(speeds), mean(speeds), std(speeds));
+%     end
+% end
+
+% %% import age values 
+
+% file_y = "C:\Codes\Event_Horizon\Work\data\young_subjects_age.csv";
+% file_m = "C:\Codes\Event_Horizon\Work\data\middle_subjects_age.csv";
+% file_o = "C:\Codes\Event_Horizon\Work\data\old_subjects_age.csv";
+
+% % import the age values
+% young_meta = readtable(file_y);
+% young_ages = young_meta{:, 2};  % second column contains ages
+% middle_meta = readtable(file_m);
+% middle_ages = middle_meta{:, 2};  % second column contains ages
+% old_meta = readtable(file_o);
+% old_ages = old_meta{:, 2};  % second column contains ages
+
+%% Find and replace NaN values in vDFC speeds for all window sizes
+nan_report = {};
+report_idx = 1;
+
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    % Check and fix young group
+    young_data = results_all_windows.(field_name).young_dfc_speeds;
+    young_nan_idx = find(isnan(young_data));
+    if ~isempty(young_nan_idx)
+        nan_report{report_idx} = sprintf('Window %d - Young group: NaN at subjects %s', W, mat2str(young_nan_idx));
+        report_idx = report_idx + 1;
+        young_data(isnan(young_data)) = median(young_data(~isnan(young_data)));
+        results_all_windows.(field_name).young_dfc_speeds = young_data;
+    end
+    
+    % Check and fix middle group
+    middle_data = results_all_windows.(field_name).middle_dfc_speeds;
+    middle_nan_idx = find(isnan(middle_data));
+    if ~isempty(middle_nan_idx)
+        nan_report{report_idx} = sprintf('Window %d - Middle group: NaN at subjects %s', W, mat2str(middle_nan_idx));
+        report_idx = report_idx + 1;
+        middle_data(isnan(middle_data)) = median(middle_data(~isnan(middle_data)));
+        results_all_windows.(field_name).middle_dfc_speeds = middle_data;
+    end
+    
+    % Check and fix old group
+    old_data = results_all_windows.(field_name).old_dfc_speeds;
+    old_nan_idx = find(isnan(old_data));
+    if ~isempty(old_nan_idx)
+        nan_report{report_idx} = sprintf('Window %d - Old group: NaN at subjects %s', W, mat2str(old_nan_idx));
+        report_idx = report_idx + 1;
+        old_data(isnan(old_data)) = median(old_data(~isnan(old_data)));
+        results_all_windows.(field_name).old_dfc_speeds = old_data;
+    end
+end
+
+% Display NaN report
+fprintf('\n=== NaN VALUES DETECTED AND REPLACED ===\n');
+if isempty(nan_report)
+    fprintf('No NaN values found in any group or window size.\n');
+else
+    for i = 1:length(nan_report)
+        fprintf('%s\n', nan_report{i});
+    end
+end
+
+% Save NaN report
+%save('nan_replacement_report.mat', 'nan_report');
+
+
+%% Plot the vDFC histograms vs age
+
+% concatenate all ages
+all_ages = [young_ages; middle_ages; old_ages];
+
+% remove the first two windows
+
+% Create output directory if it doesn't exist
+
+if ~exist(output_dir, 'dir')
+    mkdir(output_dir);
+end
+
+% Loop through each window size
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    % concatenate all vDFCs for current window size
+    all_vdfc_speeds = [results_all_windows.(field_name).young_dfc_speeds; ...
+                       results_all_windows.(field_name).middle_dfc_speeds; ...
+                       results_all_windows.(field_name).old_dfc_speeds];
+    
+    % Create figure (but don't display)
+    fig = figure('Position', [100 + (w_idx-1)*300, 100, 800, 600], 'Visible', 'off');
+    
+    % plot vdfc (dfc_speeds) vs age
+    scatter(all_ages, all_vdfc_speeds, 20);
+    
+    % Add trend line
+    hold on;
+    p = polyfit(all_ages, all_vdfc_speeds, 1);  % Linear fit
+    age_range = linspace(min(all_ages), max(all_ages), 100);
+    trend_line = polyval(p, age_range);
+    plot(age_range, trend_line, 'r-', 'LineWidth', 2);
+    
+    % Calculate correlation
+    [r, p_corr] = corr(all_ages, all_vdfc_speeds);
+    
+    % Labels and title
+    xlabel('Age (years)');
+    ylabel('vDFC');
+    title(sprintf('vDFC vs Age (W=%d)\nr=%.3f, p=%.3f', W, r, p_corr));
+    grid on;
+    
+    % Add text with correlation info
+    text(0.05, 0.95, sprintf('r = %.3f\np = %.3f', r, p_corr), ...
+        'Units', 'normalized', 'VerticalAlignment', 'top', ...
+        'BackgroundColor', 'white', 'EdgeColor', 'black');
+    
+    hold off;
+    
+    % Save figure
+    saveas(fig, fullfile(output_dir, sprintf('vDFC_vs_age_W%d.png', W)));
+    close(fig);  % Close figure to avoid displaying
+end
+
+
+%% Plot significance results from Kolmogorov-Smirnov tests
+% Calculate KS test results for each window size
+ks_results = zeros(3, length(window_sizes)); % 3 comparisons x window sizes
+
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    % Get data for current window
+    young_data = results_all_windows.(field_name).young_dfc_speeds;
+    middle_data = results_all_windows.(field_name).middle_dfc_speeds;
+    old_data = results_all_windows.(field_name).old_dfc_speeds;
+
+    % Perform KS tests
+    [~, p_ym] = kstest2(young_data, middle_data);
+    [~, p_mo] = kstest2(middle_data, old_data);
+    [~, p_yo] = kstest2(young_data, old_data);
+
+    % Store significance (1 if p < 0.05, 0 otherwise)
+    ks_results(1, w_idx) = p_ym < 0.05; % Young vs Middle
+    ks_results(2, w_idx) = p_mo < 0.05; % Middle vs Old
+    ks_results(3, w_idx) = p_yo < 0.05; % Young vs Old
+end
+
+% Create plot: 3 rows (comparisons) x window_sizes (columns)
+figure('Position', [100, 100, 1200, 300]);
+imagesc(ks_results);
+colormap([1 1 1; 0.2 0.6 1]); % White = not significant, blue = significant
+colorbar('Ticks',[0 1],'TickLabels',{'Not Sig','Significant'});
+xlabel('Window Size Index');
+ylabel('Group Comparison');
+yticks(1:3);
+yticklabels({'Young vs Middle','Middle vs Old','Young vs Old'});
+xticks(1:length(window_sizes));
+xticklabels(arrayfun(@num2str, window_sizes, 'UniformOutput', false));
+title('KS Test Significance Across Window Sizes');
+set(gca, 'FontSize', 12);
+
+% Optionally, save the figure
+saveas(gcf, fullfile(output_dir, 'ks_significance_matrix.png'));
+
+%% %% Plot vDFC vs Frequency for all three groups using BuildSpeedHistogram
+% Plot vDFC histograms for each window bin (window size) and all three binned results (event, between-event, all timepoints)
+
+window_bins = window_sizes; % Use the window_sizes as bins
+
+colors = {[0.2 0.6 1], [0.2 0.8 0.2], [1 0.4 0.2]};
+group_names = {'Young', 'Middle', 'Old'};
+bin_types = {'event_speeds', 'between_event_speeds', 'speed_series'};
+titles = {'Event Boundaries', 'Between Events', 'All Timepoints'};
+file_suffix = {'events', 'between_events', 'alltimepoints'};
+
+for b = 1:length(bin_types)
+    % Prepare matrix: rows = window bins, columns = groups
+    all_hist = cell(length(window_bins), 3);
+    for w_idx = 1:length(window_bins)
+        W = window_bins(w_idx);
+        field_name = ['W' num2str(W)];
+        for g_idx = 1:3
+            group_name = lower(group_names{g_idx});
+            if strcmp(bin_types{b}, 'speed_series')
+                group_speeds = vertcat(results_all_windows.(field_name).([group_name '_' bin_types{b}]){:});
+            else
+                group_speeds = results_all_windows.(field_name).([group_name '_' bin_types{b}]);
+            end
+            all_hist{w_idx, g_idx} = group_speeds;
+        end
+    end
+
+    % Plot for each group across window bins
+    figure('Position', [100, 100, 1200, 600], 'Visible', 'off');
+    hold on;
+    for g_idx = 1:3
+        mean_vals = zeros(length(window_bins), 1);
+        std_vals = zeros(length(window_bins), 1);
+        for w_idx = 1:length(window_bins)
+            group_speeds = all_hist{w_idx, g_idx};
+            mean_vals(w_idx) = mean(group_speeds);
+            std_vals(w_idx) = std(group_speeds);
+        end
+        plot(window_bins, mean_vals, 'o-', 'Color', colors{g_idx}, 'LineWidth', 2, 'DisplayName', group_names{g_idx});
+        % Optionally add shaded area for std
+        fill([window_bins, fliplr(window_bins)], ...
+             [mean_vals+std_vals; flipud(mean_vals-std_vals)], ...
+             colors{g_idx}, 'FaceAlpha', 0.15, 'EdgeColor', 'none', 'HandleVisibility', 'off');
+    end
+    xlabel('Window Size');
+    ylabel('Mean vDFC Speed');
+    title(sprintf('Mean vDFC Speed vs Window Bin (%s)', titles{b}));
+    legend('Location', 'best');
+    grid on;
+    hold off;
+    output_dir = 'C:\Codes\Event_Horizon\Work\data\images\age_vs_vDFC';
+    if ~exist(output_dir, 'dir')
+        mkdir(output_dir);
+    end
+    saveas(gcf, fullfile(output_dir, sprintf('vDFC_mean_vs_windowbin_%s.png', file_suffix{b})));
+    close(gcf);
+end
+
+
+%% Concatenate all group speed_series at each timepoint for all windows and plot + Kolmogorov-Smirnov
+
+% Define common bins for all groups
+bins = 25;
+
+% Colors for each group
+colors = {[0.2 0.6 1], [0.2 0.8 0.2], [1 0.4 0.2]};
+group_names = {'Young', 'Middle', 'Old'};
+
+% Loop through window sizes
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    % Concatenate all speed_series across timepoints for each group
+    young_all_speeds = vertcat(results_all_windows.(field_name).young_speed_series{:});
+    middle_all_speeds = vertcat(results_all_windows.(field_name).middle_speed_series{:});
+    old_all_speeds = vertcat(results_all_windows.(field_name).old_speed_series{:});
+    
+    % Create figure for histogram
+    figure('Position', [100 + (w_idx-1)*300, 100, 1200, 600], 'Visible', 'off');
+    hold on;
+    
+    % Plot histograms for each group using concatenated speed series
+    for g_idx = 1:3
+        if g_idx == 1
+            group_speeds = young_all_speeds;
+        elseif g_idx == 2
+            group_speeds = middle_all_speeds;
+        else
+            group_speeds = old_all_speeds;
+        end
+        
+        % Build histogram using BuildSpeedHistogram
+        histo = BuildSpeedHistogram(group_speeds, bins, 0);
+        
+        % Plot histogram line
+        plot(histo.BinCenters, histo.BinCounts, 'Color', colors{g_idx}, ...
+             'LineWidth', 2, 'DisplayName', group_names{g_idx});
+        
+        % Add confidence intervals as shaded area
+        fill([histo.BinCenters, fliplr(histo.BinCenters)], ...
+             [histo.BinCounts_low, fliplr(histo.Bincounts_high)], ...
+             colors{g_idx}, 'FaceAlpha', 0.2, 'EdgeColor', 'none', ...
+             'HandleVisibility', 'off');
+    end
+    
+    xlabel('vDFC Speed (All Timepoints)');
+    ylabel('Frequency');
+    title(sprintf('vDFC Speed Distribution - All Timepoints (Window Size = %d)', W));
+    legend('Location', 'best');
+    grid on;
+    hold off;
+    
+    % Save histogram figure
+    output_dir = 'C:\Codes\Event_Horizon\Work\data\images\age_vs_vDFC';
+    if ~exist(output_dir, 'dir')
+        mkdir(output_dir);
+    end
+    saveas(gcf, fullfile(output_dir, sprintf('vDFC_histogram_alltimepoints_W%d.png', W)));
+    close(gcf);
+    
+    % Perform Kolmogorov-Smirnov tests on concatenated speed series
+    fprintf('Window Size %d - Kolmogorov-Smirnov tests (concatenated speed series):\n', W);
+    
+    % Pairwise KS tests
+    [h_ym, p_ym] = kstest2(young_all_speeds, middle_all_speeds);
+    [h_yo, p_yo] = kstest2(young_all_speeds, old_all_speeds);
+    [h_mo, p_mo] = kstest2(middle_all_speeds, old_all_speeds);
+    
+    fprintf('  Young vs Middle: p = %.6f, h = %d\n', p_ym, h_ym);
+    fprintf('  Young vs Old: p = %.6f, h = %d\n', p_yo, h_yo);
+    fprintf('  Middle vs Old: p = %.6f, h = %d\n', p_mo, h_mo);
+end
+
+fprintf('\nCompleted histogram plots and Kolmogorov-Smirnov tests')
+
+
+%% Plot the significance graph:
+
+
+
+
+%% Get the dFC speeds for during events and between events for each group
+
+% the event files are in:
+event_file = 'c:\Datasets\Main\EventsBYDCopy.csv';
+% Import event file columns
+event_data = readtable(event_file);
+between_boundary_events = event_data.Between_boundary;  % Second last column
+boundary_events = event_data.Event_windows;           %
+
+% get vdfc data only at the events and between events
+% Bin vDFC speed series values for between boundary and event boundary timepoints with length adjustment
+
+% Get indices for event and between-event timepoints
+event_indices = find(boundary_events == 1);
+between_event_indices = find(between_boundary_events == 1);
+
+% Initialize storage for binned values
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    % Process each group
+    for g_idx = 1:length(groups)
+        group_name = groups{g_idx};
+        speed_series = results_all_windows.(field_name).([group_name '_speed_series']);
+        
+        % Initialize storage for this group
+        event_speeds = [];
+        between_event_speeds = [];
+        
+        % Extract speeds for each subject
+        for subj = 1:length(speed_series)
+            subj_speeds = speed_series{subj};
+            speed_series_length = length(subj_speeds);
+            
+            % Truncate event indices to match speed series length
+            valid_event_indices = event_indices(event_indices <= speed_series_length);
+            valid_between_event_indices = between_event_indices(between_event_indices <= speed_series_length);
+            
+            % Extract event boundary speeds (only valid indices)
+            if ~isempty(valid_event_indices)
+                event_speeds = [event_speeds; subj_speeds(valid_event_indices)];
+            end
+            
+            % Extract between-event boundary speeds (only valid indices)
+            if ~isempty(valid_between_event_indices)
+                between_event_speeds = [between_event_speeds; subj_speeds(valid_between_event_indices)];
+            end
+        end
+        
+        % Store binned results
+        results_all_windows.(field_name).([group_name '_event_speeds']) = event_speeds;
+        results_all_windows.(field_name).([group_name '_between_event_speeds']) = between_event_speeds;
+    end
+end
+
+fprintf('Completed binning vDFC speeds for event and between-event timepoints with length adjustment.\n');
+% Plot event and between-event vDFC speeds for each group using BuildSpeedHistogram
+
+%% plotting of events vs non-events distribution
+% Define common bins for all groups
+bins = 25;
+
+% Colors for each group
+colors = {[0.2 0.6 1], [0.2 0.8 0.2], [1 0.4 0.2]};
+group_names = {'Young', 'Middle', 'Old'};
+
+% Loop through window sizes
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    % Create figure for event speeds
+    figure('Position', [100 + (w_idx-1)*300, 100, 1200, 600], 'Visible', 'off');
+    hold on;
+    
+    % Plot histograms for each group - EVENT SPEEDS
+    for g_idx = 1:3
+        group_name = lower(group_names{g_idx});
+        event_speeds = results_all_windows.(field_name).([group_name '_event_speeds']);
+        
+        % Build histogram using BuildSpeedHistogram
+        histo = BuildSpeedHistogram(event_speeds, bins, 0);
+        
+        % Plot histogram line
+        plot(histo.BinCenters, histo.BinCounts, 'Color', colors{g_idx}, ...
+             'LineWidth', 2, 'DisplayName', group_names{g_idx});
+        
+        % Ensure all vectors are row vectors before concatenation
+ %       bin_centers = histo.BinCenters(:)';
+ %       bin_low = histo.BinCounts_low(:)';
+ %       bin_high = histo.Bincounts_high(:)';
+        
+ %       fill([bin_centers, fliplr(bin_centers)], ...
+ %            [bin_low, fliplr(bin_high)], ...
+ %            colors{g_idx}, 'FaceAlpha', 0.2, 'EdgeColor', 'none', ...
+ %            'HandleVisibility', 'off');
+    end
+    
+    xlabel('vDFC Speed (Event Boundaries)');
+    ylabel('Frequency');
+    title(sprintf('vDFC Speed Distribution - Event Boundaries (Window Size = %d)', W));
+    legend('Location', 'best');
+    grid on;
+    hold off;
+    
+    % Save event figure
+    output_dir = 'C:\Codes\Event_Horizon\Work\data\images\age_vs_vDFC';
+    if ~exist(output_dir, 'dir')
+        mkdir(output_dir);
+    end
+    saveas(gcf, fullfile(output_dir, sprintf('vDFC_histogram_events_W%d.png', W)));
+    close(gcf);
+    
+    % Create figure for between-event speeds
+    figure('Position', [100 + (w_idx-1)*300, 100, 1200, 600], 'Visible', 'off');
+    hold on;
+    
+    % Plot histograms for each group - BETWEEN-EVENT SPEEDS
+    for g_idx = 1:3
+        group_name = lower(group_names{g_idx});
+        between_event_speeds = results_all_windows.(field_name).([group_name '_between_event_speeds']);
+        
+        % Build histogram using BuildSpeedHistogram
+        histo = BuildSpeedHistogram(between_event_speeds, bins, 0);
+        
+        % Plot histogram line
+        plot(histo.BinCenters, histo.BinCounts, 'Color', colors{g_idx}, ...
+             'LineWidth', 2, 'DisplayName', group_names{g_idx});
+        
+        % Add confidence intervals as shaded area
+%        fill([histo.BinCenters, fliplr(histo.BinCenters)], ...
+%             [histo.BinCounts_low, fliplr(histo.Bincounts_high)], ...
+%             colors{g_idx}, 'FaceAlpha', 0.2, 'EdgeColor', 'none', ...
+%             'HandleVisibility', 'off');
+    end
+    
+    xlabel('vDFC Speed (Between Events)');
+    ylabel('Frequency');
+    title(sprintf('vDFC Speed Distribution - Between Events (Window Size = %d)', W));
+    legend('Location', 'best');
+    grid on;
+    hold off;
+    
+    % Save between-event figure
+    saveas(gcf, fullfile(output_dir, sprintf('vDFC_histogram_between_events_W%d.png', W)));
+    close(gcf);
+end
+
+fprintf('Completed plotting event and between-event vDFC speed histograms for all')
+
+
+
+
+%% Analysis 1: Directional Change of vDFC Distribution (Events vs Between-Events)
+
+% Initialize storage for directional analysis
+directional_results = struct();
+
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    fprintf('Analyzing directional changes for Window Size %d\n', W);
+    
+    for g_idx = 1:length(groups)
+        group_name = groups{g_idx};
+        
+        % Get event and between-event speeds
+        event_speeds = results_all_windows.(field_name).([group_name '_event_speeds']);
+        between_speeds = results_all_windows.(field_name).([group_name '_between_event_speeds']);
+        
+        % Calculate distributional measures
+        event_mean = mean(event_speeds);
+        between_mean = mean(between_speeds);
+        
+        event_median = median(event_speeds);
+        between_median = median(between_speeds);
+        
+        event_std = std(event_speeds);
+        between_std = std(between_speeds);
+        
+        % Directional analysis
+        mean_shift = event_mean - between_mean;  % Positive = speeding up during events
+        median_shift = event_median - between_median;
+        variability_change = event_std - between_std;  % Positive = more variable during events
+        
+        % Effect size (Cohen's d)
+        pooled_std = sqrt(((length(event_speeds)-1)*event_std^2 + (length(between_speeds)-1)*between_std^2) / ...
+                         (length(event_speeds) + length(between_speeds) - 2));
+        cohens_d = mean_shift / pooled_std;
+        
+        % Statistical tests
+        [h_ttest, p_ttest] = ttest2(event_speeds, between_speeds);
+        [p_ks, h_ks] = kstest2(event_speeds, between_speeds);
+        [p_ranksum, h_ranksum] = ranksum(event_speeds, between_speeds);
+        
+        % Store results
+        directional_results.(field_name).(group_name) = struct(...
+            'mean_shift', mean_shift, ...
+            'median_shift', median_shift, ...
+            'variability_change', variability_change, ...
+            'cohens_d', cohens_d, ...
+            'ttest_p', p_ttest, ...
+            'ks_p', p_ks, ...
+            'ranksum_p', p_ranksum, ...
+            'event_mean', event_mean, ...
+            'between_mean', between_mean);
+    end
+end
+
+% Visualize directional changes across window sizes
+figure('Position', [100, 100, 1500, 500]);
+
+subplot(1, 3, 1);
+hold on;
+for g_idx = 1:length(groups)
+    group_name = groups{g_idx};
+    mean_shifts = arrayfun(@(w) directional_results.(['W' num2str(window_sizes(w))]).(group_name).mean_shift, 1:length(window_sizes));
+    plot(window_sizes, mean_shifts, 'o-', 'LineWidth', 2, 'DisplayName', group_names{g_idx}, 'Color', colors{g_idx});
+end
+axhline(0, '--k', 'Alpha', 0.5);
+xlabel('Window Size');
+ylabel('Mean Shift (Event - Between)');
+title('Directional Change: Mean Speed');
+legend('Location', 'best');
+grid on;
+
+subplot(1, 3, 2);
+hold on;
+for g_idx = 1:length(groups)
+    group_name = groups{g_idx};
+    cohens_d = arrayfun(@(w) directional_results.(['W' num2str(window_sizes(w))]).(group_name).cohens_d, 1:length(window_sizes));
+    plot(window_sizes, cohens_d, 's-', 'LineWidth', 2, 'DisplayName', group_names{g_idx}, 'Color', colors{g_idx});
+end
+axhline(0, '--k', 'Alpha', 0.5);
+xlabel('Window Size');
+ylabel("Effect Size (Cohen's D)");
+title('Effect Size: Events vs Between-Events');
+legend('Location', 'best');
+grid on;
+
+subplot(1, 3, 3);
+hold on;
+for g_idx = 1:length(groups)
+    group_name = groups{g_idx};
+    var_changes = arrayfun(@(w) directional_results.(['W' num2str(window_sizes(w))]).(group_name).variability_change, 1:length(window_sizes));
+    plot(window_sizes, var_changes, '^-', 'LineWidth', 2, 'DisplayName', group_names{g_idx}, 'Color', colors{g_idx});
+end
+axhline(0, '--k', 'Alpha', 0.5);
+xlabel('Window Size');
+ylabel('Variability Change (Event - Between)');
+title('Variability Change');
+legend('Location', 'best');
+grid on;
+
+saveas(gcf, fullfile(output_dir, 'directional_changes_analysis.png'));
+close(gcf);
+
+
+%% Summarize the results of the directional analysis
+fprintf('\n========== DIRECTIONAL ANALYSIS SUMMARY ==========\n');
+
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    fprintf('\nWindow Size %d Results:\n', W);
+    fprintf('%-8s | %-12s | %-12s | %-12s | %-10s | %-10s\n', ...
+        'Group', 'Event Mean', 'Between Mean', 'Mean Shift', 'Direction', 'Significant');
+    fprintf('%s\n', repmat('-', 1, 80));
+    
+    for g_idx = 1:length(groups)
+        group_name = groups{g_idx};
+        result = directional_results.(field_name).(group_name);
+        
+        % Determine direction
+        if result.mean_shift > 0
+            direction = 'INCREASE';
+        else
+            direction = 'DECREASE';
+        end
+        
+        % Determine significance
+        if result.ttest_p < 0.05
+            significant = 'YES';
+        else
+            significant = 'NO';
+        end
+        
+        fprintf('%-8s | %-12.5f | %-12.5f | %-12.5f | %-10s | %-10s\n', ...
+            upper(group_name), result.event_mean, result.between_mean, ...
+            result.mean_shift, direction, significant);
+    end
+end
+
+%% Create summary matrix for visualization
+summary_matrix = zeros(length(window_sizes), length(groups));
+significance_matrix = zeros(length(window_sizes), length(groups));
+
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    for g_idx = 1:length(groups)
+        group_name = groups{g_idx};
+        result = directional_results.(field_name).(group_name);
+        
+        summary_matrix(w_idx, g_idx) = result.mean_shift;
+        significance_matrix(w_idx, g_idx) = result.ttest_p < 0.05;
+    end
+end
+
+%% Plot 1: Speed change direction across window sizes
+figure('Position', [100, 100, 1200, 800]);
+
+% Main heatmap
+subplot(2, 2, [1, 2]);
+imagesc(summary_matrix');
+colorbar;
+title('Mean Speed Change (Event - Between) Across Window Sizes and Groups');
+xlabel('Window Size Index');
+ylabel('Age Group');
+yticks(1:length(groups));
+yticklabels({'Young', 'Middle', 'Old'});
+xticks(1:length(window_sizes));
+xticklabels(arrayfun(@num2str, window_sizes, 'UniformOutput', false));
+
+% Add significance markers
+hold on;
+[sig_rows, sig_cols] = find(significance_matrix');
+for i = 1:length(sig_rows)
+    plot(sig_cols(i), sig_rows(i), 'k*', 'MarkerSize', 15, 'LineWidth', 2);
+end
+hold off;
+
+% Line plot showing trends
+subplot(2, 2, 3);
+hold on;
+for g_idx = 1:length(groups)
+    plot(window_sizes, summary_matrix(:, g_idx), 'o-', 'LineWidth', 2, ...
+         'Color', colors{g_idx}, 'DisplayName', group_names{g_idx});
+end
+%axhline(0, '--k', 'LineWidth', 1);
+xlabel('Window Size');
+ylabel('Mean Speed Change');
+title('Speed Change Trends by Window Size');
+legend('Location', 'best');
+grid on;
+
+% Bar plot for overall effect
+subplot(2, 2, 4);
+overall_effects = mean(summary_matrix, 1);
+bar(overall_effects, 'FaceColor', 'flat');
+colormap(gca, [colors{1}; colors{2}; colors{3}]);
+xlabel('Age Group');
+ylabel('Average Speed Change');
+title('Overall Speed Change by Group');
+xticklabels({'Young', 'Middle', 'Old'});
+grid on;
+
+saveas(gcf, fullfile(output_dir, 'directional_analysis_summary.png'));
+
+%% Plot 2: Histograms of speed increase/decrease for all analysis methods
+
+%% Plot 2: Histograms of speed increase/decrease for all analysis methods (excluding first two windows)
+
+% Collect all mean shifts across all conditions (excluding first two windows)
+all_shifts_filtered = summary_matrix(3:end, :);  % Remove first two rows (windows)
+all_shifts = all_shifts_filtered(:);
+young_shifts = all_shifts_filtered(:, 1);
+middle_shifts = all_shifts_filtered(:, 2);
+old_shifts = all_shifts_filtered(:, 3);
+
+figure('Position', [100, 100, 1500, 600]);
+
+% Histogram 1: All shifts combined
+subplot(1, 3, 1);
+histogram(all_shifts, 15, 'Normalization', 'probability', 'FaceAlpha', 0.7);
+yline(0, '--k', 'LineWidth', 2);
+xlabel('Speed Change (Event - Between)');
+ylabel('Probability');
+title('Distribution of All Speed Changes');
+grid on;
+
+% Add statistics
+mean_shift = mean(all_shifts);
+median_shift = median(all_shifts);
+text(0.05, 0.95, sprintf('Mean: %.4f\nMedian: %.4f', mean_shift, median_shift), ...
+     'Units', 'normalized', 'VerticalAlignment', 'top', ...
+     'BackgroundColor', 'white', 'EdgeColor', 'black');
+
+% Histogram 2: By group
+subplot(1, 3, 2);
+hold on;
+histogram(young_shifts, 10, 'Normalization', 'probability', 'FaceAlpha', 0.7, ...
+          'FaceColor', colors{1}, 'DisplayName', 'Young');
+histogram(middle_shifts, 10, 'Normalization', 'probability', 'FaceAlpha', 0.7, ...
+          'FaceColor', colors{2}, 'DisplayName', 'Middle');
+histogram(old_shifts, 10, 'Normalization', 'probability', 'FaceAlpha', 0.7, ...
+          'FaceColor', colors{3}, 'DisplayName', 'Old');
+yline(0, '--k', 'LineWidth', 2);
+xlabel('Speed Change (Event - Between)');
+ylabel('Probability');
+title('Speed Changes by Age Group');
+legend('Location', 'best');
+grid on;
+
+% Histogram 3: Effect sizes (Cohen's d) - excluding first two windows
+subplot(1, 3, 3);
+all_cohens_d = [];
+for w_idx = 3:length(window_sizes)  % Start from 3rd window
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    for g_idx = 1:length(groups)
+        group_name = groups{g_idx};
+        all_cohens_d = [all_cohens_d; directional_results.(field_name).(group_name).cohens_d];
+    end
+end
+
+histogram(all_cohens_d, 15, 'Normalization', 'probability', 'FaceAlpha', 0.7, 'FaceColor', [0.5 0.5 0.5]);
+yline(0, '--k', 'LineWidth', 2);
+yline(0.2, '--r', 'LineWidth', 1);  % Small effect
+yline(0.5, '--r', 'LineWidth', 1);  % Medium effect
+yline(0.8, '--r', 'LineWidth', 1);  % Large effect
+xlabel("Effect Size (Cohen's d)");
+ylabel('Probability');
+title('Distribution of Effect Sizes');
+grid on;
+
+% Add effect size interpretation
+text(0.05, 0.95, 'Effect Size:\n0.2 = Small\n0.5 = Medium\n0.8 = Large', ...
+     'Units', 'normalized', 'VerticalAlignment', 'top', ...
+     'BackgroundColor', 'white', 'EdgeColor', 'black');
+
+saveas(gcf, fullfile(output_dir, 'speed_change_histograms_filtered.png'));
+
+%% test speed changes per age group
+
+
+
+%% Update summary statistics (excluding first two windows)
+fprintf('\nFiltered analysis (excluding first two windows W=3,12):\n');
+fprintf('Summary: Speed changes range from %.4f to %.4f\n', min(all_shifts), max(all_shifts));
+fprintf('Overall trend: %.1f%% of conditions show speed increase during events\n', ...
+        100 * sum(all_shifts > 0) / length(all_shifts));
+fprintf('Mean effectsize: %.4f\n', mean(all_cohens_d));
+%% Export detailed directional results to .mat file
+save(fullfile(output_dir, 'directional_analysis_detailed.mat'), ...
+     'directional_results', 'summary_matrix', 'significance_matrix', ...
+     'window_sizes', 'groups', 'group_names');
+
+fprintf('\nDirectional analysis completed and saved.\n');
+fprintf('Summary: Speed changes range from %.4f to %.4f\n', min(all_shifts), max(all_shifts));
+fprintf('Overall trend: %.1f%% of conditions show speed increase during events\n', ...
+        100 * sum(all_shifts > 0) / length(all_shifts));
+
+
+
+
+%% Analysis 2: Age Effect on Event Processing Across Window Sizes
+
+% Prepare age data
+all_ages = [young_ages; middle_ages; old_ages];
+
+% remove the first two windows
+all_ages_filtered = all_ages(3:end, :);  % Remove first two windows
+
+% Initialize storage for age analysis
+age_analysis_results = struct();
+
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    fprintf('Analyzing age effects for Window Size %d\n', W);
+    
+    % Calculate median event and between-event speeds for each group
+    young_event_median = median(results_all_windows.(field_name).young_event_speeds);
+    young_between_median = median(results_all_windows.(field_name).young_between_event_speeds);
+    young_event_diff = young_event_median - young_between_median;
+
+    middle_event_median = median(results_all_windows.(field_name).middle_event_speeds);
+    middle_between_median = median(results_all_windows.(field_name).middle_between_event_speeds);
+    middle_event_diff = middle_event_median - middle_between_median;
+
+    old_event_median = median(results_all_windows.(field_name).old_event_speeds);
+    old_between_median = median(results_all_windows.(field_name).old_between_event_speeds);
+    old_event_diff = old_event_median - old_between_median;
+    
+    event_between_diff = [young_event_diff; middle_event_diff; old_event_diff];
+
+    % test if the distribution of event_between_diff is significantly different across age groups
+    [p_ym, h_ym] = kstest2(young_event_diff, middle_event_diff);
+    [p_yo, h_yo] = kstest2(young_event_diff, old_event_diff);
+    [p_mo, h_mo] = kstest2(middle_event_diff, old_event_diff);
+    fprintf('  KS Test Results:\n');
+    fprintf('    Young vs Middle: p = %.6f, h = %d\n', p_ym, h_ym);
+    fprintf('    Young vs Old: p = %.6f, h = %d\n', p_yo, h_yo);
+    fprintf('    Middle vs Old: p = %.6f, h = %d\n', p_mo, h_mo);
+
+
+
+end
+
+%% Visualize age effects across window sizes
+figure('Position', [100, 100, 1800, 600]);
+
+subplot(1, 3, 1);
+hold on;
+event_corrs = arrayfun(@(w) age_analysis_results.(['W' num2str(window_sizes(w))]).r_event_age, 1:length(window_sizes));
+between_corrs = arrayfun(@(w) age_analysis_results.(['W' num2str(window_sizes(w))]).r_between_age, 1:length(window_sizes));
+plot(window_sizes, event_corrs, 'ro-', 'LineWidth', 2, 'DisplayName', 'Event Speeds');
+plot(window_sizes, between_corrs, 'bo-', 'LineWidth', 2, 'DisplayName', 'Between-Event Speeds');
+yline(0, '--k', 'LineWidth', 1);
+xlabel('Window Size');
+ylabel('Correlation with Age');
+title('Age Correlation: Speed vs Age');
+legend('Location', 'best');
+grid on;
+
+subplot(1, 3, 2);
+diff_corrs = arrayfun(@(w) age_analysis_results.(['W' num2str(window_sizes(w))]).r_diff_age, 1:length(window_sizes));
+plot(window_sizes, diff_corrs, 'go-', 'LineWidth', 2, 'DisplayName', 'Event-Between Difference');
+yline(0, '--k', 'LineWidth', 1);
+xlabel('Window Size');
+ylabel('Correlation with Age');
+title('Age Effect on Event Processing Difference');
+legend('Location', 'best');
+grid on;
+
+subplot(1, 3, 3);
+hold on;
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    group_ages = [mean(young_ages), mean(middle_ages), mean(old_ages)];
+    diffs = age_analysis_results.(field_name).event_between_diff;
+    scatter(group_ages, diffs, 100, 'filled', 'DisplayName', sprintf('W=%d', W));
+end
+xlabel('Age Group (Mean Age)');
+ylabel('Event - Between Speed Difference');
+title('Age vs Event Processing Difference');
+legend('Location', 'best');
+grid on;
+
+saveas(gcf, fullfile(output_dir, 'age_effects_analysis.png'));
+%%
+% Visualize age effects - simplified to show dFC speed slowing with age
+figure('Position', [100, 100, 1200, 400]);
+
+% Plot 1: Event speeds by age group
+subplot(1, 3, 1);
+group_ages = [mean(young_ages), mean(middle_ages), mean(old_ages)];
+event_means = [];
+between_means = [];
+
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    young_event = mean(results_all_windows.(field_name).young_event_speeds);
+    middle_event = mean(results_all_windows.(field_name).middle_event_speeds);
+    old_event = mean(results_all_windows.(field_name).old_event_speeds);
+    
+    event_means = [event_means; young_event, middle_event, old_event];
+end
+
+% Average across all windows
+avg_event_means = mean(event_means, 1);
+bar(avg_event_means, 'FaceColor', 'flat');
+colormap(gca, [colors{1}; colors{2}; colors{3}]);
+xlabel('Age Group');
+ylabel('Average dFC Speed (Events)');
+title('dFC Speed During Events');
+xticklabels({'Young', 'Middle', 'Old'});
+grid on;
+
+% Plot 2: Between-event speeds by age group
+subplot(1, 3, 2);
+between_means = [];
+
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    young_between = mean(results_all_windows.(field_name).young_between_event_speeds);
+    middle_between = mean(results_all_windows.(field_name).middle_between_event_speeds);
+    old_between = mean(results_all_windows.(field_name).old_between_event_speeds);
+    
+    between_means = [between_means; young_between, middle_between, old_between];
+end
+
+% Average across all windows
+avg_between_means = mean(between_means, 1);
+bar(avg_between_means, 'FaceColor', 'flat');
+colormap(gca, [colors{1}; colors{2}; colors{3}]);
+xlabel('Age Group');
+ylabel('Average dFC Speed (Between Events)');
+title('dFC Speed Between Events');
+xticklabels({'Young', 'Middle', 'Old'});
+grid on;
+
+% Plot 3: Age vs dFC speed correlation
+subplot(1, 3, 3);
+all_event_speeds = [avg_event_means(1), avg_event_means(2), avg_event_means(3)];
+all_between_speeds = [avg_between_means(1), avg_between_means(2), avg_between_means(3)];
+
+plot(group_ages, all_event_speeds, 'ro-', 'LineWidth', 2, 'MarkerSize', 8, 'DisplayName', 'Events');
+hold on;
+plot(group_ages, all_between_speeds, 'bo-', 'LineWidth', 2, 'MarkerSize', 8, 'DisplayName', 'Between Events');
+
+% Add trend lines
+p_event = polyfit(group_ages, all_event_speeds, 1);
+p_between = polyfit(group_ages, all_between_speeds, 1);
+age_range = linspace(min(group_ages), max(group_ages), 100);
+plot(age_range, polyval(p_event, age_range), 'r--', 'Alpha', 0.7);
+plot(age_range, polyval(p_between, age_range), 'b--', 'Alpha', 0.7);
+
+xlabel('Age (years)');
+ylabel('dFC Speed');
+title('dFC Speed vs Age');
+legend('Location', 'best');
+grid on;
+
+% Calculate and display correlations
+[r_event, p_event_corr] = corr(group_ages', all_event_speeds');
+[r_between, p_between_corr] = corr(group_ages', all_between_speeds');
+
+text(0.05, 0.95, sprintf('Events: r=%.3f, p=%.3f\nBetween: r=%.3f, p=%.3f', ...
+    r_event, p_event_corr, r_between, p_between_corr), ...
+    'Units', 'normalized', 'VerticalAlignment', 'top', ...
+    'BackgroundColor', 'white', 'EdgeColor', 'black');
+
+saveas(gcf, fullfile(output_dir, 'age_dfc_slowing_analysis.png'));
+
+% Print summary
+fprintf('\n=== AGE-RELATED dFC SLOWING ANALYSIS ===\n');
+fprintf('Event speeds: Young=%.4f, Middle=%.4f, Old=%.4f\n', avg_event_means);
+fprintf('Between speeds: Young=%.4f, Middle=%.4f, Old=%.4f\n', avg_between_means);
+fprintf('Event correlation with age: r=%.3f, p=%.3f\n', r_event, p_event_corr);
+fprintf('Between correlation with age: r=%.3f, p=%.3f\n', r_between, p_between_corr);
+
+if r_event < 0 && p_event_corr < 0.05
+    fprintf('Result: Significant dFC SLOWING during events with age\n');
+elseif r_event > 0 && p_event_corr < 0.05
+    fprintf('Result: Significant dFC SPEEDING during events with age\n');
+else
+end
+
+%% median events - median between events diff significance accross age groups
+
+% Initialize storage for individual subject differences
+age_diff_analysis = struct();
+
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    fprintf('\nAnalyzing individual subject differences for Window Size %d\n', W);
+    
+    % Get event and between-event indices
+    event_indices = find(boundary_events == 1);
+    between_event_indices = find(between_boundary_events == 1);
+    
+    % Process each group
+    group_diffs = cell(3, 1);
+    group_names_local = {'young', 'middle', 'old'};
+    
+    for g_idx = 1:3
+        group_name = group_names_local{g_idx};
+        speed_series = results_all_windows.(field_name).([group_name '_speed_series']);
+        
+        individual_diffs = [];
+        
+        % Calculate difference for each subject
+        for subj = 1:length(speed_series)
+            subj_speeds = speed_series{subj};
+            speed_series_length = length(subj_speeds);
+            
+            % Get valid indices
+            valid_event_indices = event_indices(event_indices <= speed_series_length);
+            valid_between_indices = between_event_indices(between_event_indices <= speed_series_length);
+            
+            if ~isempty(valid_event_indices) && ~isempty(valid_between_indices)
+                subj_event_median = median(subj_speeds(valid_event_indices));
+                subj_between_median = median(subj_speeds(valid_between_indices));
+                subj_diff = subj_event_median - subj_between_median;
+                individual_diffs = [individual_diffs; subj_diff];
+            end
+        end
+        
+        group_diffs{g_idx} = individual_diffs;
+    end
+    
+    % Store results
+    age_diff_analysis.(field_name) = struct(...
+        'young_diffs', group_diffs{1}, ...
+        'middle_diffs', group_diffs{2}, ...
+        'old_diffs', group_diffs{3});
+    
+    % Perform KS tests
+    [h_yo, p_yo] = kstest2(group_diffs{1}, group_diffs{3});
+    [h_mo, p_mo] = kstest2(group_diffs{2}, group_diffs{3});
+    [h_ym, p_ym] = kstest2(group_diffs{1}, group_diffs{2});
+    
+    fprintf('Window %d - KS Test Young vs Old: p = %.6f, h = %d\n', W, p_yo, h_yo);
+    fprintf('Window %d - KS Test Middle vs Old: p = %.6f, h = %d\n', W, p_mo, h_mo);
+    fprintf('Window %d - KS Test Young vs Middle: p = %.6f, h = %d\n', W, p_ym, h_ym);
+    
+    % Store KS test results
+    age_diff_analysis.(field_name).ks_young_old_p = p_yo;
+    age_diff_analysis.(field_name).ks_young_old_h = h_yo;
+    age_diff_analysis.(field_name).ks_middle_old_p = p_mo;
+    age_diff_analysis.(field_name).ks_middle_old_h = h_mo;
+    age_diff_analysis.(field_name).ks_young_middle_p = p_ym;
+    age_diff_analysis.(field_name).ks_young_middle_h = h_ym;
+
+end
+
+%% Export KS test results to Excel file with Windows as rows and Analysis Statistics as columns
+
+% Create a comprehensive table for KS test results
+% Rows = Windows, Columns = Analysis Statistics
+ks_results_table = table();
+
+% Initialize the table with window sizes
+ks_results_table.Window = window_sizes';
+
+% Add columns for each comparison's p-values and significance
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    % Get KS test results for this window
+    ks_data = age_diff_analysis.(field_name);
+    
+    % Store results for this row (window)
+    ks_results_table.Young_vs_Old_p(w_idx) = ks_data.ks_young_old_p;
+    ks_results_table.Young_vs_Old_h(w_idx) = ks_data.ks_young_old_h;
+    if ks_data.ks_young_old_h == 1
+        ks_results_table.Young_vs_Old_sig{w_idx} = 'Yes';
+    else
+        ks_results_table.Young_vs_Old_sig{w_idx} = 'No';
+    end
+    
+    ks_results_table.Middle_vs_Old_p(w_idx) = ks_data.ks_middle_old_p;
+    ks_results_table.Middle_vs_Old_h(w_idx) = ks_data.ks_middle_old_h;
+    if ks_data.ks_middle_old_h == 1
+        ks_results_table.Middle_vs_Old_sig{w_idx} = 'Yes';
+    else
+        ks_results_table.Middle_vs_Old_sig{w_idx} = 'No';
+    end
+    
+    ks_results_table.Young_vs_Middle_p(w_idx) = ks_data.ks_young_middle_p;
+    ks_results_table.Young_vs_Middle_h(w_idx) = ks_data.ks_young_middle_h;
+    if ks_data.ks_young_middle_h == 1
+        ks_results_table.Young_vs_Middle_sig{w_idx} = 'Yes';
+    else
+        ks_results_table.Young_vs_Middle_sig{w_idx} = 'No';
+    end
+    
+    % Add group means and standard deviations
+    ks_results_table.Young_Mean(w_idx) = mean(age_diff_analysis.(field_name).young_diffs);
+    ks_results_table.Young_Std(w_idx) = std(age_diff_analysis.(field_name).young_diffs);
+    ks_results_table.Middle_Mean(w_idx) = mean(age_diff_analysis.(field_name).middle_diffs);
+    ks_results_table.Middle_Std(w_idx) = std(age_diff_analysis.(field_name).middle_diffs);
+    ks_results_table.Old_Mean(w_idx) = mean(age_diff_analysis.(field_name).old_diffs);
+    ks_results_table.Old_Std(w_idx) = std(age_diff_analysis.(field_name).old_diffs);
+end
+
+% Display the table
+fprintf('\n=== KS TEST RESULTS SUMMARY (Windows as Rows) ===\n');
+disp(ks_results_table);
+
+% Export to Excel file
+excel_filename = fullfile(output_dir, 'KS_Test_Results_by_Window.xlsx');
+writetable(ks_results_table, excel_filename);
+
+fprintf('\nKS test results exported to: %s\n', excel_filename);
+fprintf('Table structure: Rows = Window sizes, Columns = Analysis statistics\n');
+
+% Print summary
+fprintf('\n=== SUMMARY: Individual Median Differences ===\n');
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    young_mean = mean(age_diff_analysis.(field_name).young_diffs);
+    old_mean = mean(age_diff_analysis.(field_name).old_diffs);
+    p_val = age_diff_analysis.(field_name).ks_young_old_p;
+    
+    fprintf('W=%d: Young=%.4f, Old=%.4f, p=%.4f\n', W, young_mean, old_mean, p_val);
+end
+
+% Save results
+save(fullfile(output_dir, 'individual_median_differences.mat'), 'age_diff_analysis');
+
+fprintf('\nStatistical analysis completed. No plots generated.\n');
+
+%% Visualization and summary
+figure('Position', [100, 100, 1200, 400]);
+
+% Plot differences for each window
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    subplot(1, 3, w_idx);
+    
+    young_diffs = age_diff_analysis.(field_name).young_diffs;
+    old_diffs = age_diff_analysis.(field_name).old_diffs;
+    
+    % Box plot
+    all_diffs = [young_diffs; old_diffs];
+    group_labels = [repmat({'Young'}, length(young_diffs), 1); ...
+                    repmat({'Old'}, length(old_diffs), 1)];
+    
+    boxplot(all_diffs, group_labels);
+    yline(0, '--k', 'LineWidth', 1);
+    ylabel('Event - Between Median Difference');
+    title(sprintf('W=%d (p=%.3f)', W, age_diff_analysis.(field_name).ks_young_old_p));
+    grid on;
+end
+
+saveas(gcf, fullfile(output_dir, 'individual_median_differences.png'));
+
+% Print summary
+fprintf('\n=== SUMMARY: Individual Median Differences ===\n');
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    young_mean = mean(age_diff_analysis.(field_name).young_diffs);
+    old_mean = mean(age_diff_analysis.(field_name).old_diffs);
+    p_val = age_diff_analysis.(field_name).ks_young_old_p;
+    
+    fprintf('W=%d: Young=%.4f, Old=%.4f, p=%.4f\n', W, young_mean, old_mean, p_val);
+end
+
+% Save results
+save(fullfile(output_dir, 'individual_median_differences.mat'), 'age_diff_analysis');
+
+
+
+%% Analysis 3: Comprehensive Statistical Testing
+
+% Create summary table
+summary_table = table();
+row_idx = 1;
+
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    
+    for g_idx = 1:length(groups)
+        group_name = groups{g_idx};
+        
+        % Get results
+        dir_result = directional_results.(field_name).(group_name);
+        
+        % Add to table
+        summary_table.Window(row_idx) = W;
+        summary_table.Group{row_idx} = group_names{g_idx};
+        summary_table.MeanShift(row_idx) = dir_result.mean_shift;
+        summary_table.CohensD(row_idx) = dir_result.cohens_d;
+        summary_table.TTest_p(row_idx) = dir_result.ttest_p;
+        summary_table.KS_p(row_idx) = dir_result.ks_p;
+        summary_table.Significant(row_idx) = dir_result.ttest_p < 0.05;
+        
+        row_idx = row_idx + 1;
+    end
+end
+
+% Display summary
+fprintf('\n=== DIRECTIONAL CHANGE SUMMARY ===\n');
+disp(summary_table);
+
+% Save results
+writetable(summary_table, fullfile(output_dir, 'directional_analysis_summary.csv'));
+
+% Age analysis summary
+age_summary = table();
+for w_idx = 1:length(window_sizes)
+    W = window_sizes(w_idx);
+    field_name = ['W' num2str(W)];
+    age_result = age_analysis_results.(field_name);
+    
+    age_summary.Window(w_idx) = W;
+    age_summary.EventAge_r(w_idx) = age_result.r_event_age;
+    age_summary.EventAge_p(w_idx) = age_result.p_event_age;
+    age_summary.BetweenAge_r(w_idx) = age_result.r_between_age;
+    age_summary.BetweenAge_p(w_idx) = age_result.p_between_age;
+    age_summary.DiffAge_r(w_idx) = age_result.r_diff_age;
+    age_summary.DiffAge_p(w_idx) = age_result.p_diff_age;
+end
+
+fprintf('\n=== AGE EFFECT SUMMARY ===\n');
+disp(age_summary);
+
+writetable(age_summary, fullfile(output_dir, 'age_analysis_summary.csv'));
+
+fprintf('\nAnalysis completed. Results saved to output directory.\n');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%% Process Young Group
+fprintf('\nProcessing Young subjects...\n');
+
+% Get data dimensions
+[n_young_subjects, n_timepoints_young, n_regions_young] = size(young_time_series);
+fprintf('Young group: %d subjects, %d timepoints, %d regions\n', ...
+    n_young_subjects, n_timepoints_young, n_regions_young);
+
+% Initialize storage for results
+young_dfc_speeds = zeros(n_young_subjects, 1);
+young_speed_series = cell(n_young_subjects, 1);
+young_MC_streams = cell(n_young_subjects, 1);
+
+% Process each young subject
+for subj = 1:n_young_subjects
+    % Extract this subject's time series
+    subj_ts = squeeze(young_time_series(subj, :, :)); % Now [timepoints, regions]
+    
+    % Create dFC stream and calculate speeds
+    dfc_stream = TS2dFCstream(subj_ts, W, lag, format);
+    [young_dfc_speeds(subj), young_speed_series{subj}] = dFC_Speeds(dfc_stream, 1);
+    
+    % calculate MC stream
+    young_MC_streams{subj} = dFCstream2MC(dfc_stream, 0);
+
+    % Display progress
+    if mod(subj, 10) == 0 || subj == n_young_subjects
+        fprintf('Processed young subject %d/%d (speed = %.4f)\n', ...
+            subj, n_young_subjects, young_dfc_speeds(subj));
+    end
+end
+
+%% Process Middle Group
+fprintf('\nProcessing Middle subjects...\n');
+
+% Get data dimensions
+[n_middle_subjects, n_timepoints_middle, n_regions_middle] = size(middle_time_series);
+fprintf('Middle group: %d subjects, %d timepoints, %d regions\n', ...
+    n_middle_subjects, n_timepoints_middle, n_regions_middle);
+
+% Initialize storage for results
+middle_dfc_speeds = zeros(n_middle_subjects, 1);
+middle_speed_series = cell(n_middle_subjects, 1);
+middle_MC_streams = cell(n_middle_subjects, 1);
+
+% Process each middle subject
+for subj = 1:n_middle_subjects
+    % Extract this subject's time series
+    subj_ts = squeeze(middle_time_series(subj, :, :)); % Now [timepoints, regions]
+    
+    % Create dFC stream and calculate speeds
+    dfc_stream = TS2dFCstream(subj_ts, W, lag, format);
+    [middle_dfc_speeds(subj), middle_speed_series{subj}] = dFC_Speeds(dfc_stream, 1);
+    
+    % calculate MC stream
+    middle_MC_streams{subj} = dFCstream2MC(dfc_stream, 0);
+
+    % Display progress
+    if mod(subj, 10) == 0 || subj == n_middle_subjects
+        fprintf('Processed middle subject %d/%d (speed = %.4f)\n', ...
+            subj, n_middle_subjects, middle_dfc_speeds(subj));
+    end
+end
+
+%% Process Old Group
+fprintf('\nProcessing Old subjects...\n');
+
+% Get data dimensions
+[n_old_subjects, n_timepoints_old, n_regions_old] = size(old_time_series);
+fprintf('Old group: %d subjects, %d timepoints, %d regions\n', ...
+    n_old_subjects, n_timepoints_old, n_regions_old);
+
+% Initialize storage for results
+old_dfc_speeds = zeros(n_old_subjects, 1);
+old_speed_series = cell(n_old_subjects, 1);
+old_MC_streams = cell(n_old_subjects, 1);
+
+% Process each old subject
+for subj = 1:n_old_subjects
+    % Extract this subject's time series
+    subj_ts = squeeze(old_time_series(subj, :, :)); % Now [timepoints, regions]
+    
+    % Create dFC stream and calculate speeds
+    dfc_stream = TS2dFCstream(subj_ts, W, lag, format);
+    [old_dfc_speeds(subj), old_speed_series{subj}] = dFC_Speeds(dfc_stream, 1);
+    
+    % calculate MC stream
+    old_MC_streams{subj} = dFCstream2MC(dfc_stream, 0);
+    % Display progress
+    if mod(subj, 10) == 0 || subj == n_old_subjects
+        fprintf('Processed old subject %d/%d (speed = %.4f)\n', ...
+            subj, n_old_subjects, old_dfc_speeds(subj));
+    end
+end
+
+%% 
+% test if the distributions are normal
+fprintf('\n=== Normality Tests ===\n');
+[h_young, p_young] = kstest(young_dfc_speeds);
+fprintf('Young group: p-value = %.6f, h = %d (0 = normal, 1 = not normal)\n', ...
+    p_young, h_young);
+[h_middle, p_middle] = kstest(middle_dfc_speeds);
+fprintf('Middle group: p-value = %.6f, h = %d (0 = normal, 1 = not normal)\n', ...
+    p_middle, h_middle);    
+[h_old, p_old] = kstest(old_dfc_speeds);
+fprintf('Old group: p-value = %.6f, h = %d (0 = normal, 1 = not normal)\n', ...
+    p_old, h_old);
+
+%%
+
+%% Do a pairwise t-test between different age groups for dFC speeds
+fprintf('\n=== Pairwise t-tests between groups ===\n');
+[h_young_middle, p_young_middle] = ttest2(young_dfc_speeds, middle_dfc_speeds);
+fprintf('Young vs Middle: t-statistic = %.4f, p-value = %.6f\n', ...
+    h_young_middle, p_young_middle);
+[h_young_old, p_young_old] = ttest2(young_dfc_speeds, old_dfc_speeds);
+fprintf('Young vs Old: t-statistic = %.4f, p-value = %.6f\n', ...
+    h_young_old, p_young_old);
+[h_middle_old, p_middle_old] = ttest2(middle_dfc_speeds, old_dfc_speeds);
+fprintf('Middle vs Old: t-statistic = %.4f, p-value = %.6f\n', ...
+    h_middle_old, p_middle_old);
+
+%% Do a pairwise t-test between different age groups for dFC speeds seeries
+fprintf('\n=== Pairwise t-tests between groups ===\n');
+[h_young_middle, p_young_middle] = ttest2(young_speed_series, middle_speed_series);
+fprintf('Young vs Middle: t-statistic = %.4f, p-value = %.6f\n', ...
+    h_young_middle, p_young_middle);
+[h_young_old, p_young_old] = ttest2(young_speed_series, old_speed_series);
+fprintf('Young vs Old: t-statistic = %.4f, p-value = %.6f\n', ...
+    h_young_old, p_young_old);
+[h_middle_old, p_middle_old] = ttest2(middle_speed_series, old_speed_series);
+fprintf('Middle vs Old: t-statistic = %.4f, p-value = %.6f\n', ...
+    h_middle_old, p_middle_old);
+
+
+%% Do a krushkal-wallis test between different age groups for dFC speeds
+% Combine all dFC speeds and group labels
+all_dfc_speeds = [young_dfc_speeds; middle_dfc_speeds; old_dfc_speeds];
+group_labels = [repmat({'Young'}, numel(young_dfc_speeds), 1); ...
+                repmat({'Middle'}, numel(middle_dfc_speeds), 1); ...
+                repmat({'Old'}, numel(old_dfc_speeds), 1)];
+
+% Perform Kruskal-Wallis test
+[p_kw, tbl_kw, stats_kw] = kruskalwallis(all_dfc_speeds, group_labels, 'off');
+fprintf('\nKruskal-Wallis test across groups: p-value = %.6f\n', p_kw);
+
+% Optionally, perform post-hoc multiple comparisons
+if p_kw < 0.05
+    fprintf('Significant group differences detected. Running post-hoc tests...\n');
+    c_kw = multcompare(stats_kw, 'Display', 'off');
+    disp(array2table(c_kw, 'VariableNames', ...
+        {'Group1','Group2','LowerCI','Difference','UpperCI','pValue'}));
+end
+
+%% krushkal-wallis for group pairwise dFC speed
+% Kruskal-Wallis pairwise tests for dFC speeds between groups
+group_pairs = {'Young', 'Middle'; 'Young', 'Old'; 'Middle', 'Old'};
+speed_data = {young_dfc_speeds, middle_dfc_speeds, old_dfc_speeds};
+
+fprintf('\n=== Pairwise Kruskal-Wallis tests for dFC speeds ===\n');
+for i = 1:size(group_pairs, 1)
+    % Get indices for the two groups
+    idx1 = find(strcmp({'Young','Middle','Old'}, group_pairs{i,1}));
+    idx2 = find(strcmp({'Young','Middle','Old'}, group_pairs{i,2}));
+    % Combine data and labels
+    pair_data = [speed_data{idx1}; speed_data{idx2}];
+    pair_labels = [repmat({group_pairs{i,1}}, numel(speed_data{idx1}), 1); ...
+                   repmat({group_pairs{i,2}}, numel(speed_data{idx2}), 1)];
+    [p, tbl, stats] = kruskalwallis(pair_data, pair_labels, 'off');
+    fprintf('%s vs %s: p-value = %.6f, chi2-stat = %.4f, df = %d\n', ...
+        group_pairs{i,1}, group_pairs{i,2}, p, tbl{2,5}, tbl{2,3});
+end
+
+
+%%
+% Kruskal-Wallis test for typical dFC speeds
+all_dfc_speeds = [young_dfc_speeds; middle_dfc_speeds; old_dfc_speeds];
+group_labels = [repmat({'Young'}, numel(young_dfc_speeds), 1); ...
+                repmat({'Middle'}, numel(middle_dfc_speeds), 1); ...
+                repmat({'Old'}, numel(old_dfc_speeds), 1)];
+
+[p_kw, tbl_kw, stats_kw] = kruskalwallis(all_dfc_speeds, group_labels, 'off');
+fprintf('\nKruskal-Wallis test across groups (typical speeds): p-value = %.6f\n', p_kw);
+
+if p_kw < 0.05
+    fprintf('Significant group differences detected. Running post-hoc tests...\n');
+    c_kw = multcompare(stats_kw, 'Display', 'off');
+    disp(array2table(c_kw, 'VariableNames', ...
+        {'Group1','Group2','LowerCI','Difference','UpperCI','pValue'}));
+end
+
+% Kruskal-Wallis test for dFC speed series (all timepoints pooled)
+all_speed_series = [vertcat(young_speed_series{:}); ...
+                    vertcat(middle_speed_series{:}); ...
+                    vertcat(old_speed_series{:})];
+group_labels_series = [repmat({'Young'}, numel(vertcat(young_speed_series{:})), 1); ...
+                       repmat({'Middle'}, numel(vertcat(middle_speed_series{:})), 1); ...
+                       repmat({'Old'}, numel(vertcat(old_speed_series{:})), 1)];
+
+[p_kw_series, tbl_kw_series, stats_kw_series] = kruskalwallis(all_speed_series, group_labels_series, 'off');
+fprintf('\nKruskal-Wallis test across groups (speed series): p-value = %.6f\n', p_kw_series);
+
+if p_kw_series < 0.05
+    fprintf('Significant group differences detected in speed series. Running post-hoc tests...\n');
+    c_kw_series = multcompare(stats_kw_series, 'Display', 'off');
+    disp(array2table(c_kw_series, 'VariableNames', ...
+        {'Group1','Group2','LowerCI','Difference','UpperCI','pValue'}));
+end
+
+
+%% Save Results and export to CSV
+% Save all results to a .mat file
+save('dfc_all_results.mat', ...
+    'young_dfc_speeds', 'middle_dfc_speeds', 'old_dfc_speeds', ...
+    'young_speed_series', 'middle_speed_series', 'old_speed_series', ...
+    'young_MC_streams', 'middle_MC_streams', 'old_MC_streams', ...
+    'W', 'lag', 'format');
+
+% Export typical dFC speeds to CSV
+T = table( ...
+    [repmat({'Young'}, numel(young_dfc_speeds), 1); ...
+     repmat({'Middle'}, numel(middle_dfc_speeds), 1); ...
+     repmat({'Old'}, numel(old_dfc_speeds), 1)], ...
+    [young_dfc_speeds; middle_dfc_speeds; old_dfc_speeds], ...
+    'VariableNames', {'Group', 'dFC_Speed'});
+writetable(T, 'dfc_speeds_summary.csv');
+
+% Optionally, export MC streams and speed series as .mat files for each group
+save('young_speed_series_MC.mat', 'young_speed_series', 'young_MC_streams', '-v7.3');
+save('middle_speed_series_MC.mat', 'middle_speed_series', 'middle_MC_streams', '-v7.3');
+save('old_speed_series_MC.mat', 'old_speed_series', 'old_MC_streams', '-v7.3');
+
+fprintf('\nAll group results saved to dfc_all_results.mat and CSV exported.\n');
+
+
+
+%% Test to see the distribution of all subjects speed pooled:
+young_speeds_pooled = vertcat(young_speed_series{:});
+middle_speeds_pooled = vertcat(middle_speed_series{:}); 
+old_speeds_pooled = vertcat(old_speed_series{:});
+
+% print the shapes:
+% disp("shape of young" , size(young_speeds_pooled))
+
+%%
+
+%% Display Results Summary
+fprintf('\n=== RESULTS SUMMARY ===\n');
+fprintf('Young group dFC speeds: %.4f ± %.4f (mean ± std)\n', ...
+    mean(young_dfc_speeds), std(young_dfc_speeds));
+fprintf('Old group dFC speeds: %.4f ± %.4f (mean ± std)\n', ...
+    mean(old_dfc_speeds), std(old_dfc_speeds));
+
+%% Visualize Speed Distributions
+figure('Position', [100, 100, 1200, 400]);
+
+% Subplot 1: Box plot comparison
+subplot(1, 3, 1);
+data_for_boxplot = [young_dfc_speeds; old_dfc_speeds];
+groups = [ones(length(young_dfc_speeds), 1); 2*ones(length(old_dfc_speeds), 1)];
+boxplot(data_for_boxplot, groups, 'Labels', {'Young', 'Old'});
+ylabel('dFC Speed');
+title('dFC Speed Distribution by Group');
+grid on;
+
+% Subplot 2: Histograms
+subplot(1, 3, 2);
+histogram(young_dfc_speeds, 'Normalization', 'probability', 'Alpha', 0.7, 'DisplayName', 'Young');
+hold on;
+histogram(old_dfc_speeds, 'Normalization', 'probability', 'Alpha', 0.7, 'DisplayName', 'Old');
+xlabel('dFC Speed');
+ylabel('Probability');
+title('dFC Speed Histograms');
+legend;
+grid on;
+
+% Subplot 3: Individual subject speeds
+subplot(1, 3, 3);
+scatter(ones(length(young_dfc_speeds), 1), young_dfc_speeds, 'o', 'DisplayName', 'Young');
+hold on;
+scatter(2*ones(length(old_dfc_speeds), 1), old_dfc_speeds, 's', 'DisplayName', 'Old');
+errorbar(1, mean(young_dfc_speeds), std(young_dfc_speeds), 'ro', 'LineWidth', 2);
+errorbar(2, mean(old_dfc_speeds), std(old_dfc_speeds), 'bs', 'LineWidth', 2);
+xlim([0.5, 2.5]);
+xticks([1, 2]);
+xticklabels({'Young', 'Old'});
+ylabel('dFC Speed');
+title('Individual Subject dFC Speeds');
+legend;
+grid on;
+
+%% Statistical Comparison
+[h, p, ci, stats] = ttest2(young_dfc_speeds, old_dfc_speeds);
+fprintf('\n=== STATISTICAL COMPARISON ===\n');
+fprintf('Two-sample t-test results:\n');
+fprintf('t-statistic: %.4f\n', stats.tstat);
+fprintf('p-value: %.6f\n', p);
+fprintf('Degrees of freedom: %d\n', stats.df);
+if h
+    fprintf('Result: Significant difference (p < 0.05)\n');
+else
+    fprintf('Result: No significant difference (p >= 0.05)\n');
+end
+
+%% Save Results
+save('dfc_speeds_results.mat', 'young_dfc_speeds', 'old_dfc_speeds', ...
+     'young_speed_series', 'old_speed_series', 'W', 'lag', 'format');
+fprintf('\nResults saved to dfc_speeds_results.mat\n');
+
+
+%% Dfc speed distribution
+% Plot mean and standard deviation of dFC speed series across young subjects
+all_speeds = cell2mat(cellfun(@(x) x(:)', young_speed_series, 'UniformOutput', false));
+series_len = min(cellfun(@length, young_speed_series));
+speeds_mat = cell2mat(cellfun(@(x) x(1:series_len)', young_speed_series, 'UniformOutput', false));
+mean_speed = mean(speeds_mat, 1);
+std_speed = std(speeds_mat, 0, 1);
+
+figure;
+% Plot mean as a line, std as a thick, more opaque line
+plot(1:series_len, mean_speed, '-b', 'LineWidth', 2); hold on;
+plot(1:series_len, mean_speed + std_speed, '-', 'Color', [0 0 1 0.7], 'LineWidth', 4);
+plot(1:series_len, mean_speed - std_speed, '-', 'Color', [0 0 1 0.7], 'LineWidth', 4);
+xlabel('Timepoint');
+ylabel('dFC Speed');
+title('Mean dFC Speed Series (Young Group)');
+grid on;
+
+
+%% Plot the median vDFC value for each time point across all subjects per group and show the interqartile as a shaded area
+% Calculate median and standard deviation for each time point
+series_len = length(young_speed_series{1});
+% Define your events
+events = [ 11  15  19  27  36  74  83  86  98 103 108 125 128 134 138 145 169 177 185];
+
+% Young group plot
+figure('Position', [100, 100, 900, 500]);
+hold on;
+fill([1:series_len, fliplr(1:series_len)], ...
+    [young_median + young_std, fliplr(young_median - young_std)], ...
+    [0.2 0.6 1], 'FaceAlpha', 0.2, 'EdgeColor', 'none');
+plot(1:series_len, young_median, 'Color', [0.2 0.6 1], 'LineWidth', 2, 'DisplayName', 'Young');
+% Add event lines
+for i = 1:length(events)
+    xline(events(i), '--k','color',[1 0 0], 'LineWidth', 0.5, 'Alpha', 0.5);
+end
+xlabel('Timepoint');
+ylabel('dFC Speed');
+title('Median dFC Speed Series with Std (Young Group)');
+legend('Young Std', 'Young Median');
+grid on;
+hold off;
+
+% Middle group plot
+figure('Position', [100, 100, 900, 500]);
+hold on;
+fill([1:series_len, fliplr(1:series_len)], ...
+    [middle_median + middle_std, fliplr(middle_median - middle_std)], ...
+    [0.2 0.8 0.2], 'FaceAlpha', 0.2, 'EdgeColor', 'none');
+plot(1:series_len, middle_median, 'Color', [0.2 0.8 0.2], 'LineWidth', 2, 'DisplayName', 'Middle');
+% Add event lines
+for i = 1:length(events)
+    xline(events(i), '--k','color',[1 0 0], 'LineWidth', 0.5, 'Alpha', 0.5);
+end
+xlabel('Timepoint');
+ylabel('dFC Speed');
+title('Median dFC Speed Series with Std (Middle Group)');
+legend('Middle Std', 'Middle Median');
+grid on;
+hold off;
+
+% Old group plot  
+figure('Position', [100, 100, 900, 500]);
+hold on;
+fill([1:series_len, fliplr(1:series_len)], ...
+    [old_median + old_std, fliplr(old_median - old_std)], ...
+    [1 0.4 0.2], 'FaceAlpha', 0.2, 'EdgeColor', 'none');
+plot(1:series_len, old_median, 'Color', [1 0.4 0.2], 'LineWidth', 2, 'DisplayName', 'Old');
+% Add event lines
+for i = 1:length(events)
+    xline(events(i), '--k','color',[1 0 0], 'LineWidth', 0.5, 'Alpha', 0.5);
+end
+xlabel('Timepoint');
+ylabel('dFC Speed');
+title('Median dFC Speed Series with Std (Old Group)');
+legend('Old Std', 'Old Median');
+grid on;
+hold off;
+
+%% New
+% Compute minimum length for all groups
+% Since all subjects have same length, no need for series_len calculation
+% Just get the length from any subject
+series_len = length(young_speed_series{1});
+
+% Young group: median and IQR (simplified)
+young_mat = cell2mat(cellfun(@(x) x', young_speed_series, 'UniformOutput', false));
+young_median = median(young_mat, 1);
+young_q25 = quantile(young_mat, 0.25, 1);
+young_q75 = quantile(young_mat, 0.75, 1);
+
+% Middle group: median and IQR (simplified)
+middle_mat = cell2mat(cellfun(@(x) x', middle_speed_series, 'UniformOutput', false));
+middle_median = median(middle_mat, 1);
+middle_q25 = quantile(middle_mat, 0.25, 1);
+middle_q75 = quantile(middle_mat, 0.75, 1);
+
+% Old group: median and IQR (simplified)
+old_mat = cell2mat(cellfun(@(x) x', old_speed_series, 'UniformOutput', false));
+old_median = median(old_mat, 1);
+old_q25 = quantile(old_mat, 0.25, 1);
+old_q75 = quantile(old_mat, 0.75, 1);
+
+% Plot for Young Group
+% Define your events
+events = [11 15 19 27 36 74 83 86 98 103 108 125 128 134 138 145 169 177 185];
+
+% Plot for Young Group
+figure;
+fill([1:series_len, fliplr(1:series_len)], [young_q75, fliplr(young_q25)], [0.2 0.6 1], 'FaceAlpha', 0.2, 'EdgeColor', 'none');
+hold on;
+plot(1:series_len, young_median, 'Color', [0.2 0.6 1], 'LineWidth', 2);
+xlim([1 series_len]);     % Set x-axis limits
+ylim([0 0.13]);           % Set y-axis limits (adjust values as needed)
+% Add event lines
+for i = 1:length(events)
+    xline(events(i), '--k', 'Color', [1 0 0], 'LineWidth', 0.5, 'Alpha', 0.5);
+end
+title('Young Group dFC Speed (Median & IQR)');
+xlabel('Timepoint'); ylabel('dFC Speed');
+grid on; hold off;
+
+% Plot for Middle Group
+figure;
+fill([1:series_len, fliplr(1:series_len)], [middle_q75, fliplr(middle_q25)], [0.2 0.8 0.2], 'FaceAlpha', 0.2, 'EdgeColor', 'none');
+hold on;
+plot(1:series_len, middle_median, 'Color', [0.2 0.8 0.2], 'LineWidth', 2);
+xlim([1 series_len]);     % Set x-axis limits
+ylim([0 0.13]);           % Set y-axis limits (adjust values as needed)
+% Add event lines
+for i = 1:length(events)
+    xline(events(i), '--k', 'Color', [1 0 0], 'LineWidth', 0.5, 'Alpha', 0.5);
+end
+title('Middle Group dFC Speed (Median & IQR)');
+xlabel('Timepoint'); ylabel('dFC Speed');
+grid on; hold off;
+
+% Plot for Old Group
+figure;
+fill([1:series_len, fliplr(1:series_len)], [old_q75, fliplr(old_q25)], [1 0.4 0.2], 'FaceAlpha', 0.2, 'EdgeColor', 'none');
+hold on;
+plot(1:series_len, old_median, 'Color', [1 0.4 0.2], 'LineWidth', 2);
+xlim([1 series_len]);     % Set x-axis limits
+ylim([0 0.13]);           % Set y-axis limits (adjust values as needed)
+% Add event lines
+for i = 1:length(events)
+    xline(events(i), '--k', 'Color', [1 0 0], 'LineWidth', 0.5, 'Alpha', 0.5);
+end
+title('Old Group dFC Speed (Median & IQR)');
+xlabel('Timepoint'); ylabel('dFC Speed');
+grid on; hold off;
