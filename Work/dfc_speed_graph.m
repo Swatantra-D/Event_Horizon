@@ -10,10 +10,13 @@ addpath('c:\Codes\Event_Horizon\dFCwalk-main\');
 data_path = 'c:\Codes\Event_Horizon\Work\data\';
 
 
-% Load the data into structures
-load("C:\Codes\Event_Horizon\Work\data\young_time_series_desikan_all.mat")
-load("C:\Codes\Event_Horizon\Work\data\middle_time_series_desikan_all.mat")
-load("C:\Codes\Event_Horizon\Work\data\old_time_series_desikan_all.mat")
+% % Load the data into structures
+% load("C:\Codes\Event_Horizon\Work\data\young_time_series_desikan_all.mat")
+% load("C:\Codes\Event_Horizon\Work\data\middle_time_series_desikan_all.mat")
+% load("C:\Codes\Event_Horizon\Work\data\old_time_series_desikan_all.mat")
+
+% load this data into structures for updated age groups:
+timeseries_data = load("C:\Datasets\Main\timeseries\all_groups_timeseries_desikan.mat");
 
 % image out dir
 output_dir = 'C:\Codes\Event_Horizon\Work\data\images\age_vs_vDFC';
@@ -21,25 +24,40 @@ output_dir = 'C:\Codes\Event_Horizon\Work\data\images\age_vs_vDFC';
 % Access the variables loaded (assuming they are named consistently)
 
 %% Get data dimensions for all groups
-[n_young_subjects, n_timepoints_young, n_regions_young] = size(young_time_series);
-[n_middle_subjects, n_timepoints_middle, n_regions_middle] = size(middle_time_series);
-[n_old_subjects, n_timepoints_old, n_regions_old] = size(old_time_series);
+% [n_young_subjects, n_timepoints_young, n_regions_young] = size(young_time_series);
+% [n_middle_subjects, n_timepoints_middle, n_regions_middle] = size(middle_time_series);
+% [n_old_subjects, n_timepoints_old, n_regions_old] = size(old_time_series);
 
+% updated:
+[n_young_subjects, n_timepoints_young, n_regions_young] = size(timeseries_data.young_time_series);
+[n_middle_subjects, n_timepoints_middle, n_regions_middle] = size(timeseries_data.middle_time_series);
+[n_old_subjects, n_timepoints_old, n_regions_old] = size(timeseries_data.old_time_series);
+[n_very_old_subjects, n_timepoints_very_old, n_regions_very_old] = size(timeseries_data.very_old_time_series);
+
+% get all the timeseries into variables:
+
+young_time_series = timeseries_data.young_time_series;
+middle_time_series = timeseries_data.middle_time_series;
+old_time_series = timeseries_data.old_time_series;
+very_old_time_series = timeseries_data.very_old_time_series;
+
+% print the dimentions
 fprintf('Data dimensions:\n');
 fprintf('Young group: %d subjects, %d timepoints, %d regions\n', n_young_subjects, n_timepoints_young, n_regions_young);
 fprintf('Middle group: %d subjects, %d timepoints, %d regions\n', n_middle_subjects, n_timepoints_middle, n_regions_middle);
 fprintf('Old group: %d subjects, %d timepoints, %d regions\n', n_old_subjects, n_timepoints_old, n_regions_old);
+fprintf('Very old group: %d subjects, %d timepoints, %d regions\n', n_very_old_subjects, n_timepoints_very_old, n_regions_very_old);
 
 %% Loop for Multiple Window Sizes and Groups - Parallelized Version
 % Define different window sizes to test
-window_sizes = [4:85]; % keep it 3-85 preferebly to follow the paper
-lag = 1;       % stride
-format = '3D'; % series of dfc mats
+window_sizes = [4:80]; % keep it 4-80 (9-200 Seconds approx)
+lag = 1;               % stride
+format = '3D';         % series of dfc mats
 
 % Define group information
-groups = {'young', 'middle', 'old'};
-time_series_data = {young_time_series, middle_time_series, old_time_series};
-n_subjects = [n_young_subjects, n_middle_subjects, n_old_subjects];
+groups = {'young', 'middle', 'old', 'very_old'};
+time_series_data = {young_time_series, middle_time_series, old_time_series, very_old_time_series};
+n_subjects = [n_young_subjects, n_middle_subjects, n_old_subjects, n_very_old_subjects];
 
 % Initialize storage for results across window sizes and groups
 results_all_windows = struct();
@@ -65,7 +83,7 @@ parfor w_idx = 1:length(window_sizes)
         % Initialize storage for this group and window size
         dfc_speeds = zeros(n_subj, 1);
         speed_series = cell(n_subj, 1);
-        MC_streams = cell(n_subj, 1);
+        % MC_streams = cell(n_subj, 1);
         
         % Process each subject in current group
         for subj = 1:n_subj
@@ -225,6 +243,17 @@ for w_idx = 1:length(window_sizes)
         old_data(isnan(old_data)) = median(old_data(~isnan(old_data)));
         results_all_windows.(field_name).old_dfc_speeds = old_data;
     end
+
+    % Check and fix very old group
+    % Check and fix very old group
+    very_old_data = results_all_windows.(field_name).very_old_dfc_speeds;
+    very_old_nan_idx = find(isnan(very_old_data));
+    if ~isempty(very_old_nan_idx)
+        nan_report{report_idx} = sprintf('Window %d - Very Old group: NaN at subjects %s', W, mat2str(very_old_nan_idx));
+        report_idx = report_idx + 1;
+        very_old_data(isnan(very_old_data)) = median(very_old_data(~isnan(very_old_data)));
+        results_all_windows.(field_name).very_old_dfc_speeds = very_old_data;
+    end
 end
 
 % Display NaN report
@@ -350,7 +379,6 @@ window_bin_ranges = {4:7, 8:24, 25:90};
 binned_ks_results = struct();
 
 fprintf('\n========== BINNED KS-TEST ANALYSIS ==========\n');
-
 % Loop through each defined bin
 for b_idx = 1:length(window_bins)
     bin_name = window_bins{b_idx};
@@ -360,60 +388,72 @@ for b_idx = 1:length(window_bins)
         upper(bin_name), min(current_bin_windows), max(current_bin_windows));
     
     % --- Step 1: Aggregate all dFC speeds within the current bin ---
-    % Initialize empty arrays to pool all speeds from all subjects across all windows in this bin
     young_binned_speeds = [];
     middle_binned_speeds = [];
     old_binned_speeds = [];
+    very_old_binned_speeds = [];
     
-    % Loop through the window sizes that fall into the current bin
+    % Loop through window sizes in this bin
     for W = current_bin_windows
-        % Check if this window size was actually processed in your main loop
         if ismember(W, window_sizes)
             field_name = ['W' num2str(W)];
-            
-            % Append the speeds for this window to the aggregate array.
-            % This pools the data from all subjects for this window size.
-            young_binned_speeds = [young_binned_speeds; results_all_windows.(field_name).young_dfc_speeds];
-            middle_binned_speeds = [middle_binned_speeds; results_all_windows.(field_name).middle_dfc_speeds];
-            old_binned_speeds = [old_binned_speeds; results_all_windows.(field_name).old_dfc_speeds];
+            young_binned_speeds     = [young_binned_speeds;     results_all_windows.(field_name).young_dfc_speeds];
+            middle_binned_speeds    = [middle_binned_speeds;    results_all_windows.(field_name).middle_dfc_speeds];
+            old_binned_speeds       = [old_binned_speeds;       results_all_windows.(field_name).old_dfc_speeds];
+            very_old_binned_speeds  = [very_old_binned_speeds;  results_all_windows.(field_name).very_old_dfc_speeds];
         end
     end
     
-    % --- Step 2: Perform KS tests on the aggregated data for the bin ---
-    if isempty(young_binned_speeds) || isempty(middle_binned_speeds) || isempty(old_binned_speeds)
-        fprintf('  Skipping bin %s due to no data.\n', bin_name);
+    % --- Step 2: Perform KS tests on aggregated data ---
+    if any([isempty(young_binned_speeds), isempty(middle_binned_speeds), ...
+            isempty(old_binned_speeds), isempty(very_old_binned_speeds)])
+        fprintf('  Skipping bin %s due to insufficient data.\n', bin_name);
         continue;
     end
     
+    % Pairwise KS tests (6 combinations)
     [h_ym, p_ym] = kstest2(young_binned_speeds, middle_binned_speeds);
     [h_mo, p_mo] = kstest2(middle_binned_speeds, old_binned_speeds);
+    [h_ov, p_ov] = kstest2(old_binned_speeds, very_old_binned_speeds);
     [h_yo, p_yo] = kstest2(young_binned_speeds, old_binned_speeds);
+    [h_yv, p_yv] = kstest2(young_binned_speeds, very_old_binned_speeds);
+    [h_mv, p_mv] = kstest2(middle_binned_speeds, very_old_binned_speeds);
     
-    % --- Step 3: Store and display the results for the bin ---
-    binned_ks_results.(bin_name).p_young_vs_middle = p_ym;
-    binned_ks_results.(bin_name).h_young_vs_middle = h_ym;
+    % --- Step 3: Store results ---
+    binned_ks_results.(bin_name).p_young_vs_middle      = p_ym; binned_ks_results.(bin_name).h_young_vs_middle      = h_ym;
+    binned_ks_results.(bin_name).p_middle_vs_old        = p_mo; binned_ks_results.(bin_name).h_middle_vs_old        = h_mo;
+    binned_ks_results.(bin_name).p_old_vs_very_old      = p_ov; binned_ks_results.(bin_name).h_old_vs_very_old      = h_ov;
+    binned_ks_results.(bin_name).p_young_vs_old         = p_yo; binned_ks_results.(bin_name).h_young_vs_old         = h_yo;
+    binned_ks_results.(bin_name).p_young_vs_very_old    = p_yv; binned_ks_results.(bin_name).h_young_vs_very_old    = h_yv;
+    binned_ks_results.(bin_name).p_middle_vs_very_old   = p_mv; binned_ks_results.(bin_name).h_middle_vs_very_old   = h_mv;
     
-    binned_ks_results.(bin_name).p_middle_vs_old = p_mo;
-    binned_ks_results.(bin_name).h_middle_vs_old = h_mo;
-    
-    binned_ks_results.(bin_name).p_young_vs_old = p_yo;
-    binned_ks_results.(bin_name).h_young_vs_old = h_yo;
-    
-    fprintf('  Young vs Middle: p = %.6f, significant = %d\n', p_ym, h_ym);
-    fprintf('  Middle vs Old:   p = %.6f, significant = %d\n', p_mo, h_mo);
-    fprintf('  Young vs Old:    p = %.6f, significant = %d\n', p_yo, h_yo);
+    % --- Step 4: Report (use age ranges instead of labels) ---
+    fprintf('  18-34 vs 35-50:      p = %.6f, significant = %d\n', p_ym, h_ym);
+    fprintf('  35-50 vs 51-65:      p = %.6f, significant = %d\n', p_mo, h_mo);
+    fprintf('  51-65 vs 66-88:      p = %.6f, significant = %d\n', p_ov, h_ov);
+    fprintf('  18-34 vs 51-65:      p = %.6f, significant = %d\n', p_yo, h_yo);
+    fprintf('  18-34 vs 66-88:      p = %.6f, significant = %d\n', p_yv, h_yv);
+    fprintf('  35-50 vs 66-88:      p = %.6f, significant = %d\n', p_mv, h_mv);
 end
 
-% --- Step 4: Create a summary table for better visualization ---
+% --- Step 4: Create a summary table for better visualization (age ranges) ---
 bin_names_col = window_bins';
-p_ym_col = cellfun(@(b) binned_ks_results.(b).p_young_vs_middle, window_bins)';
-p_mo_col = cellfun(@(b) binned_ks_results.(b).p_middle_vs_old, window_bins)';
-p_yo_col = cellfun(@(b) binned_ks_results.(b).p_young_vs_old, window_bins)';
+p_18_34_vs_35_50 = cellfun(@(b) binned_ks_results.(b).p_young_vs_middle, window_bins)';
+p_35_50_vs_51_65 = cellfun(@(b) binned_ks_results.(b).p_middle_vs_old, window_bins)';
+p_18_34_vs_51_65 = cellfun(@(b) binned_ks_results.(b).p_young_vs_old, window_bins)';
 
-summary_table = table(bin_names_col, p_ym_col, p_mo_col, p_yo_col, ...
-    'VariableNames', {'WindowBin', 'p_Young_vs_Middle', 'p_Middle_vs_Old', 'p_Young_vs_Old'});
+summary_table = table( ...
+    bin_names_col, ...
+    p_18_34_vs_35_50, ...
+    p_35_50_vs_51_65, ...
+    p_18_34_vs_51_65, ...
+    'VariableNames', { ...
+        'WindowBin', ...
+        'p_18_34_vs_35_50', ...
+        'p_35_50_vs_51_65', ...
+        'p_18_34_vs_51_65'});
 
-fprintf('\n\n=== BINNED KS-TEST SUMMARY TABLE ===\n');
+fprintf('\n\n=== BINNED KS-TEST SUMMARY TABLE (AGE RANGES) ===\n');
 disp(summary_table);
 
 % % Create plot: 3 rows (comparisons) x window_sizes (columns)
@@ -442,7 +482,7 @@ window_bin_ranges = {4:7, 8:24, 25:90};
 % Initialize a structure to store the binned results
 binned_ks_results = struct();
 
-fprintf('\n========== BINNED KS-TEST ANALYSIS ==========\n');
+fprintf('\n========== BINNED KS-TEST ANALYSIS (4 AGE GROUPS) ==========\n');
 
 % Loop through each defined bin
 for b_idx = 1:length(window_bins)
@@ -452,61 +492,80 @@ for b_idx = 1:length(window_bins)
     fprintf('\n--- Analyzing Window Bin: %s (W = %d to %d) ---\n', ...
         upper(bin_name), min(current_bin_windows), max(current_bin_windows));
     
-    % --- Step 1: Aggregate all dFC speeds within the current bin ---
-    % Initialize empty arrays to pool all speeds from all subjects across all windows in this bin
+    % Aggregate all dFC speed SERIES values across all windows in this bin
     young_binned_speeds = [];
     middle_binned_speeds = [];
     old_binned_speeds = [];
+    very_old_binned_speeds = [];
     
-    % Loop through the window sizes that fall into the current bin
     for W = current_bin_windows
-        % Check if this window size was actually processed in your main loop
         if ismember(W, window_sizes)
             field_name = ['W' num2str(W)];
-            
-            % Append the speeds for this window to the aggregate array.
-            % This pools the data from all subjects for this window size.
-            young_binned_speeds = [young_binned_speeds; vertcat(results_all_windows.(field_name).young_speed_series{:})];
-            middle_binned_speeds = [middle_binned_speeds; vertcat(results_all_windows.(field_name).middle_speed_series{:})];
-            old_binned_speeds = [old_binned_speeds; vertcat(results_all_windows.(field_name).old_speed_series{:})];
+            % Concatenate all timepoints from all subjects
+            young_binned_speeds    = [young_binned_speeds;    vertcat(results_all_windows.(field_name).young_speed_series{:})];
+            middle_binned_speeds   = [middle_binned_speeds;   vertcat(results_all_windows.(field_name).middle_speed_series{:})];
+            old_binned_speeds      = [old_binned_speeds;      vertcat(results_all_windows.(field_name).old_speed_series{:})];
+            very_old_binned_speeds = [very_old_binned_speeds; vertcat(results_all_windows.(field_name).very_old_speed_series{:})];
         end
     end
     
-    % --- Step 2: Perform KS tests on the aggregated data for the bin ---
-    if isempty(young_binned_speeds) || isempty(middle_binned_speeds) || isempty(old_binned_speeds)
-        fprintf('  Skipping bin %s due to no data.\n', bin_name);
+    % Check data availability
+    if any([isempty(young_binned_speeds), isempty(middle_binned_speeds), ...
+            isempty(old_binned_speeds), isempty(very_old_binned_speeds)])
+        fprintf('  Skipping bin %s due to insufficient data.\n', bin_name);
         continue;
     end
     
+    % Pairwise KS tests (6 combinations)
     [h_ym, p_ym] = kstest2(young_binned_speeds, middle_binned_speeds);
-    [h_mo, p_mo] = kstest2(middle_binned_speeds, old_binned_speeds);
     [h_yo, p_yo] = kstest2(young_binned_speeds, old_binned_speeds);
+    [h_yv, p_yv] = kstest2(young_binned_speeds, very_old_binned_speeds);
+    [h_mo, p_mo] = kstest2(middle_binned_speeds, old_binned_speeds);
+    [h_mv, p_mv] = kstest2(middle_binned_speeds, very_old_binned_speeds);
+    [h_ov, p_ov] = kstest2(old_binned_speeds, very_old_binned_speeds);
     
-    % --- Step 3: Store and display the results for the bin ---
-    binned_ks_results.(bin_name).p_young_vs_middle = p_ym;
-    binned_ks_results.(bin_name).h_young_vs_middle = h_ym;
+    % Store results
+    binned_ks_results.(bin_name) = struct( ...
+        'p_young_vs_middle', p_ym, 'h_young_vs_middle', h_ym, ...
+        'p_young_vs_old', p_yo, 'h_young_vs_old', h_yo, ...
+        'p_young_vs_very_old', p_yv, 'h_young_vs_very_old', h_yv, ...
+        'p_middle_vs_old', p_mo, 'h_middle_vs_old', h_mo, ...
+        'p_middle_vs_very_old', p_mv, 'h_middle_vs_very_old', h_mv, ...
+        'p_old_vs_very_old', p_ov, 'h_old_vs_very_old', h_ov);
     
-    binned_ks_results.(bin_name).p_middle_vs_old = p_mo;
-    binned_ks_results.(bin_name).h_middle_vs_old = h_mo;
-    
-    binned_ks_results.(bin_name).p_young_vs_old = p_yo;
-    binned_ks_results.(bin_name).h_young_vs_old = h_yo;
-    
-    fprintf('  Young vs Middle: p = %.6f, significant = %d\n', p_ym, h_ym);
-    fprintf('  Middle vs Old:   p = %.6f, significant = %d\n', p_mo, h_mo);
-    fprintf('  Young vs Old:    p = %.6f, significant = %d\n', p_yo, h_yo);
+    % Display
+    fprintf('  Young vs Middle:     p = %.6f, significant = %d\n', p_ym, h_ym);
+    fprintf('  Young vs Old:        p = %.6f, significant = %d\n', p_yo, h_yo);
+    fprintf('  Young vs Very Old:   p = %.6f, significant = %d\n', p_yv, h_yv);
+    fprintf('  Middle vs Old:       p = %.6f, significant = %d\n', p_mo, h_mo);
+    fprintf('  Middle vs Very Old:  p = %.6f, significant = %d\n', p_mv, h_mv);
+    fprintf('  Old vs Very Old:     p = %.6f, significant = %d\n', p_ov, h_ov);
 end
 
-% --- Step 4: Create a summary table for better visualization ---
-bin_names_col = window_bins';
-p_ym_col = cellfun(@(b) binned_ks_results.(b).p_young_vs_middle, window_bins)';
-p_mo_col = cellfun(@(b) binned_ks_results.(b).p_middle_vs_old, window_bins)';
-p_yo_col = cellfun(@(b) binned_ks_results.(b).p_young_vs_old, window_bins)';
+% Build summary table (fill NaN where missing)
+n_bins = numel(window_bins);
+p_ym_col = nan(n_bins,1); p_yo_col = nan(n_bins,1); p_yv_col = nan(n_bins,1);
+p_mo_col = nan(n_bins,1); p_mv_col = nan(n_bins,1); p_ov_col = nan(n_bins,1);
 
-summary_table = table(bin_names_col, p_ym_col, p_mo_col, p_yo_col, ...
-    'VariableNames', {'WindowBin', 'p_Young_vs_Middle', 'p_Middle_vs_Old', 'p_Young_vs_Old'});
+for b_idx = 1:n_bins
+    bname = window_bins{b_idx};
+    if isfield(binned_ks_results, bname)
+        r = binned_ks_results.(bname);
+        p_ym_col(b_idx) = r.p_young_vs_middle;
+        p_yo_col(b_idx) = r.p_young_vs_old;
+        p_yv_col(b_idx) = r.p_young_vs_very_old;
+        p_mo_col(b_idx) = r.p_middle_vs_old;
+        p_mv_col(b_idx) = r.p_middle_vs_very_old;
+        p_ov_col(b_idx) = r.p_old_vs_very_old;
+    end
+end
 
-fprintf('\n\n=== BINNED KS-TEST SUMMARY TABLE ===\n');
+summary_table = table(window_bins', p_ym_col, p_yo_col, p_yv_col, p_mo_col, p_mv_col, p_ov_col, ...
+    'VariableNames', {'WindowBin', ...
+    'p_Young_vs_Middle','p_Young_vs_Old','p_Young_vs_VeryOld', ...
+    'p_Middle_vs_Old','p_Middle_vs_VeryOld','p_Old_vs_VeryOld'});
+
+fprintf('\n\n=== BINNED KS-TEST SUMMARY TABLE (4 GROUPS) ===\n');
 disp(summary_table);
 
 % % Create plot: 3 rows (comparisons) x window_sizes (columns)
@@ -525,6 +584,214 @@ disp(summary_table);
 
 % Optionally, save the figure
 % saveas(gcf, fullfile(output_dir, 'ks_significance_matrix.png'));
+%% since there were some potential bugs we are retesting box plots
+
+% get the all median dfc values for the three window bins
+
+
+
+
+
+
+
+%% do a box plot for the young vs very old dfc speed median values 
+% --- Box plots of dFC speed series (subject-level medians) for Young vs Very Old across window bins ---
+window_bins = {'short','medium','long'};
+window_bin_ranges = {4:7, 8:24, 25:90};   % adjust as needed
+% Age range display labels
+young_label = '18-35';
+very_old_label = '66-88';
+
+young_bin_values = cell(numel(window_bins),1);
+very_old_bin_values = cell(numel(window_bins),1);
+
+for b = 1:numel(window_bins)
+    bin_windows = intersect(window_bin_ranges{b}, window_sizes); % only processed windows
+    
+    % Preallocate (subjects x windows_in_bin)
+    Y_mat = nan(n_young_subjects, numel(bin_windows));
+    V_mat = nan(n_very_old_subjects, numel(bin_windows));
+    
+    col = 1;
+    for W = bin_windows
+        field_name = ['W' num2str(W)];
+        if ~isfield(results_all_windows, field_name); continue; end
+        
+        y_dfc = results_all_windows.(field_name).young_dfc_speeds;       % subject-level typical (median) speeds
+        v_dfc = results_all_windows.(field_name).very_old_dfc_speeds;
+        
+        Y_mat(1:numel(y_dfc), col) = y_dfc(:);
+        V_mat(1:numel(v_dfc), col) = v_dfc(:);
+        col = col + 1;
+    end
+    
+    % Reduce across windows in bin (median over windows, omit NaNs)
+    young_bin_values{b}    = median(Y_mat, 2, 'omitnan');
+    very_old_bin_values{b} = median(V_mat, 2, 'omitnan');
+    
+    % Remove NaNs (subjects missing all windows in bin)
+    young_bin_values{b}(isnan(young_bin_values{b})) = [];
+    very_old_bin_values{b}(isnan(very_old_bin_values{b})) = [];
+end
+
+fig = figure('Name','dFC Speeds (Typical per Window) : Young vs Very Old','Position',[100 100 1400 450],'Visible','on');
+for b = 1:numel(window_bins)
+    subplot(1,numel(window_bins),b);
+    y_data = young_bin_values{b};
+    v_data = very_old_bin_values{b};
+    all_vals = [y_data; v_data];
+    grp = [repmat({young_label}, numel(y_data),1); repmat({very_old_label}, numel(v_data),1)];
+    
+    if isempty(all_vals)
+        title(sprintf('%s (no data)', window_bins{b}));
+        continue;
+    end
+    
+    boxplot(all_vals, grp, 'Labels', {young_label, very_old_label}, 'Symbol','k.');
+    ylabel('Typical dFC Speed (per subject)');
+    title(sprintf('%s windows', window_bins{b}));
+    grid on;
+    
+    if ~isempty(y_data) && ~isempty(v_data)
+        p_rs = ranksum(y_data, v_data);
+        text(0.5,0.95,sprintf('p=%.3g',p_rs),'Units','normalized','HorizontalAlignment','center', ...
+            'VerticalAlignment','top','BackgroundColor','w');
+    end
+end
+sgtitle('Subject Typical dFC Speeds: Young vs Very Old Across Window Bins');
+
+if ~exist(output_dir,'dir'); mkdir(output_dir); end
+saveas(fig, fullfile(output_dir,'boxplots_young_vs_very_old_window_bins_dfc_speeds.png'));
+
+
+%% box plot for young vs old
+% --- Box plots of dFC speed series (subject-level medians) Young vs Old across window bins ---
+window_bins = {'short','medium','long'};
+window_bin_ranges = {4:7, 8:24, 25:90};   % adjust as needed
+young_label = '18-35';
+old_label = '51-65';
+
+young_bin_medians_YO = cell(numel(window_bins),1);
+old_bin_medians_YO   = cell(numel(window_bins),1);
+
+for b = 1:numel(window_bins)
+    bin_windows = intersect(window_bin_ranges{b}, window_sizes);
+    young_subject_vals = cell(n_young_subjects,1);
+    old_subject_vals   = cell(n_old_subjects,1);
+    
+    for W = bin_windows
+        fname = ['W' num2str(W)];
+        if ~isfield(results_all_windows, fname); continue; end
+        y_series = results_all_windows.(fname).young_speed_series;
+        o_series = results_all_windows.(fname).old_speed_series;
+        for s = 1:min(numel(y_series), n_young_subjects)
+            young_subject_vals{s} = [young_subject_vals{s}; y_series{s}(:)];
+        end
+        for s = 1:min(numel(o_series), n_old_subjects)
+            old_subject_vals{s} = [old_subject_vals{s}; o_series{s}(:)];
+        end
+    end
+    
+    young_bin_medians_YO{b} = cellfun(@(x) median(x,'omitnan'), ...
+        young_subject_vals(~cellfun('isempty',young_subject_vals)));
+    old_bin_medians_YO{b} = cellfun(@(x) median(x,'omitnan'), ...
+        old_subject_vals(~cellfun('isempty',old_subject_vals)));
+end
+
+figYO = figure('Name','dFC Speed Series Boxplots: Young vs Old','Position',[100 100 1400 450],'Visible','on');
+for b = 1:numel(window_bins)
+    subplot(1,numel(window_bins),b);
+    y_data = young_bin_medians_YO{b};
+    o_data = old_bin_medians_YO{b};
+    all_vals = [y_data(:); o_data(:)];
+    groups_bp = [repmat({young_label}, numel(y_data),1); repmat({old_label}, numel(o_data),1)];
+    if isempty(all_vals)
+        title(sprintf('%s (no data)', window_bins{b}));
+        continue;
+    end
+    boxplot(all_vals, groups_bp, 'Labels', {young_label, old_label}, 'Symbol','k.');
+    ylabel('Subject Median dFC Speed');
+    title(sprintf('%s windows', window_bins{b}));
+    grid on;
+    if ~isempty(y_data) && ~isempty(o_data)
+        p_rs = ranksum(y_data, o_data);
+        text(0.5,0.95,sprintf('p=%.3g',p_rs),'Units','normalized','HorizontalAlignment','center', ...
+            'VerticalAlignment','top','BackgroundColor','w');
+    end
+end
+sgtitle('Subject-Level Median dFC Speeds: Young vs Old Across Window Bins');
+if ~exist(output_dir,'dir'); mkdir(output_dir); end
+saveas(figYO, fullfile(output_dir,'boxplots_young_vs_old_window_bins.png'));
+
+
+%% Box plots: pooled whole speed series (all timepoints) Young vs Very Old
+window_bins = {'short','medium','long'};
+window_bin_ranges = {4:7, 8:24, 25:90};
+
+young_pooled_bins = cell(numel(window_bins),1);
+very_old_pooled_bins = cell(numel(window_bins),1);
+
+for b = 1:numel(window_bins)
+    bin_windows = intersect(window_bin_ranges{b}, window_sizes);
+    y_all = [];
+    v_all = [];
+    for W = bin_windows
+        fname = ['W' num2str(W)];
+        if ~isfield(results_all_windows, fname), continue; end
+        y_all = [y_all; vertcat(results_all_windows.(fname).young_speed_series{:})];
+        v_all = [v_all; vertcat(results_all_windows.(fname).very_old_speed_series{:})];
+    end
+    young_pooled_bins{b} = y_all;
+    very_old_pooled_bins{b} = v_all;
+end
+
+figWV = figure('Name','Whole Speed Series: Young vs Very Old','Position',[100 100 1400 450],'Visible','on');
+for b = 1:numel(window_bins)
+    subplot(1,numel(window_bins),b);
+    y_data = young_pooled_bins{b};
+    v_data = very_old_pooled_bins{b};
+    if isempty(y_data) || isempty(v_data)
+        title([window_bins{b} ' (no data)']); axis off; continue;
+    end
+    all_vals = [y_data; v_data];
+    grp = [repmat({'18-35'}, numel(y_data),1); repmat({'66-88'}, numel(v_data),1)];
+    boxplot(all_vals, grp, 'Labels', {'18-35','66-88'}, 'Symbol','k.');
+    ylabel('dFC Speed');
+    title(sprintf('%s windows', window_bins{b}));
+    grid on;
+    % Wilcoxon rank-sum on pooled distributions
+    if ~isempty(y_data) && ~isempty(v_data)
+        p_rs = ranksum(y_data, v_data);
+        text(0.5,0.95,sprintf('p=%.3g',p_rs),'Units','normalized', ...
+            'HorizontalAlignment','center','VerticalAlignment','top', ...
+            'BackgroundColor','w');
+    end
+end
+sgtitle('Whole dFC Speed Series (All Timepoints Pooled): Young vs Very Old');
+
+% Overall pooled (all windows) box plot
+all_young = [];
+all_very_old = [];
+for W = window_sizes
+    fname = ['W' num2str(W)];
+    if ~isfield(results_all_windows, fname), continue; end
+    all_young = [all_young; vertcat(results_all_windows.(fname).young_speed_series{:})];
+    all_very_old = [all_very_old; vertcat(results_all_windows.(fname).very_old_speed_series{:})];
+end
+figure('Name','Whole Speed Series Overall','Position',[100 600 450 450],'Visible','on');
+boxplot([all_young; all_very_old], [repmat({'18-35'},numel(all_young),1); repmat({'66-88'},numel(all_very_old),1)], ...
+    'Labels',{'18-35','66-88'}, 'Symbol','k.');
+ylabel('dFC Speed'); title('All Windows Pooled');
+grid on;
+if ~isempty(all_young) && ~isempty(all_very_old)
+    p_all = ranksum(all_young, all_very_old);
+    text(1.5, max([all_young; all_very_old])*0.98, sprintf('p=%.3g', p_all), ...
+        'HorizontalAlignment','center','BackgroundColor','w');
+end
+
+if ~exist(output_dir,'dir'); mkdir(output_dir); end
+saveas(figWV, fullfile(output_dir,'boxplots_whole_speed_young_vs_very_old_bins.png'));
+saveas(gcf, fullfile(output_dir,'boxplot_whole_speed_young_vs_very_old_allwindows.png'));
 
 %% Plot vdFC values vs frequency for the three different window bins
 
@@ -533,7 +800,7 @@ disp(summary_table);
 window_bins = {'short', 'medium', 'long'};
 window_bin_ranges = {4:7, 8:24, 25:90};
 colors = {[0.2 0.6 1], [0.2 0.8 0.2], [1 0.4 0.2]}; % Blue, Green, Orange for Young, Middle, Old
-group_names = {'Young', 'Middle', 'Old'};
+group_names = {'18-35', '35-50', '51-65'}; % display labels for age ranges
 
 fprintf('\n========== PLOTTING SIMPLE BINNED HISTOGRAMS ==========\n');
 
@@ -609,7 +876,7 @@ end
 window_bins = {'short', 'medium', 'long'};
 window_bin_ranges = {4:7, 8:24, 25:90};
 colors = {[0.2 0.6 1], [0.2 0.8 0.2], [1 0.4 0.2]}; % Blue, Green, Orange for Young, Middle, Old
-group_names = {'Young', 'Middle', 'Old'};
+group_names = {'18-35', '35-50', '51-65'};
 
 fprintf('\n========== PLOTTING SIMPLE BINNED HISTOGRAMS ==========\n');
 
@@ -711,9 +978,9 @@ fig_img = figure('Position', [100, 100, 1800, 500], 'Visible', 'on');
 
 % Store data in a cell array for easier looping
 rep_data = {young_rep_series, middle_rep_series, old_rep_series};
-rep_titles = {sprintf('Young Subject %d', young_subj_idx), ...
-              sprintf('Middle Subject %d', middle_subj_idx), ...
-              sprintf('Old Subject %d', old_subj_idx)};
+rep_titles = {sprintf('18-35 Subject %d', young_subj_idx), ...
+              sprintf('35-50 Subject %d', middle_subj_idx), ...
+              sprintf('51-65 Subject %d', old_subj_idx)};
 
 for i = 1:3
     subplot(1, 3, i);
@@ -758,7 +1025,7 @@ bins = 25;
 
 % Colors for each group
 colors = {[0.2 0.6 1], [0.2 0.8 0.2], [1 0.4 0.2]};
-group_names = {'Young', 'Middle', 'Old'};
+group_names = {'18-35', '35-50', '51-65', '66-88'};
 
 % Loop through window sizes
 for w_idx = 1:length(window_sizes)
@@ -811,7 +1078,7 @@ bins = 25;
 
 % Colors for each group
 colors = {[0.2 0.6 1], [0.2 0.8 0.2], [1 0.4 0.2]};
-group_names = {'Young', 'Middle', 'Old'};
+group_names = {'18-35', '35-50', '51-65'};
 
 % Loop through window sizes
 for w_idx = 1:length(window_sizes)
@@ -874,9 +1141,9 @@ for w_idx = 1:length(window_sizes)
     [h_yo, p_yo] = kstest2(young_all_speeds, old_all_speeds);
     [h_mo, p_mo] = kstest2(middle_all_speeds, old_all_speeds);
     
-    fprintf('  Young vs Middle: p = %.6f, h = %d\n', p_ym, h_ym);
-    fprintf('  Young vs Old: p = %.6f, h = %d\n', p_yo, h_yo);
-    fprintf('  Middle vs Old: p = %.6f, h = %d\n', p_mo, h_mo);
+    fprintf('  18-35 vs 35-50: p = %.6f, h = %d\n', p_ym, h_ym);
+    fprintf('  18-35 vs 51-65: p = %.6f, h = %d\n', p_yo, h_yo);
+    fprintf('  35-50 vs 51-65: p = %.6f, h = %d\n', p_mo, h_mo);
 end
 
 fprintf('\nCompleted histogram plots and Kolmogorov-Smirnov tests')
@@ -2079,9 +2346,9 @@ grid on;
 
 % Subplot 2: Histograms
 subplot(1, 3, 2);
-histogram(young_dfc_speeds, 'Normalization', 'probability', 'Alpha', 0.7, 'DisplayName', 'Young');
+histogram(young_dfc_speeds, 'Normalization', 'probability', 'Alpha', 0.7, 'DisplayName', '18-35');
 hold on;
-histogram(old_dfc_speeds, 'Normalization', 'probability', 'Alpha', 0.7, 'DisplayName', 'Old');
+histogram(old_dfc_speeds, 'Normalization', 'probability', 'Alpha', 0.7, 'DisplayName', '51-65');
 xlabel('dFC Speed');
 ylabel('Probability');
 title('dFC Speed Histograms');
