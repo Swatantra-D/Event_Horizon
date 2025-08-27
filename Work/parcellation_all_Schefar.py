@@ -6,6 +6,7 @@ import sys
 import time
 import glob
 import nilearn
+import tempfile
 import pandas as pd
 import numpy as np
 # import seaborn as sns
@@ -18,9 +19,31 @@ import nilearn.connectome
 
 # from nilearn import masking
 from nilearn.maskers import *
+from joblib import Memory
 
 # start the timer
 start_time = time.time()
+
+# relocating the temporary directory for joblib to a larger space
+# Set temporary directory at the start of your script
+temp_dir = "/scratch/data/r23ab0003/temp_joblib"
+os.makedirs(temp_dir, exist_ok=True)
+
+# Set environment variables
+os.environ['TMPDIR'] = temp_dir
+os.environ['JOBLIB_TEMP_FOLDER'] = temp_dir
+os.environ['TEMP'] = temp_dir
+os.environ['TMP'] = temp_dir
+
+# Override Python's default temp directory
+tempfile.tempdir = temp_dir
+
+print(f"Using temporary directory: {temp_dir}")
+
+# Create custom memory object
+temp_dir = "/scratch/data/r23ab0003/temp_joblib"
+os.makedirs(temp_dir, exist_ok=True)
+memory = Memory(temp_dir, verbose=1)
 
 ## get the paths of the files
 
@@ -53,7 +76,7 @@ subject_ids = [file.split("-")[1][:8] for file in file_list]
 num_files = len(file_list)
 
 # setup nifti masker
-masker = MultiNiftiLabelsMasker(labels_img=atlas, standardize="psc", detrend=False, memory=None, verbose=1, n_jobs=45)
+masker = MultiNiftiLabelsMasker(labels_img=atlas, standardize="psc", detrend=False, memory=memory, verbose=1, n_jobs=45)
 # masker_2 = MultiNiftiLabelsMasker(labels_img=atlas_2, standardize="psc", detrend=False, memory=None, verbose=1, n_jobs=32)
 # masker.fit(file_list[0])
 
@@ -70,7 +93,7 @@ time_series = masker.fit_transform(file_list)
 time_series_all = np.array(time_series)
 # time_series_all_desikan = np.array(time_series_all_desikan)
 # save the time series to a file
-time_series_file = "/iitjhome/r23ab0003/event_horizon/Event_Horizon/Work/data/time_series_schaefer_400.npy"
+time_series_file = "/scratch/data/r23ab0003/dataset/camcan/raw_data/timesereis_files/time_series_schaefer_400.npy"
 # np.save(time_series_file, time_series_all)
 # time_series_file_desikan = "/iitjhome/r23ab0003/event_horizon/Event_Horizon/Work/data/time_series_desikan_68.npy"
 # np.save(time_series_file_desikan, time_series_all_desikan)

@@ -2,18 +2,19 @@
 #SBATCH --job-name=conn_prep
 #SBATCH --output=%j.log
 #SBATCH --error=%j.err
-#SBATCH --partition=fat # Partition Name
-#SBATCH --nodes=1-2
-#SBATCH --cpus-per-task=128
-#SBATCH --mem=500G
-#SBATCH --time=20:00:00
+#SBATCH --partition=fat
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=24
+#SBATCH --ntasks=1
+#SBATCH --mem-per-cpu=14G
+#SBATCH --time=08:00:00
 
-export OMP_NUM_THREADS=100
+export OMP_NUM_THREADS=22
 
 module load matlab
 
 # Define the path to your MATLAB script
-MATLAB_SCRIPT="/iitjhome/r23ab0003/matlab_scripts/twenty_sub_connbatch.m"
+MATLAB_SCRIPT="/iitjhome/r23ab0003/event_horizon/Event_Horizon/HPC_scripts/mat_files/conn_all_final_resting.m"
 
 # Run the MATLAB script
 matlab -nodisplay -nosplash -r "run('$MATLAB_SCRIPT'); exit;"
