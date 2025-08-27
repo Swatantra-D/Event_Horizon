@@ -1,0 +1,11 @@
+{Error using cd
+Unable to change current folder to
+'/iitjhome/r23ab0003/event_horizon/Event_Horizon/HPC_scripts/mat_files/conn_all_final_resting.m'
+(Name is nonexistent or not a folder).
+
+Error in conn_all_final_resting (line 11)
+cd(data_folder);
+
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+} 
