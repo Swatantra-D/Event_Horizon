@@ -59,11 +59,11 @@ atlas_2 = "/iitjhome/r23ab0003/roi_files/Desikan_space-MNI152NLin6_res-2x2x2.nii
 nilearn_memory = "/scratch/data/r23ab0003/dataset/camcan/raw_data/nilearn_temp"
 
 
-# get all the files starting with "dswausub-CC" for each group
+# get all the files starting with "dswausub" (not just "dswausub-CC") for each group
 file_list = []
 
 data_dir = base_data_dir
-file_pattern = os.path.join(data_dir, "group*", "sub-CC*", "func", "dswausub-CC*.nii.gz")
+file_pattern = os.path.join(data_dir, "group*", "sub-*", "epi_rest", "dswausub-CC*.nii.gz")
 file_list.extend(glob.glob(file_pattern, recursive=True))
 
 # file_pattern = os.path.join(data_dir, "dswausub-CC*.nii")
