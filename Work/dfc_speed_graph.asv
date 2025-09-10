@@ -16,7 +16,8 @@ data_path = 'c:\Codes\Event_Horizon\Work\data\';
 % load("C:\Codes\Event_Horizon\Work\data\old_time_series_desikan_all.mat")
 
 % load this data into structures for updated age groups:
-timeseries_data = load("C:\Datasets\Main\timeseries\all_groups_timeseries_desikan.mat");
+%timeseries_data = load("C:\Datasets\Main\timeseries\all_groups_timeseries_desikan.mat");
+timeseries_data = load("C:\Datasets\Main\timeseries\all_groups_timeseries_resting_desikan.mat");
 
 % image out dir
 output_dir = 'C:\Codes\Event_Horizon\Work\data\images\age_vs_vDFC';
@@ -43,6 +44,7 @@ very_old_time_series = timeseries_data.very_old_time_series;
 
 % import the subject ids and age data
 sub_info = readtable("C:\Codes\Event_Horizon\Work\data\subjects_age_info.csv");
+sub_info = readtable("C:\Codes\Event_Horizon\Work\data\subjects_resting_age_info.csv");
 
 % subject ages
 young_sub_age = sub_info.age(1:n_young_subjects);
@@ -611,12 +613,12 @@ for r = 1:numel(window_bin_ranges)
     for W = current_bin_windows
         field_name = ['W' num2str(W)];
         young_binned_speeds    = [young_binned_speeds    results_all_windows.(field_name).young_dfc_speeds];
-        middle_binned_speeds   = [middle_binned_speeds;  results_all_windows.(field_name).middle_dfc_speeds];
+        middle_binned_speeds   = [middle_binned_speeds  results_all_windows.(field_name).middle_dfc_speeds];
         old_binned_speeds      = [old_binned_speeds      results_all_windows.(field_name).old_dfc_speeds];
         very_old_binned_speeds = [very_old_binned_speeds results_all_windows.(field_name).very_old_dfc_speeds];
     end
     median_data.(['young_' window_bin_ranges_type{r}]) = young_binned_speeds;
-    median_data.(['middle_' window_bin_ranges_type{r}]) = young_binned_speeds;
+    median_data.(['middle_' window_bin_ranges_type{r}]) = middle_binned_speeds;
     median_data.(['old_' window_bin_ranges_type{r}]) = old_binned_speeds;
     median_data.(['very_old_' window_bin_ranges_type{r}]) = very_old_binned_speeds;
 end
@@ -645,7 +647,17 @@ very_old_median_vdfc_short = median(median_data.very_old_short,2);
 disp("median_calc_success")
 
 %% check the size of all the median vector's lengths
+% Check the size of all the median vector's lengths
+young_sizes = [length(young_median_vdfc_long), length(young_median_vdfc_medium), length(young_median_vdfc_short)];
+middle_sizes = [length(middle_median_vdfc_long), length(middle_median_vdfc_medium), length(middle_median_vdfc_short)];
+old_sizes = [length(old_median_vdfc_long), length(old_median_vdfc_medium), length(old_median_vdfc_short)];
+very_old_sizes = [length(very_old_median_vdfc_long), length(very_old_median_vdfc_medium), length(very_old_median_vdfc_short)];
 
+disp('Sizes of median vectors:');
+disp(['Young: ', num2str(young_sizes)]);
+disp(['Middle: ', num2str(middle_sizes)]);
+disp(['Old: ', num2str(old_sizes)]);
+disp(['Very Old: ', num2str(very_old_sizes)]);
 
 
 %%
@@ -680,7 +692,7 @@ xlabel('age')
 ylabel('vdFC')
 text(mean(x), mean(y), ['p-value: ', num2str(pval)],'FontSize', 12, 'BackgroundColor', 'w')
 
-%% line with age vs age
+%% line with age vs vdfc
 
 x = [young_sub_age; middle_sub_age; old_sub_age ; very_old_age];
 y = [young_median_vdfc_long; middle_median_vdfc_long; old_median_vdfc_long; very_old_median_vdfc_long];
@@ -693,7 +705,17 @@ ylabel('vdFC')
 text(mean(x), mean(y), ['p-value: ', num2str(pval)],'FontSize', 12, 'BackgroundColor', 'w')
 
 
-%%  
+%%  line with age vs vdfc medium sliding window
+clear x y;
+x = [young_sub_age; middle_sub_age; old_sub_age ; very_old_age];
+y = [young_median_vdfc_medium; middle_median_vdfc_medium; old_median_vdfc_medium; very_old_median_vdfc_medium];
+
+mdl = fitlm(x, y);     % Fit linear model
+pval = mdl.Coefficients.pValue(2);  % 2nd row: slope coefficient
+plot(mdl)              % Automatically plots data and fitted line
+xlabel('age')
+ylabel('vdFC')
+text(mean(x), mean(y), ['p-value: ', num2str(pval)],'FontSize', 12, 'BackgroundColor', 'w')
 
 
 

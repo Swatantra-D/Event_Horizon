@@ -16,7 +16,9 @@ data_path = 'c:\Codes\Event_Horizon\Work\data\';
 % load("C:\Codes\Event_Horizon\Work\data\old_time_series_desikan_all.mat")
 
 % load this data into structures for updated age groups:
-timeseries_data = load("C:\Datasets\Main\timeseries\all_groups_timeseries_desikan.mat");
+%timeseries_data =
+%load("C:\Datasets\Main\timeseries\all_groups_timeseries_desikan.mat"); %  movie watching
+timeseries_data = load("C:\Datasets\Main\timeseries\all_groups_timeseries_resting_desikan.mat"); % resting state
 
 % image out dir
 output_dir = 'C:\Codes\Event_Horizon\Work\data\images\age_vs_vDFC';
@@ -43,6 +45,7 @@ very_old_time_series = timeseries_data.very_old_time_series;
 
 % import the subject ids and age data
 sub_info = readtable("C:\Codes\Event_Horizon\Work\data\subjects_age_info.csv");
+sub_info = readtable("C:\Codes\Event_Horizon\Work\data\subjects_resting_age_info.csv"); % for resting state 
 
 % subject ages
 young_sub_age = sub_info.age(1:n_young_subjects);
