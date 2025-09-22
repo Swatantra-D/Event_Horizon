@@ -9,6 +9,15 @@ addpath('c:\Codes\Event_Horizon\dFCwalk-main\');
 % Define paths and load data
 data_path = 'c:\Codes\Event_Horizon\Work\data\';
 
+% import the new data and subject info
+% Requires npy-matlab: https://github.com/kwikteam/npy-matlab
+addpath('path_to_npy_matlab'); % Set this to where npy-matlab is located
+
+
+% Subject ids
+
+
+%%
 
 % % Load the data into structures
 % load("C:\Codes\Event_Horizon\Work\data\young_time_series_desikan_all.mat")
