@@ -13,7 +13,7 @@ data_path = 'C:\Datasets\Main\Work_data\time_series_mat';
 resting_desikan = load('c:\Datasets\Main\Work_data\time_series_mat\all_groups_timeseries_resting_desikan.mat');
 resting_schaefer = load('c:\Datasets\Main\Work_data\time_series_mat\all_groups_timeseries_resting_schaefer.mat');
 
-% movie watching data
+% resting watching data
 
 
 % Subject ids
@@ -28,7 +28,7 @@ metadata_rst = load('c:\Datasets\Main\Work_data\time_series_mat\metadata_rst.mat
 
 % load this data into structures for updated age groups:
 %timeseries_data =
-%load("C:\Datasets\Main\timeseries\all_groups_timeseries_desikan.mat"); %  movie watching
+%load("C:\Datasets\Main\timeseries\all_groups_timeseries_desikan.mat"); %  resting watching
 % timeseries_data = load("C:\Datasets\Main\Work_data\time_series_mat\all_groups_timeseries_resting_schaefer.mat"); % resting state
 
 % image out dir
@@ -36,7 +36,7 @@ timestamp = datestr(now, 'yyyymmdd_HHMMSS');
 output_dir = fullfile('C:\Datasets\Main\results', [timestamp 'rst_result'])
 mkdir(output_dir);
 % Access the variables loaded (assuming they are named consistently)
-
+vdfc_folder = 'C:\Datasets\Main\vdfc_variables\';
 %% Get data dimensions for all groups
 % [n_young_subjects, n_timepoints_young, n_regions_young] = size(young_time_series);
 % [n_middle_subjects, n_timepoints_middle, n_regions_middle] = size(middle_time_series);
@@ -173,7 +173,7 @@ end
 
 %% save the scefar_results value as a mat file
 % Save the results_all_windows struct to a .mat file
-% save(fullfile(output_dir, 'results_all_windows_schefar.mat'), 'results_all_windows');
+save(fullfile(output_dir, 'results_all_windows_schefar.mat'), 'results_all_windows');
 
 %% Clean up parallel pool
 % delete(gcp('nocreate'));
@@ -270,16 +270,22 @@ end
 disp('NaN replacement and metadata update done.');
 
 %% display the number of subjects of each group in the results_all_windows struct
+% Define age ranges for each group
+group_age_ranges = {'18-34', '35-50', '51-64', '65-88'};
+
 for g = 1:length(group_names)
-    group = group_names{g};
+    age_range = group_age_ranges{g};
     n_subj = n_subjects_updated(g);
-    fprintf('Group %s: %d subjects after NaN removal\n', group, n_subj);
+    fprintf('Group Age %s: %d subjects after NaN removal\n', age_range, n_subj);
 end
 
 %% save the results
 % save the scefar_results value as a mat file
 % Save the results_all_windows struct to a .mat file
 % save(fullfile(output_dir, 'results_all_windows_schefar.mat'), 'results_all_windows');
+%% Load the data
+
+groups = {'young', 'middle', 'old', 'very_old'};
 
 
 
@@ -730,7 +736,7 @@ figure;
 scatter(x_short, y_short)
 xlabel('Age (years)')
 ylabel('vdFC Speed')
-title('Short Window (4-8): Age vs vdFC Speed (Young vs Very Old)')
+title('Short Window (4-8): Age vs vdFC Speed age: 18-35 vs 65-88')
 text(mean(x_short), mean(y_short), ['r: ', num2str(corr_short, '%.4f') ', p: ' num2str(pval_corr_short, '%.4f')],'FontSize', 12, 'BackgroundColor', 'w')
 saveas(gcf, 'C:\Codes\Event_Horizon\Work\data\images\20250921_184500_result\medium_window_age_vs_vdfc_fit_all_young_very_old.png')
 
@@ -740,7 +746,7 @@ figure;
 scatter(x_medium, y_medium)
 xlabel('Age (years)')
 ylabel('vdFC Speed')
-title('Medium Window (9-30): Age vs vdFC Speed (Young vs Very Old)')
+title('Medium Window (9-30): Age vs vdFC Speed age: 18-35 vs 65-88')
 text(mean(x_medium), mean(y_medium), ['r: ', num2str(corr_medium, '%.4f') ', p: ' num2str(pval_corr_medium, '%.4f')],'FontSize', 12, 'BackgroundColor', 'w')
 saveas(gcf, 'C:\Codes\Event_Horizon\Work\data\images\20250921_184500_result\medium_window_age_vs_vdfc_fit_young_very_old.png')
 
@@ -750,7 +756,7 @@ figure;
 scatter(x_long, y_long)
 xlabel('Age (years)')
 ylabel('vdFC Speed')
-title('Long Window (31-107): Age vs vdFC Speed (Young vs Very Old)')
+title('Long Window (31-107): Age vs vdFC Speed age: 18-35 vs 65-88')
 text(mean(x_long), mean(y_long), ['r: ', num2str(corr_long, '%.4f') ', p: ' num2str(pval_corr_long, '%.4f')],'FontSize', 12, 'BackgroundColor', 'w')
 saveas(gcf, 'C:\Codes\Event_Horizon\Work\data\images\20250921_184500_result\medium_window_age_vs_vdfc_fit_young_very_old.png')
 
@@ -778,7 +784,7 @@ figure;
 plot(mdl_young_vs_old_short)
 xlabel('Age (years)')
 ylabel('vdFC Speed')
-title('Short Window (4-8): Age vs vdFC Speed (Young vs Very Old)')
+title('Short Window (4-8): Age vs vdFC Speed age: 18-35 vs 65-88')
 text(mean(x_short), mean(y_short), ['p-value: ', num2str(mdl_young_vs_old_short.Coefficients.pValue(2), '%.4f')],'FontSize', 12, 'BackgroundColor', 'w')
 saveas(gcf, 'C:\Codes\Event_Horizon\Work\data\images\20250921_184500_result\short_window_fit_young_vs_very_old.png')
 hold off
@@ -790,7 +796,7 @@ figure;
 plot(mdl_young_vs_old_medium)
 xlabel('Age (years)')
 ylabel('vdFC Speed')
-title('Medium Window (9-30): Age vs vdFC Speed (Young vs Very Old)')
+title('Medium Window (9-30): Age vs vdFC Speed age: 18-35 vs 65-88')
 text(mean(x_medium), mean(y_medium), ['p-value: ', num2str(mdl_young_vs_old_medium.Coefficients.pValue(2), '%.4f')],'FontSize', 12, 'BackgroundColor', 'w')
 saveas(gcf, 'C:\Codes\Event_Horizon\Work\data\images\20250921_184500_result\medium_window_fit_young_vs_very_old.png')
 hold off
@@ -801,7 +807,7 @@ figure;
 plot(mdl_young_vs_old_long)
 xlabel('Age (years)')
 ylabel('vdFC Speed')
-title('Long Window (31-107): Age vs vdFC Speed (Young vs Very Old)')
+title('Long Window (31-107): Age vs vdFC Speed age: 18-35 vs 65-88')
 text(mean(x_long), mean(y_long), ['p-value: ', num2str(mdl_young_vs_old_long.Coefficients.pValue(2), '%.4f')],'FontSize', 12, 'BackgroundColor', 'w')
 saveas(gcf, 'C:\Codes\Event_Horizon\Work\data\images\20250921_184500_result\long_window_fit_young_vs_very_old.png')
 hold off
@@ -825,45 +831,401 @@ middle_vdfc_short = vertcat(speed_series_merged.middle_short{:});
 
 %% long windows 
 % Plotting as histograms
-
 % Plotting histograms for long vdfc values of the four age groups
 figure;
 hold on;
-histogram(young_vdfc_long, 50, 'FaceColor', 'y', 'FaceAlpha', 0.3, 'DisplayName', 'Young');
-histogram(very_old_vdfc_long, 50, 'FaceColor', 'b', 'FaceAlpha', 0.3, 'DisplayName', 'Very Old');
-histogram(old_vdfc_long, 50, 'FaceColor', 'g', 'FaceAlpha', 0.3, 'DisplayName', 'Old');
-histogram(middle_vdfc_long, 50, 'FaceColor', 'm', 'FaceAlpha', 0.3, 'DisplayName', 'Middle');
+% histogram(young_vdfc_long, 50, 'FaceColor', 'y', 'FaceAlpha', 0.3, 'DisplayName', 'Age: 18-34');
+histogram(very_old_vdfc_long, 50, 'FaceColor', 'b', 'FaceAlpha', 0.3, 'DisplayName', 'Age: 65-88');
+histogram(middle_vdfc_long, 50, 'FaceColor', 'g', 'FaceAlpha', 0.3, 'DisplayName', 'Age: 35-50');
+% histogram(old_vdfc_long, 50, 'FaceColor', 'm', 'FaceAlpha', 0.3, 'DisplayName', 'Age: 51-64');
 xlabel('vdFC Speed');
 ylabel('Frequency');
 title('Histogram of Long vdFC Values for Different Age Groups');
 legend('show');
 hold off;
-
 %% middle windows 
 figure;
 hold on;
-histogram(young_vdfc_middle, 50, 'FaceColor', 'y', 'FaceAlpha', 0.1, 'DisplayName', 'Young');
-% histogram(very_old_vdfc_middle, 50, 'FaceColor', 'b', 'FaceAlpha', 0.1, 'DisplayName', 'Very Old');
-% histogram(old_vdfc_middle, 50, 'FaceColor', 'g', 'FaceAlpha', 0.1, 'DisplayName', 'Old');
-histogram(middle_vdfc_middle, 50, 'FaceColor', 'm', 'FaceAlpha', 0.1, 'DisplayName', 'Middle');
+histogram(young_vdfc_middle, 50, 'FaceColor', 'y', 'FaceAlpha', 0.1, 'DisplayName', 'age: 18-34');
+histogram(very_old_vdfc_middle, 50, 'FaceColor', 'b', 'FaceAlpha', 0.1, 'DisplayName', 'age: 65-88');
+histogram(middle_vdfc_middle, 50, 'FaceColor', 'g', 'FaceAlpha', 0.1, 'DisplayName', 'age: 35-50');
+histogram(old_vdfc_middle, 50, 'FaceColor', 'm', 'FaceAlpha', 0.1, 'DisplayName', 'age: 51-64');
 xlabel('vdFC Speed');
 ylabel('Frequency');
 title('Histogram of Medium vdFC Values for Different Age Groups');
 legend('show');
 hold off;
-
 
 %% short windows
 
 %% 
 figure;
 hold on;
-histogram([young_vdfc_middle; middle_vdfc_middle], 50, 'FaceColor', 'y', 'FaceAlpha', 0.1, 'DisplayName', 'Young');
-histogram([old_vdfc_middle; very_old_vdfc_middle], 50, 'FaceColor', 'b', 'FaceAlpha', 0.1, 'DisplayName', '');
-% histogram(old_vdfc_middle, 50, 'FaceColor', 'g', 'FaceAlpha', 0.1, 'DisplayName', 'Old');
-% histogram(middle_vdfc_middle, 50, 'FaceColor', 'm', 'FaceAlpha', 0.1, 'DisplayName', 'Middle');
+histogram([young_vdfc_middle; old_vdfc_middle], 50, 'FaceColor', 'y', 'FaceAlpha', 0.1, 'DisplayName', 'age: 18-34');
+histogram([very_old_vdfc_middle; middle_vdfc_middle], 50, 'FaceColor', 'b', 'FaceAlpha', 0.1, 'DisplayName', 'age: 65-88');
+% histogram(old_vdfc_middle, 50, 'FaceColor', 'g', 'FaceAlpha', 0.1, 'DisplayName', 'age: 35-50');
+% histogram(middle_vdfc_middle, 50, 'FaceColor', 'm', 'FaceAlpha', 0.1, 'DisplayName', '51-64');
 xlabel('vdFC Speed');
 ylabel('Frequency');
 title('Histogram of Medium vdFC Values for Different Age Groups');
 legend('show');
 hold off;
+
+
+
+%% Extract histogram details from BuildMultiSpeedHistogram
+
+
+% Short window distribution (4-6 TR)
+young_speeds_short = vertcat(speed_series_merged.young_short{:});
+middle_speeds_short = vertcat(speed_series_merged.middle_short{:});
+old_speeds_short = vertcat(speed_series_merged.old_short{:});
+very_old_speeds_short = vertcat(speed_series_merged.very_old_short{:});
+
+% Get histogram data without plotting for Short window
+SpeedsCell_short = {young_speeds_short, middle_speeds_short, old_speeds_short, very_old_speeds_short};
+Labels = {'18-34 yrs', '35-50 yrs', '51-65 yrs', '66-88 yrs'};
+
+% Call function with plotting = 0 to get data only
+histo_data_short = BuildMultiSpeedHistogram(SpeedsCell_short, Labels, 30, 0);
+
+% Extract bin centers and counts for Short window
+bin_centers_short = histo_data_short(1).BinCenters;  % Same for all groups
+young_counts_short = histo_data_short(1).BinCounts;
+middle_counts_short = histo_data_short(2).BinCounts;
+old_counts_short = histo_data_short(3).BinCounts;
+very_old_counts_short = histo_data_short(4).BinCounts;
+
+% Plot with custom styling for Short window
+figure;
+plot(bin_centers_short, young_counts_short, 'b-', 'LineWidth', 2, 'DisplayName', '18-34 yrs');
+hold on;
+plot(bin_centers_short, middle_counts_short, 'r-', 'LineWidth', 2, 'DisplayName', '35-50 yrs');
+plot(bin_centers_short, old_counts_short, 'g-', 'LineWidth', 2, 'DisplayName', '51-65 yrs');
+plot(bin_centers_short, very_old_counts_short, 'm-', 'LineWidth', 2, 'DisplayName', '66-88 yrs');
+legend('show');
+xlabel('dFC Speed');
+ylabel('Frequency Density');
+title('Short Window');
+grid on;
+
+% save the plot to output dir
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_all_groups_short.png'));
+
+%% Get histogram data without plotting for Medium window
+
+% Medium window distribution (7-24 TR)
+young_speeds_medium = vertcat(speed_series_merged.young_medium{:});
+middle_speeds_medium = vertcat(speed_series_merged.middle_medium{:});
+old_speeds_medium = vertcat(speed_series_merged.old_medium{:});
+very_old_speeds_medium = vertcat(speed_series_merged.very_old_medium{:});
+
+% merge
+SpeedsCell_medium = {young_speeds_medium, middle_speeds_medium, old_speeds_medium, very_old_speeds_medium};
+Labels = {'18-34 yrs', '35-50 yrs', '51-65 yrs', '66-88 yrs'};
+% Call function with plotting = 0 to get data only
+histo_data_medium = BuildMultiSpeedHistogram(SpeedsCell_medium, Labels, 50, 0);
+
+% Extract bin centers and counts for Medium window
+bin_centers_medium = histo_data_medium(1).BinCenters;  % Same for all groups
+young_counts_medium = histo_data_medium(1).BinCounts;
+middle_counts_medium = histo_data_medium(2).BinCounts;
+old_counts_medium = histo_data_medium(3).BinCounts;
+very_old_counts_medium = histo_data_medium(4).BinCounts;
+
+% Plot with custom styling for Medium window
+figure;
+plot(bin_centers_medium, young_counts_medium, 'b-', 'LineWidth', 2, 'DisplayName', '18-34 yrs');
+hold on;
+plot(bin_centers_medium, middle_counts_medium, 'r-', 'LineWidth', 2, 'DisplayName', '35-50 yrs');
+plot(bin_centers_medium, old_counts_medium, 'g-', 'LineWidth', 2, 'DisplayName', '51-65 yrs');
+plot(bin_centers_medium, very_old_counts_medium, 'm-', 'LineWidth', 2, 'DisplayName', '66-88 yrs');
+legend('show');
+xlabel('dFC Speed');
+ylabel('Frequency Density');
+title('Medium Window');
+grid on;
+
+% save the plot to output dir
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_all_groups_middle.png'));
+
+%% Get histogram data without plotting for Long window
+
+% Long window distribution (25-85 TR)
+young_speeds_long = vertcat(speed_series_merged.young_long{:});
+middle_speeds_long = vertcat(speed_series_merged.middle_long{:});
+old_speeds_long = vertcat(speed_series_merged.old_long{:});
+very_old_speeds_long = vertcat(speed_series_merged.very_old_long{:});
+
+% merge
+SpeedsCell_long = {young_speeds_long, middle_speeds_long, old_speeds_long, very_old_speeds_long};
+Labels = {'18-34 yrs', '35-50 yrs', '51-65 yrs', '66-88 yrs'};
+% Call function with plotting = 0 to get data only
+histo_data_long = BuildMultiSpeedHistogram(SpeedsCell_long, Labels, 50, 0);
+
+% Extract bin centers and counts for Long window
+bin_centers_long = histo_data_long(1).BinCenters;  % Same for all groups
+young_counts_long = histo_data_long(1).BinCounts;
+middle_counts_long = histo_data_long(2).BinCounts;
+old_counts_long = histo_data_long(3).BinCounts;
+very_old_counts_long = histo_data_long(4).BinCounts;
+
+% Plot with custom styling for Long window
+figure;
+plot(bin_centers_long, young_counts_long, 'b-', 'LineWidth', 2, 'DisplayName', '18-34 yrs');
+hold on;
+plot(bin_centers_long, middle_counts_long, 'r-', 'LineWidth', 2, 'DisplayName', '35-50 yrs');
+plot(bin_centers_long, old_counts_long, 'g-', 'LineWidth', 2, 'DisplayName', '51-65 yrs');
+plot(bin_centers_long, very_old_counts_long, 'm-', 'LineWidth', 2, 'DisplayName', '66-88 yrs');
+legend('show');
+xlabel('dFC Speed');
+ylabel('Frequency Density');
+title('Long Window');
+grid on;
+
+% save the plot to output dir
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_all_groups_long.png'));
+
+%% komogrov smirnov test for all the three window bins
+
+% Define age group names for easier reference
+age_groups = {'young', 'middle', 'old', 'very_old'};
+age_group_labels = {'18-34 yrs', '35-50 yrs', '51-65 yrs', '66-88 yrs'};
+
+% Initialize storage for KS test results
+ks_results = struct();
+
+%% KS tests for Short window (4-6 TR)
+fprintf('\n=== KOLMOGOROV-SMIRNOV TESTS - SHORT WINDOW (4-6 TR) ===\n');
+speed_data_short = {young_speeds_short, middle_speeds_short, old_speeds_short, very_old_speeds_short};
+
+% Create comparison matrix for short window
+n_groups = length(speed_data_short);
+ks_h_short = zeros(n_groups, n_groups);
+ks_p_short = zeros(n_groups, n_groups);
+ks_stat_short = zeros(n_groups, n_groups);
+
+for i = 1:n_groups
+    for j = 1:n_groups
+        if i ~= j
+            [h, p, ks_stat] = kstest2(speed_data_short{i}, speed_data_short{j});
+            ks_h_short(i,j) = h;
+            ks_p_short(i,j) = p;
+            ks_stat_short(i,j) = ks_stat;
+            fprintf('%s vs %s: KS-stat = %.4f, p = %.4f\n', ...
+                age_group_labels{i}, age_group_labels{j}, ks_stat, p);
+        end
+    end
+end
+
+% Store results for short window
+ks_results.short.h_matrix = ks_h_short;
+ks_results.short.p_matrix = ks_p_short;
+ks_results.short.stat_matrix = ks_stat_short;
+
+%% KS tests for Medium window (7-24 TR)
+fprintf('\n=== KOLMOGOROV-SMIRNOV TESTS - MEDIUM WINDOW (7-24 TR) ===\n');
+speed_data_medium = {young_speeds_medium, middle_speeds_medium, old_speeds_medium, very_old_speeds_medium};
+
+% Create comparison matrix for medium window
+ks_h_medium = zeros(n_groups, n_groups);
+ks_p_medium = zeros(n_groups, n_groups);
+ks_stat_medium = zeros(n_groups, n_groups);
+
+for i = 1:n_groups
+    for j = 1:n_groups
+        if i ~= j
+            [h, p, ks_stat] = kstest2(speed_data_medium{i}, speed_data_medium{j});
+            ks_h_medium(i,j) = h;
+            ks_p_medium(i,j) = p;
+            ks_stat_medium(i,j) = ks_stat;
+            fprintf('%s vs %s: KS-stat = %.4f, p = %.4f\n', ...
+                age_group_labels{i}, age_group_labels{j}, ks_stat, p);
+        end
+    end
+end
+
+% Store results for medium window
+ks_results.medium.h_matrix = ks_h_medium;
+ks_results.medium.p_matrix = ks_p_medium;
+ks_results.medium.stat_matrix = ks_stat_medium;
+
+%% KS tests for Long window (25-85 TR)
+fprintf('\n=== KOLMOGOROV-SMIRNOV TESTS - LONG WINDOW (25-85 TR) ===\n');
+speed_data_long = {young_speeds_long, middle_speeds_long, old_speeds_long, very_old_speeds_long};
+
+% Create comparison matrix for long window
+ks_h_long = zeros(n_groups, n_groups);
+ks_p_long = zeros(n_groups, n_groups);
+ks_stat_long = zeros(n_groups, n_groups);
+
+for i = 1:n_groups
+    for j = 1:n_groups
+        if i ~= j
+            [h, p, ks_stat] = kstest2(speed_data_long{i}, speed_data_long{j});
+            ks_h_long(i,j) = h;
+            ks_p_long(i,j) = p;
+            ks_stat_long(i,j) = ks_stat;
+            fprintf('%s vs %s: KS-stat = %.4f, p = %.4f\n', ...
+                age_group_labels{i}, age_group_labels{j}, ks_stat, p);
+        end
+    end
+end
+
+% Store results for long window
+ks_results.long.h_matrix = ks_h_long;
+ks_results.long.p_matrix = ks_p_long;
+ks_results.long.stat_matrix = ks_stat_long;
+
+%% Create summary tables for KS test results
+
+% Short window summary table
+comparisons = {};
+ks_statistics = [];
+p_values = [];
+significant = {};
+
+idx = 1;
+for i = 1:n_groups
+    for j = i+1:n_groups  % Only upper triangle to avoid duplicates
+        comparisons{idx} = [age_group_labels{i} ' vs ' age_group_labels{j}];
+        ks_statistics(idx) = ks_stat_short(i,j);
+        p_values(idx) = ks_p_short(i,j);
+        significant{idx} = ks_h_short(i,j);
+        idx = idx + 1;
+    end
+end
+
+ks_summary_short = table(comparisons', ks_statistics', p_values', significant', ...
+    'VariableNames', {'Comparison', 'KS_Statistic', 'P_Value', 'Significant'});
+
+% Medium window summary table
+comparisons = {};
+ks_statistics = [];
+p_values = [];
+significant = {};
+
+idx = 1;
+for i = 1:n_groups
+    for j = i+1:n_groups
+        comparisons{idx} = [age_group_labels{i} ' vs ' age_group_labels{j}];
+        ks_statistics(idx) = ks_stat_medium(i,j);
+        p_values(idx) = ks_p_medium(i,j);
+        significant{idx} = ks_h_medium(i,j);
+        idx = idx + 1;
+    end
+end
+
+ks_summary_medium = table(comparisons', ks_statistics', p_values', significant', ...
+    'VariableNames', {'Comparison', 'KS_Statistic', 'P_Value', 'Significant'});
+
+% Long window summary table
+comparisons = {};
+ks_statistics = [];
+p_values = [];
+significant = {};
+
+idx = 1;
+for i = 1:n_groups
+    for j = i+1:n_groups
+        comparisons{idx} = [age_group_labels{i} ' vs ' age_group_labels{j}];
+        ks_statistics(idx) = ks_stat_long(i,j);
+        p_values(idx) = ks_p_long(i,j);
+        significant{idx} = ks_h_long(i,j);
+        idx = idx + 1;
+    end
+end
+
+ks_summary_long = table(comparisons', ks_statistics', p_values', significant', ...
+    'VariableNames', {'Comparison', 'KS_Statistic', 'P_Value', 'Significant'});
+
+%% Display summary tables
+fprintf('\n=== KS TEST SUMMARY TABLES ===\n');
+fprintf('\nShort Window (4-6 TR):\n');
+disp(ks_summary_short);
+
+fprintf('\nMedium Window (7-24 TR):\n');
+disp(ks_summary_medium);
+
+fprintf('\nLong Window (25-85 TR):\n');
+disp(ks_summary_long);
+
+%% Save KS test results to CSV files
+writetable(ks_summary_short, fullfile(output_dir, 'ks_test_results_short_window_resting.csv'));
+writetable(ks_summary_medium, fullfile(output_dir, 'ks_test_results_medium_window_resting.csv'));
+writetable(ks_summary_long, fullfile(output_dir, 'ks_test_results_long_window_resting.csv'));
+
+% Save the complete KS results structure
+save(fullfile(output_dir, 'ks_test_results_all_windows_resting.mat'), 'ks_results');
+
+fprintf('\nKS test results saved to CSV files and MAT file.\n');
+
+
+%% Calculate and display summary statistics for each window and age group
+fprintf('\n=== SUMMARY STATISTICS ===\n');
+
+% Short window statistics
+fprintf('\nShort Window (4-6 TR):\n');
+fprintf('Group\t\tMedian\t\tIQR\t\tStd Dev\n');
+fprintf('18-34 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(young_speeds_short), iqr(young_speeds_short), std(young_speeds_short));
+fprintf('35-50 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(middle_speeds_short), iqr(middle_speeds_short), std(middle_speeds_short));
+fprintf('51-65 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(old_speeds_short), iqr(old_speeds_short), std(old_speeds_short));
+fprintf('66-88 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(very_old_speeds_short), iqr(very_old_speeds_short), std(very_old_speeds_short));
+
+% Medium window statistics
+fprintf('\nMedium Window (7-24 TR):\n');
+fprintf('Group\t\tMedian\t\tIQR\t\tStd Dev\n');
+fprintf('18-34 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(young_speeds_medium), iqr(young_speeds_medium), std(young_speeds_medium));
+fprintf('35-50 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(middle_speeds_medium), iqr(middle_speeds_medium), std(middle_speeds_medium));
+fprintf('51-65 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(old_speeds_medium), iqr(old_speeds_medium), std(old_speeds_medium));
+fprintf('66-88 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(very_old_speeds_medium), iqr(very_old_speeds_medium), std(very_old_speeds_medium));
+
+% Long window statistics
+fprintf('\nLong Window (25-85 TR):\n');
+fprintf('Group\t\tMedian\t\tIQR\t\tStd Dev\n');
+fprintf('18-34 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(young_speeds_long), iqr(young_speeds_long), std(young_speeds_long));
+fprintf('35-50 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(middle_speeds_long), iqr(middle_speeds_long), std(middle_speeds_long));
+fprintf('51-65 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(old_speeds_long), iqr(old_speeds_long), std(old_speeds_long));
+fprintf('66-88 yrs\t%.4f\t\t%.4f\t\t%.4f\n', median(very_old_speeds_long), iqr(very_old_speeds_long), std(very_old_speeds_long));
+
+%% Create summary statistics table and save to CSV
+% Short window stats table
+short_stats = table({'18-34 yrs'; '35-50 yrs'; '51-65 yrs'; '66-88 yrs'}, ...
+    [median(young_speeds_short); median(middle_speeds_short); median(old_speeds_short); median(very_old_speeds_short)], ...
+    [iqr(young_speeds_short); iqr(middle_speeds_short); iqr(old_speeds_short); iqr(very_old_speeds_short)], ...
+    [std(young_speeds_short); std(middle_speeds_short); std(old_speeds_short); std(very_old_speeds_short)], ...
+    'VariableNames', {'Age_Group', 'Median', 'IQR', 'Std_Dev'});
+
+% Medium window stats table
+medium_stats = table({'18-34 yrs'; '35-50 yrs'; '51-65 yrs'; '66-88 yrs'}, ...
+    [median(young_speeds_medium); median(middle_speeds_medium); median(old_speeds_medium); median(very_old_speeds_medium)], ...
+    [iqr(young_speeds_medium); iqr(middle_speeds_medium); iqr(old_speeds_medium); iqr(very_old_speeds_medium)], ...
+    [std(young_speeds_medium); std(middle_speeds_medium); std(old_speeds_medium); std(very_old_speeds_medium)], ...
+    'VariableNames', {'Age_Group', 'Median', 'IQR', 'Std_Dev'});
+
+% Long window stats table
+long_stats = table({'18-34 yrs'; '35-50 yrs'; '51-65 yrs'; '66-88 yrs'}, ...
+    [median(young_speeds_long); median(middle_speeds_long); median(old_speeds_long); median(very_old_speeds_long)], ...
+    [iqr(young_speeds_long); iqr(middle_speeds_long); iqr(old_speeds_long); iqr(very_old_speeds_long)], ...
+    [std(young_speeds_long); std(middle_speeds_long); std(old_speeds_long); std(very_old_speeds_long)], ...
+    'VariableNames', {'Age_Group', 'Median', 'IQR', 'Std_Dev'});
+
+% Create combined summary statistics table
+% Add window type column to each stats table
+short_stats.Window_Type = repmat({'Short (4-6 TR)'}, height(short_stats), 1);
+medium_stats.Window_Type = repmat({'Medium (7-24 TR)'}, height(medium_stats), 1);
+long_stats.Window_Type = repmat({'Long (25-85 TR)'}, height(long_stats), 1);
+
+% Reorder columns to have Window_Type first
+short_stats = short_stats(:, {'Window_Type', 'Age_Group', 'Median', 'IQR', 'Std_Dev'});
+medium_stats = medium_stats(:, {'Window_Type', 'Age_Group', 'Median', 'IQR', 'Std_Dev'});
+long_stats = long_stats(:, {'Window_Type', 'Age_Group', 'Median', 'IQR', 'Std_Dev'});
+
+% Combine all tables
+combined_stats = [short_stats; medium_stats; long_stats];
+
+% Save combined statistics table
+writetable(combined_stats, fullfile(output_dir, 'summary_stats_all_windows_resting.csv'));
+
+
+%% 

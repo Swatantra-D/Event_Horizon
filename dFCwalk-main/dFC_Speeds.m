@@ -63,6 +63,8 @@ for s = 1:(nslices - 1)
     end
 end
 
+Speeds(isnan(Speeds)) = 0; % Replace any NaN values with zero
+
 typSpeed = median(Speeds);
 
     
