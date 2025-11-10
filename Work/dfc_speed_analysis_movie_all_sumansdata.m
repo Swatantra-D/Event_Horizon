@@ -16,9 +16,11 @@ data_path = 'C:\Datasets\Main\Work_data\time_series_mat';
 % movie watching data
 
 % new data from suman saha
-movie_aal = load("C:\Users\Swata\Downloads\camcan_preproc_data\movie_sorted.mat");
-
+movie_aal = load("C:\Datasets\Main\camcan_preproc_data_suman\movie_sorted.mat");
+movie_aal_dtd = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_movie_detrended.mat");
 % Subject ids
+smt_aal = load("C:\Datasets\Main\camcan_preproc_data_suman\smt_sorted.mat");
+rst_aal = load("C:\Datasets\Main\camcan_preproc_data_suman\rest_sorted.mat");
 % metadata_rst = load('c:\Datasets\Main\Work_data\time_series_mat\metadata_rst.mat'); % for now we use the same subjects
 
 %%
@@ -91,7 +93,7 @@ vdfc_folder = 'C:\Datasets\Main\vdfc_variables\';
 % very_old_age([21, 28]) = []; % Remove ages of faulty subjects from very old group
 %% nans
 %% Find NaNs within all timeseries
-
+movie_aal = smt_aal;
 %% Find NaN values by region across all subjects
 fprintf('\n=== NaN VALUES BY BRAIN REGION ===\n');
 
@@ -117,6 +119,35 @@ for region = 1:n_regions
 end
 
 fprintf('\nTotal regions with NaN values: %d/%d\n', sum(region_nan_counts > 0), n_regions);
+%%
+%% Find NaN values by region across all subjects
+fprintf('\n=== NaN VALUES BY BRAIN REGION ===\n');
+
+% Get total number of regions from first subject
+n_regions = size( rst_aal.rest_sorted{1, 2}, 2);
+region_nan_counts = zeros(n_regions, 1);
+
+% Count NaNs per region across all subjects
+for i = 1:size( rst_aal.rest_sorted, 1)
+    ts =  rst_aal.rest_sorted{i, 2};
+    for region = 1:n_regions
+        region_nan_counts(region) = region_nan_counts(region) + sum(isnan(ts(:, region)));
+    end
+end
+
+% Display regions with NaN values
+fprintf('Regions with NaN values:\n');
+fprintf('Region\tNaN Count\n');
+for region = 1:n_regions
+    if region_nan_counts(region) > 0
+        fprintf('%d\t%d\n', region, region_nan_counts(region));
+    end
+end
+
+fprintf('\nTotal regions with NaN values: %d/%d\n', sum(region_nan_counts > 0), n_regions);
+
+%%
+
 
 %% just renaming as aal for minimal code edits for now
 % movie_aal = movie_aal;
@@ -127,10 +158,24 @@ for i = 1:size(movie_aal.movie_sorted, 1)
 end
 
 fprintf('Column 109 removed from all %d timeseries matrices\n', size(movie_aal.movie_sorted, 1));
+%%
+for i = 1:size(rst_aal.rest_sorted, 1)
+    rst_aal.rest_sorted{i, 2}(:, 109) = [];
+end
+for i = 1:size(smt_aal.smt_sorted, 1)
+    smt_aal.smt_sorted{i, 2}(:, 109) = [];
+end
+
 %% timeseries data 
 time_series_data = movie_aal.movie_sorted(:,2);
+% time_series_data_smt = smt_aal.smt_sorted(:,2);
+% time_series_data_rst = rst_aal.rest_sorted(:,2);
 
-
+%% export timeseries
+output_path = "C:\Datasets\Main\sumans_data";
+% save(fullfile(output_path, 'timeseries_115_suman_movie.mat'),'time_series_data');
+save(fullfile(output_path, 'timeseries_115_suman_rst.mat'),'time_series_data_rst');
+save(fullfile(output_path, 'timeseries_115_suman_smt.mat'),'time_series_data_smt');
 %% create the four age groups time series and age vectors
 % S = movie_aal.movie_sorted;
 
@@ -574,14 +619,6 @@ age_data.very_old = very_old_age;
 % text(mean(x), mean(y), ['p-value: ', num2str(pval)],'FontSize', 12, 'BackgroundColor', 'w')
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-
-
-
-
-
-
 
 
 

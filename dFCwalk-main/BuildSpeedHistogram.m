@@ -56,4 +56,5 @@ if (plotting)
     PlotSpeedHisto(Histo)
     xlabel 'dFC speed'
     ylabel 'Frequency'
+    % hold on
 end

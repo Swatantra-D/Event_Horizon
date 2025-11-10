@@ -24,11 +24,11 @@ xo = find(tril(ones(n),-1));
 
 FCm = corr(TS);
 
-if any(isnan(FCm(:)))
-    % fprintf('NaN detected in correlation matrix\n');
-    % Optional: replace NaN with 0 or handle differently
-    FCm(isnan(FCm)) = 0;
-end
+% if any(isnan(FCm(:)))
+%     % fprintf('NaN detected in correlation matrix\n');
+%     % Optional: replace NaN with 0 or handle differently
+%     FCm(isnan(FCm)) = 0;
+% end
 
 FCv = FCm(xo);
 

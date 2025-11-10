@@ -65,7 +65,7 @@ if (strcmp(format, '3D'))
         k = k+1;
         % compute FC matrix for each lag column between wstart and wstop
         dFCstream(1:n, 1:n, k) = TS2FC(TS(wstart:wstop, :), '2D');
-        dFCstream(isnan(dFCstream)) = 0;
+        % dFCstream(isnan(dFCstream)) = 0;
         wstart = wstart + lag;
         wstop = wstop + lag;
     end
