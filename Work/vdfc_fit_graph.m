@@ -17,7 +17,27 @@ age = cell2mat(age);
 timestamp = datestr(now, 'yyyymmdd_HHMMSS');
 output_dir = fullfile('C:\Datasets\Main\results', [timestamp 'vdfc_analysis_result']);
 mkdir(output_dir);
+cd(output_dir);
 % Access the variables loaded (assuming they are named consistently)
+
+%% instantiate vdfc
+movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_movie_suman.mat");
+movie_vdfc_speeds = movie_vdfc.vidFC_speeds_movie{2};
+rst_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_rest_suman.mat");
+rst_vdfc_speeds = rst_vdfc.vidFC_speeds_rest{2};
+smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_smt_suman.mat");
+smt_vdfc_speeds = smt_vdfc.vidFC_speeds_smt{2};
+movie_raw = load("C:\Datasets\Main\camcan_preproc_data_suman\movie_sorted.mat");
+disp("loaded data");
+age = movie_raw.movie_sorted(:,3); % age column
+% convert age to numeric
+age = cell2mat(age);
+% image out dir
+timestamp = datestr(now, 'yyyymmdd_HHMMSS');
+output_dir = fullfile('C:\Datasets\Main\results', [timestamp 'ivdfc_analysis_result']);
+mkdir(output_dir);
+cd(output_dir);
+
 %% merge speed series columns per subject
 speed_series_merged_movie = struct();
 % Get the speed series data from movie_vdfc
@@ -29,7 +49,7 @@ merged_data = cell(n_subj, 1);
 for subj = 1:n_subj
     subject_speeds = [];
     % Concatenate speed series from all windows (W6 to W25)
-    for w = 6:25
+    for w = 6:12
         field_name = ['W' num2str(w)];
         if isfield(all_speed_data, field_name) && ~isempty(all_speed_data.(field_name){subj})
             subject_speeds = [subject_speeds; all_speed_data.(field_name){subj}];
@@ -74,13 +94,15 @@ merged_data = cell(n_subj, 1);
 for subj = 1:n_subj
     subject_speeds = [];
     % Concatenate speed series from all windows (W6 to W25)
-    for w = 7:30
+    for w = 7:15
         field_name = ['W' num2str(w)];
         if isfield(all_speed_data, field_name) && ~isempty(all_speed_data.(field_name){subj})
             subject_speeds = [subject_speeds; all_speed_data.(field_name){subj}];
+            % subject_speeds = randsample([subject_speeds; all_speed_data.(field_name){subj}],1288);
         end
     end
     merged_data{subj} = subject_speeds;
+    merged_data{subj} = randsample(merged_data{subj}, 1288, false); % sample with replacement to 1288 points
 end
 % Store merged data
 speed_series_merged_rest.all_windows = merged_data;
@@ -90,8 +112,8 @@ disp("Speed series merging completed - all windows combined per subject");
 median_speed_rest = zeros(n_subj, 1);
 for subj = 1:n_subj
     median_speed_rest(subj) = median(speed_series_merged_rest.all_windows{subj});
+    % median_speed_rest(subj) = mean(randsample(speed_series_merged_rest.all_windows{subj}, 1288));
 end
-
 %% merge speed series columns per subject
 speed_series_merged_smt = struct();
 % Get the speed series data from rst_vdfc
@@ -103,13 +125,13 @@ merged_data = cell(n_subj, 1);
 for subj = 1:n_subj
     subject_speeds = [];
     % Concatenate speed series from all windows (W6 to W25)
-    for w = 7:30
+    for w = 7:15
         field_name = ['W' num2str(w)];
         if isfield(all_speed_data, field_name) && ~isempty(all_speed_data.(field_name){subj})
             subject_speeds = [subject_speeds; all_speed_data.(field_name){subj}];
         end
     end
-    merged_data{subj} = subject_speeds;
+    merged_data{subj} = randsample(subject_speeds, 1288, false); % sample with replacement to 1288 points
 end
 % Store merged data
 speed_series_merged_smt.all_windows = merged_data;
@@ -120,24 +142,131 @@ median_speed_smt = zeros(n_subj, 1);
 for subj = 1:n_subj
     median_speed_smt(subj) = median(speed_series_merged_smt.all_windows{subj});
 end
+%% median values per window
+% window = 7; % middle window
+% window_field = ['W' num2str(window)];
+% median_speed_movie = movie_vdfc.all_dfc_speeds_movie.(window_field);
+% median_speed_rest = rst_vdfc.all_dfc_speeds_movie.(window_field);
+% median_speed_smt = smt_vdfc.all_dfc_speeds_movie.(window_field);
+% disp("single window median speeds extracted");
+
+
+%% mean values per window
+n_subj = 645;
+window = 24; % middle window
+window_field = ['W' num2str(window)];
+speeds_movie = movie_vdfc.all_speed_series_movie.(window_field);
+speeds_rest = rst_vdfc.all_speed_series_movie.(window_field);
+speeds_smt = smt_vdfc.all_speed_series_movie.(window_field);
+
+median_speed_movie = zeros(n_subj, 1);
+mean_speed_rest = zeros(n_subj, 1);
+mean_speed_smt = zeros(n_subj, 1);
+
+for subj = 1:n_subj
+    median_speed_movie(subj) = median(speeds_movie{subj});
+    median_speed_rest(subj) = median(speeds_rest{subj});
+    median_speed_smt(subj) = median(speeds_smt{subj});
+end
+
+disp("single window median speeds extracted");
 %% plot age vs median speed with fitted correlation line
 age = movie_raw.movie_sorted(:,3); % age column
 % convert age to numeric
 age = cell2mat(age);
+% calculate standard deviation 
+unique_ages = unique(age);
+age_stats_smt = [];
+age_stats_movie = [];
+age_stats_rest = [];
+
+for i = 1:length(unique_ages)
+    current_age = unique_ages(i);
+    age_mask = age == current_age;
+    
+    % Rest stats
+    rest_speeds_at_age = median_speed_rest(age_mask);
+    age_stats_rest(i, 1) = current_age;
+    age_stats_rest(i, 2) = mean(rest_speeds_at_age);
+    age_stats_rest(i, 3) = std(rest_speeds_at_age);
+    age_stats_rest(i, 4) = length(rest_speeds_at_age); % count
+    % rest median and iqr
+    age_stats_rest(i, 5) = median(rest_speeds_at_age);
+    age_stats_rest(i, 6) = prctile(rest_speeds_at_age, 25);
+    age_stats_rest(i, 7) = prctile(rest_speeds_at_age, 75);
+
+    % Movie stats
+    movie_speeds_at_age = median_speed_movie(age_mask);
+    age_stats_movie(i, 1) = current_age;
+    age_stats_movie(i, 2) = mean(movie_speeds_at_age);
+    age_stats_movie(i, 3) = std(movie_speeds_at_age);
+    age_stats_movie(i, 4) = length(movie_speeds_at_age); % count
+    % movie median and iqr
+    age_stats_movie(i, 5) = median(movie_speeds_at_age);
+    age_stats_movie(i, 6) = prctile(movie_speeds_at_age, 25);
+    age_stats_movie(i, 7) = prctile(movie_speeds_at_age, 75);
+
+    % SMT stats
+    smt_speeds_at_age = median_speed_smt(age_mask);
+    age_stats_smt(i, 1) = current_age;
+    age_stats_smt(i, 2) = mean(smt_speeds_at_age);
+    age_stats_smt(i, 3) = std(smt_speeds_at_age);
+    age_stats_smt(i, 4) = length(smt_speeds_at_age); % count
+    % smt median and iqr
+    age_stats_smt(i, 5) = median(smt_speeds_at_age);
+    age_stats_smt(i, 6) = prctile(smt_speeds_at_age, 25);
+    age_stats_smt(i, 7) = prctile(smt_speeds_at_age, 75);
+
+end
+
+%% plot with fitted lines and shaded sd area
 figure;
-scatter(age, median_speed_rest, 'filled', 'DisplayName', 'Rest');
+
+scatter(age, median_speed_rest, 'DisplayName', 'Rest');
 hold on;
 scatter(age, median_speed_movie, 'DisplayName', 'Movie');
 scatter(age, median_speed_smt, 'DisplayName', 'SMT');
+
+% plot sd
+upper_bound_smt = age_stats_smt(:,2) + age_stats_smt(:,3);  % mean + std
+lower_bound_smt = age_stats_smt(:,2) - age_stats_smt(:,3);  % mean - std
+upper_bound_movie = age_stats_movie(:,2) + age_stats_movie(:,3);  % mean + std
+lower_bound_movie = age_stats_movie(:,2) - age_stats_movie(:,3);  % mean - std
+upper_bound_rest = age_stats_rest(:,2) + age_stats_rest(:,3);  % mean + std
+lower_bound_rest = age_stats_rest(:,2) - age_stats_rest(:,3);  % mean - std
+
+% get iqr upper and lower bounds
+% upper_bound_rest = age_stats_rest(:,6);  % Q1
+% lower_bound_rest = age_stats_rest(:,7);  % Q3
+% upper_bound_movie = age_stats_movie(:,6);  % Q1
+% lower_bound_movie = age_stats_movie(:,7);  % Q3
+% upper_bound_smt = age_stats_smt(:,6);  % Q1
+% lower_bound_smt = age_stats_smt(:,7);  % Q3
+
+% Create filled area
+
+fill([age_stats_rest(:,1); flipud(age_stats_rest(:,1))],[upper_bound_rest; flipud(lower_bound_rest)], ...
+     [0.8 0.8 0.8], 'FaceAlpha', 0.3, 'EdgeColor', 'none','DisplayName', 'Mean ± SD');
+fill([age_stats_movie(:,1); flipud(age_stats_movie(:,1))],[upper_bound_movie; flipud(lower_bound_movie)],...
+   [0.8 0.8 0.8], 'FaceAlpha', 0.3, 'EdgeColor', 'none','DisplayName', 'Mean ± SD');
+fill([age_stats_smt(:,1); flipud(age_stats_smt(:,1))],[upper_bound_smt; flipud(lower_bound_smt)], ...
+     [0.8 0.8 0.8], 'FaceAlpha', 0.3, 'EdgeColor', 'none','DisplayName', 'Mean ± SD');
+
+% fill([age_stats_rest(:,1); flipud(age_stats_rest(:,1))],[upper_bound_rest; flipud(lower_bound_rest)],[0.8 0.8 0.8], 'FaceAlpha', 0.3, 'EdgeColor', 'none', 'DisplayName', 'IQR');
+% fill([age_stats_movie(:,1); flipud(age_stats_movie(:,1))],[upper_bound_movie; flipud(lower_bound_movie)],[0.8 0.8 0.8], 'FaceAlpha', 0.3, 'EdgeColor', 'none','DisplayName', 'IQR');
+% fill([age_stats_smt(:,1); flipud(age_stats_smt(:,1))],[upper_bound_smt; flipud(lower_bound_smt)],[0.8 0.8 0.8], 'FaceAlpha', 0.3, 'EdgeColor', 'none','DisplayName', 'IQR');
+
 % Fit a linear regression model
 mdl = fitlm(age, median_speed_rest);
 % Fit a linear regression model
 mdl2 = fitlm(age, median_speed_movie);
 mdl3 = fitlm(age, median_speed_smt);
+
 % Plot the fitted line without confidence intervals
-plot(age, predict(mdl), 'DisplayName', 'Rest Fit');
-plot(age, predict(mdl2), 'DisplayName', 'Movie Fit');
-plot(age, predict(mdl3), 'DisplayName', 'SMT Fit');
+plot(age, predict(mdl), 'DisplayName', 'Rest fit');
+plot(age, predict(mdl2), 'DisplayName', 'Movie fit');
+plot(age, predict(mdl3), 'DisplayName', 'SMT fit');
+
 % Get p-values and R-squared values
 p_rest = mdl.Coefficients.pValue(2); % p-value for slope
 p_movie = mdl2.Coefficients.pValue(2);
@@ -146,30 +275,140 @@ r2_rest = mdl.Rsquared.Ordinary;
 r2_movie = mdl2.Rsquared.Ordinary;
 r2_smt = mdl3.Rsquared.Ordinary;
 
-% Spearman's correlation tests
-[rho_rest, p_spear_rest] = corr(age, median_speed_rest, 'Type', 'Spearman');
-[rho_movie, p_spear_movie] = corr(age, median_speed_movie, 'Type', 'Spearman');
-[rho_smt, p_spear_smt] = corr(age, median_speed_smt, 'Type', 'Spearman');
+% Spearman's correlation tests (ensure column vectors)
+[rho_rest, p_spear_rest] = corr(age(:), median_speed_rest(:), 'Type', 'Spearman');
+[rho_movie, p_spear_movie] = corr(age(:), median_speed_movie(:), 'Type', 'Spearman');
+[rho_smt, p_spear_smt] = corr(age(:), median_speed_smt(:), 'Type', 'Spearman');
 
 % Display results
 fprintf('Spearman Correlation Results:\n');
 fprintf('Rest: rho = %.3f, p = %.3e\n', rho_rest, p_spear_rest);
-fprintf('Movie: rho = %.3f, p = %.3e\n', rho_movie, p_spear_movie);
-fprintf('SMT: rho = %.3f, p = %.3e\n', rho_smt, p_spear_smt);
+% fprintf('Movie: rho = %.3f, p = %.3e\n', rho_movie, p_spear_movie);
+% fprintf('SMT: rho = %.3f, p = %.3e\n', rho_smt, p_spear_smt);
 
 % Add Spearman results to the plot text box
-text_str_updated = sprintf('lm:\nRest: R² = %.3f, p = %.2e\nMovie: R² = %.3f, p = %.2e\nSMT: R² = %.3f, p = %.2e\n\nCC:\nRest: ρ = %.3f, p = %.2e\nMovie: ρ = %.3f, p = %.2e\nSMT: ρ = %.3f, p = %.2e', ...
+text_str_updated = sprintf('Linear fit:\nRest: R² = %.3f, p = %.2e\nMovie: R² = %.3f, p = %.2e\nSMT: R² = %.3f, p = %.2e\n\nSpearman correlation:\nRest: ρ = %.3f, p = %.2e\nMovie: ρ = %.3f, p = %.2e\nSMT: ρ = %.3f, p = %.2e', ...
     r2_rest, p_rest, r2_movie, p_movie, r2_smt, p_smt, ...
     rho_rest, p_spear_rest, rho_movie, p_spear_movie, rho_smt, p_spear_smt);
 
-% Update the text box (replace the existing one)
-text(0.02, 0.98, text_str_updated, 'Units', 'normalized', 'VerticalAlignment', 'top', ...
-    'BackgroundColor', 'white', 'EdgeColor', 'black', 'FontSize', 9);
+% TextBox
+text(0.02, 0.3, text_str_updated, 'Units', 'normalized', 'VerticalAlignment', 'top', ...
+    'BackgroundColor', 'white','color','black', 'EdgeColor', 'black', 'FontSize', 10);
 xlabel('Age');
-ylabel('Median vdFC Speed');
-title('Age vs Median vdFC Speed');
+ylabel('mean vdFC Speeds');
+xlim([16 90]);
+% title('Age vs Median vdFC Speed');
+% title('Age vs vdFC Speeds');
 legend('show');
 hold off;
+%% plot with fitted lines and shaded quadratic area
+figure;
+
+scatter(age, median_speed_rest, 'filled', 'DisplayName', 'Rest');
+hold on;
+scatter(age, median_speed_movie, 'DisplayName', 'Movie');
+scatter(age, median_speed_smt, 'DisplayName', 'SMT');
+
+% plot sd
+upper_bound_smt = age_stats_smt(:,2) + age_stats_smt(:,3);  % mean + std
+lower_bound_smt = age_stats_smt(:,2) - age_stats_smt(:,3);  % mean - std
+upper_bound_movie = age_stats_movie(:,2) + age_stats_movie(:,3);  % mean + std
+lower_bound_movie = age_stats_movie(:,2) - age_stats_movie(:,3);  % mean - std
+upper_bound_rest = age_stats_rest(:,2) + age_stats_rest(:,3);  % mean + std
+lower_bound_rest = age_stats_rest(:,2) - age_stats_rest(:,3);  % mean - std
+
+% Quadratic fits instead of linear
+mdl_quad_rest = fitlm(age, median_speed_rest, 'quadratic');
+mdl_quad_movie = fitlm(age, median_speed_movie, 'quadratic');
+mdl_quad_smt = fitlm(age, median_speed_smt, 'quadratic');
+
+% Create smooth curve for plotting
+age_smooth = linspace(min(age), max(age), 100)';
+
+% Plot the fitted quadratic curves
+plot(age_smooth, predict(mdl_quad_rest, age_smooth), 'DisplayName', 'Rest Quadratic Fit', 'LineWidth', 2);
+plot(age_smooth, predict(mdl_quad_movie, age_smooth), 'DisplayName', 'Movie Quadratic Fit', 'LineWidth', 2);
+plot(age_smooth, predict(mdl_quad_smt, age_smooth), 'DisplayName', 'SMT Quadratic Fit', 'LineWidth', 2);
+
+% Get p-values and R-squared values for quadratic models
+p_rest_quad = coefTest(mdl_quad_rest);  % Overall model p-value
+p_movie_quad = coefTest(mdl_quad_movie);
+p_smt_quad = coefTest(mdl_quad_smt);
+r2_rest_quad = mdl_quad_rest.Rsquared.Ordinary;
+r2_movie_quad = mdl_quad_movie.Rsquared.Ordinary;
+r2_smt_quad = mdl_quad_smt.Rsquared.Ordinary;
+
+% Get quadratic term p-values (age^2 coefficient)
+p_rest_quad_term = mdl_quad_rest.Coefficients.pValue(3);  % age^2 term
+p_movie_quad_term = mdl_quad_movie.Coefficients.pValue(3);
+p_smt_quad_term = mdl_quad_smt.Coefficients.pValue(3);
+
+% Spearman's correlation tests (same as before)
+[rho_rest, p_spear_rest] = corr(age(:), median_speed_rest(:), 'Type', 'Spearman');
+[rho_movie, p_spear_movie] = corr(age(:), median_speed_movie(:), 'Type', 'Spearman');
+[rho_smt, p_spear_smt] = corr(age(:), median_speed_smt(:), 'Type', 'Spearman');
+
+% Display results
+fprintf('Quadratic Model Results:\n');
+fprintf('Rest: R² = %.3f, p = %.3e, quad term p = %.3e\n', r2_rest_quad, p_rest_quad, p_rest_quad_term);
+fprintf('Movie: R² = %.3f, p = %.3e, quad term p = %.3e\n', r2_movie_quad, p_movie_quad, p_movie_quad_term);
+fprintf('SMT: R² = %.3f, p = %.3e, quad term p = %.3e\n', r2_smt_quad, p_smt_quad, p_smt_quad_term);
+
+% Add quadratic results to the plot text box
+text_str_quad = sprintf('Quadratic Model:\nRest: R² = %.3f, p = %.2e\nMovie: R² = %.3f, p = %.2e\nSMT: R² = %.3f, p = %.2e\n\nQuadratic Terms:\nRest: p = %.2e\nMovie: p = %.2e\nSMT: p = %.2e\n\nSpearman:\nRest: ρ = %.3f, p = %.2e\nMovie: ρ = %.3f, p = %.2e\nSMT: ρ = %.3f, p = %.2e', ...
+    r2_rest_quad, p_rest_quad, r2_movie_quad, p_movie_quad, r2_smt_quad, p_smt_quad, ...
+    p_rest_quad_term, p_movie_quad_term, p_smt_quad_term, ...
+    rho_rest, p_spear_rest, rho_movie, p_spear_movie, rho_smt, p_spear_smt);
+
+% TextBox
+text(0.02, 1, text_str_quad, 'Units', 'normalized', 'VerticalAlignment', 'top', ...
+    'BackgroundColor', 'white','color','black', 'EdgeColor', 'black', 'FontSize', 10);
+
+xlabel('Age');
+ylabel('SD vdFC Speed per sub');
+xlim([16 90]);
+title('Age vs vdFC Speed SD per sub (Quadratic Fit)');
+legend('show');
+hold off;
+
+% Save the plot
+saveas(gcf, fullfile(output_dir, 'age_vs_vdfc_speed_quadratic_fit.png'));
+saveas(gcf, fullfile(output_dir, 'age_vs_vdfc_speed_quadratic_fit.fig'));
+
+%% Compare linear vs quadratic models
+fprintf('\n=== Model Comparison: Linear vs Quadratic ===\n');
+
+% Linear models for comparison
+mdl_lin_rest = fitlm(age, median_speed_rest);
+mdl_lin_movie = fitlm(age, median_speed_movie);
+mdl_lin_smt = fitlm(age, median_speed_smt);
+
+% AIC/BIC comparison
+fprintf('Rest Task:\n');
+fprintf('  Linear:    R² = %.4f, AIC = %.2f, BIC = %.2f\n', mdl_lin_rest.Rsquared.Ordinary, mdl_lin_rest.ModelCriterion.AIC, mdl_lin_rest.ModelCriterion.BIC);
+fprintf('  Quadratic: R² = %.4f, AIC = %.2f, BIC = %.2f\n', mdl_quad_rest.Rsquared.Ordinary, mdl_quad_rest.ModelCriterion.AIC, mdl_quad_rest.ModelCriterion.BIC);
+
+fprintf('Movie Task:\n');
+fprintf('  Linear:    R² = %.4f, AIC = %.2f, BIC = %.2f\n', mdl_lin_movie.Rsquared.Ordinary, mdl_lin_movie.ModelCriterion.AIC, mdl_lin_movie.ModelCriterion.BIC);
+fprintf('  Quadratic: R² = %.4f, AIC = %.2f, BIC = %.2f\n', mdl_quad_movie.Rsquared.Ordinary, mdl_quad_movie.ModelCriterion.AIC, mdl_quad_movie.ModelCriterion.BIC);
+
+fprintf('SMT Task:\n');
+fprintf('  Linear:    R² = %.4f, AIC = %.2f, BIC = %.2f\n', mdl_lin_smt.Rsquared.Ordinary, mdl_lin_smt.ModelCriterion.AIC, mdl_lin_smt.ModelCriterion.BIC);
+fprintf('  Quadratic: R² = %.4f, AIC = %.2f, BIC = %.2f\n', mdl_quad_smt.Rsquared.Ordinary, mdl_quad_smt.ModelCriterion.AIC, mdl_quad_smt.ModelCriterion.BIC);
+
+% F-test for quadratic vs linear
+fprintf('\nF-test: Quadratic vs Linear Models:\n');
+fprintf('Rest: F = %.3f, p = %.3e\n', compare(mdl_lin_rest, mdl_quad_rest).fStat(2), compare(mdl_lin_rest, mdl_quad_rest).pValue(2));
+fprintf('Movie: F = %.3f, p = %.3e\n', compare(mdl_lin_movie, mdl_quad_movie).fStat(2), compare(mdl_lin_movie, mdl_quad_movie).pValue(2));
+fprintf('SMT: F = %.3f, p = %.3e\n', compare(mdl_lin_smt, mdl_quad_smt).fStat(2), compare(mdl_lin_smt, mdl_quad_smt).pValue(2));
+
+%%
+% save the plot
+% saveas(gcf, fullfile(output_dir, 'age_vs_median_vdfc_speed_all_conditions.png'));
+% saveas(gcf, fullfile(output_dir, 'age_vs_median_vdfc_speed_all_conditions.fig'));
+% save the plot
+saveas(gcf, fullfile(output_dir, 'age_vs_mean_vdfc_speed_movie.png'));
+saveas(gcf, fullfile(output_dir, 'age_vs_mean_vdfc_speed_movie.fig'));
 
 %% binning the vdfc speeds for age groups
 
@@ -180,11 +419,17 @@ hold off;
 % old_mask = age >= 66 & age <= 88;
 % % very_old_mask = age >= 86;
 
-%group by age - four groups
-young_mask = age >= 18 & age <= 35;
-middle_mask = age >= 36 & age <= 55;
-old_mask = age >= 56 & age <= 65;
+% %group by age - four groups
+young_mask = age >= 18 & age <= 34;
+middle_mask = age >= 35 & age <= 50;
+old_mask = age >= 51 & age <= 65;
 very_old_mask = age >= 66;
+
+
+% % age groups three groups
+% young_mask = age >= 18 & age <= 44;
+% middle_mask = age >= 45 & age <= 65;
+% old_mask = age >= 66 & age <= 88;
 
 % get the speeds for each group
 young_speeds_movie = speed_series_merged_movie.all_windows(young_mask);
@@ -202,6 +447,28 @@ middle_speeds_smt = speed_series_merged_smt.all_windows(middle_mask);
 old_speeds_smt = speed_series_merged_smt.all_windows(old_mask);
 very_old_speeds_smt = speed_series_merged_smt.all_windows(very_old_mask);
 disp("Grouped speeds by age");
+
+%% single window merge
+% For single window
+window_num = 24;
+
+field_name = ['W' num2str(window_num)];
+young_speeds_movie = movie_vdfc.all_speed_series_movie.(field_name)(young_mask);
+middle_speeds_movie = movie_vdfc.all_speed_series_movie.(field_name)(middle_mask);
+old_speeds_movie = movie_vdfc.all_speed_series_movie.(field_name)(old_mask);
+very_old_speeds_movie = movie_vdfc.all_speed_series_movie.(field_name)(very_old_mask);
+
+young_speeds_rest = rst_vdfc.all_speed_series_movie.(field_name)(young_mask);
+middle_speeds_rest = rst_vdfc.all_speed_series_movie.(field_name)(middle_mask);
+old_speeds_rest = rst_vdfc.all_speed_series_movie.(field_name)(old_mask);
+very_old_speeds_rest = rst_vdfc.all_speed_series_movie.(field_name)(very_old_mask);
+
+young_speeds_smt = smt_vdfc.all_speed_series_movie.(field_name)(young_mask);
+middle_speeds_smt = smt_vdfc.all_speed_series_movie.(field_name)(middle_mask);;
+old_speeds_smt = smt_vdfc.all_speed_series_movie.(field_name)(old_mask);
+very_old_speeds_smt = smt_vdfc.all_speed_series_movie.(field_name)(very_old_mask);
+
+disp("single window speeds merged");
 
 %% plot distributions for movie data
 
@@ -222,16 +489,28 @@ old_speeds_smt = vertcat(old_speeds_smt{:});
 very_old_speeds_smt = vertcat(very_old_speeds_smt{:});
 disp("Merged speeds into single arrays per age group");
 
-Labels = {'Young (18-34)', 'Middle (35-50)', 'Old (51-65)', 'Very Old (66-88)'};
+Labels = {'Young Adults (18-35)', 'Middle Elderly (36-50)', 'Middle Late (51-65)', 'Older Adults (66-88)'};
 % labels = {'Young (18-44)', 'Middle (45-65)', 'Old (66-88)'};
 SpeedsCell_movie = {young_speeds_movie, middle_speeds_movie, old_speeds_movie, very_old_speeds_movie};
 SpeedsCell_rest = {young_speeds_rest, middle_speeds_rest, old_speeds_rest, very_old_speeds_rest};
 SpeedsCell_smt = {young_speeds_smt, middle_speeds_smt, old_speeds_smt, very_old_speeds_smt};
 
+%% Normalized histograms for each group and task
+% [HistoYoung, HistoMiddle, HistoOld, HistoVeryOld] = BuildAgeGroupHistograms(SpeedsCell_movie, 50);
+% figure;
+[HistoYoung, HistoMiddle, HistoOld, HistoVeryOld] = BuildAgeGroupHistograms(SpeedsCell_rest, 50);
+PlotAllAgeGroupsHistograms(HistoYoung, HistoMiddle, HistoOld, HistoVeryOld);
+% increase legand font size
+legend(Labels, 'FontSize', 28);
+legend('Location', 'northeast');
+title('vdFC Distribution', 'FontSize', 25);
+xlabel('dFC Speed', 'FontSize', 22);
+ylabel('Frequency', 'FontSize', 22);
+
 %% Plot movie vdFC distributions
 % Create histograms for movie data
 figure;
-nbins = 100;
+nbins = 20;
 
 % Calculate histogram data manually
 [young_counts_movie, bin_edges] = histcounts(young_speeds_movie, nbins, 'Normalization', 'probability');
@@ -290,6 +569,7 @@ saveas(gcf, fullfile(output_dir, 'vdfc_distribution_three_groups_rest.png'));
 
 %% Plot distributions for SMT data
 figure;
+nbins = 100;
 
 % Calculate histogram data for SMT
 [young_counts_smt, bin_edges_smt] = histcounts(young_speeds_smt, nbins, 'Normalization', 'probability');
@@ -315,7 +595,106 @@ hold off;
 % Save the plot to output dir
 saveas(gcf, fullfile(output_dir, 'vdfc_distribution_all_groups_smt.png'));
 
+%%%%%% tasks vs vdfc speed change %%%%%%
+%% plot task vdFC distributions with 
+figure;
+nbins = 100;
+% Calculate histogram data
+[young_movie, bin_edges] = histcounts(young_speeds_movie, nbins, 'Normalization', 'probability');
+bin_centers_young = (bin_edges(1:end-1) + bin_edges(2:end)) / 2;
+[young_rest, ~] = histcounts(randsample(young_speeds_rest,length(young_speeds_movie),false), bin_edges, 'Normalization', 'probability');
+[young_smt, ~] = histcounts(randsample(young_speeds_smt,length(young_speeds_movie),false), bin_edges, 'Normalization', 'probability');
 
+% Plot with custom styling for the data
+plot(bin_centers_young, young_movie, 'b-', 'LineWidth', 2, 'DisplayName', 'movie');
+hold on;
+plot(bin_centers_young, young_rest, 'r-', 'LineWidth', 2, 'DisplayName', 'rest');
+plot(bin_centers_young, young_smt, 'g-', 'LineWidth', 2, 'DisplayName', 'smt');
+legend('show');
+xlabel('vdFC');
+ylabel('Frequency Density');
+title('Young(18-34 yrs) vdFC distribution across tasks');
+grid on;
+hold off;
+
+% Save the plot to output dir
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_young_tasks2.png'));
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_young_tasks2.fig'));
+
+%% plot vdfc distributions for all tasks for middle age group
+figure;
+nbins = 100;
+% Calculate histogram data
+[middle_movie, bin_edges] = histcounts(middle_speeds_movie, nbins, 'Normalization', 'probability');
+bin_centers_middle = (bin_edges(1:end-1) + bin_edges(2:end)) / 2;
+[middle_rest, ~] = histcounts(randsample(middle_speeds_rest,length(middle_speeds_movie),false), bin_edges, 'Normalization', 'probability');
+[middle_smt, ~] = histcounts(randsample(middle_speeds_smt,length(middle_speeds_movie),false), bin_edges, 'Normalization', 'probability');
+
+% Plot with custom styling for the data
+plot(bin_centers_middle, middle_movie, 'b-', 'LineWidth', 2, 'DisplayName', 'movie');
+hold on;
+plot(bin_centers_middle, middle_rest, 'r-', 'LineWidth', 2, 'DisplayName', 'rest');
+plot(bin_centers_middle, middle_smt, 'g-', 'LineWidth', 2, 'DisplayName', 'smt');
+legend('show');
+xlabel('vdFC');
+ylabel('Frequency Density');
+title('Middle (35-55 yrs) vdFC distribution across tasks');
+grid on;
+hold off;
+
+% Save the plot to output dir
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_middle_tasks2.png'));
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_middle_tasks2.fig'));
+
+%% plot vdfc distributions for all tasks for old age group
+figure;
+nbins = 100;
+% Calculate histogram data for SMT
+[old_movie, bin_edges] = histcounts(old_speeds_movie, nbins, 'Normalization', 'probability');
+bin_centers_old = (bin_edges(1:end-1) + bin_edges(2:end)) / 2;
+[old_rest, ~] = histcounts(randsample(old_speeds_rest,length(old_speeds_movie),false), bin_edges, 'Normalization', 'probability');
+[old_smt, ~] = histcounts(randsample(old_speeds_smt,length(old_speeds_movie),false), bin_edges, 'Normalization', 'probability');
+
+% Plot with custom styling for the data
+plot(bin_centers_old, old_movie, 'b-', 'LineWidth', 2, 'DisplayName', 'movie');
+hold on;
+plot(bin_centers_old, old_rest, 'r-', 'LineWidth', 2, 'DisplayName', 'rest');
+plot(bin_centers_old, old_smt, 'g-', 'LineWidth', 2, 'DisplayName', 'smt');
+legend('show');
+xlabel('vdFC');
+ylabel('Frequency Density');
+title('Old (55-65 yrs) vdFC distribution across tasks');
+grid on;
+hold off;
+
+% Save the plot to output dir
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_old_tasks.png'));
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_old_tasks.fig'));
+
+%% plot vdfc distributions for all tasks for very old age group
+figure;
+nbins = 100;
+% Calculate histogram data for SMT
+[very_old_movie, bin_edges] = histcounts(very_old_speeds_movie, nbins, 'Normalization', 'probability');
+bin_centers_very_old = (bin_edges(1:end-1) + bin_edges(2:end)) / 2;
+[very_old_rest, ~] = histcounts(randsample(very_old_speeds_rest, length(very_old_speeds_movie), false), bin_edges, 'Normalization', 'probability');
+[very_old_smt, ~] = histcounts(randsample(very_old_speeds_smt, length(very_old_speeds_movie), false), bin_edges, 'Normalization', 'probability');
+
+% Plot with custom styling for the data
+plot(bin_centers_very_old, very_old_movie, 'b-', 'LineWidth', 2, 'DisplayName', 'movie');
+hold on;
+plot(bin_centers_very_old, very_old_rest, 'r-', 'LineWidth', 2, 'DisplayName', 'rest');
+plot(bin_centers_very_old, very_old_smt, 'g-', 'LineWidth', 2, 'DisplayName', 'smt');
+legend('show');
+xlabel('vdFC');
+ylabel('Frequency Density');
+title('Very Old (66-88 yrs) vdFC distribution across tasks');
+grid on;
+hold off;
+
+% Save the plot to output dir
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_very_old_tasks2.png'));
+saveas(gcf, fullfile(output_dir, 'vdfc_distribution_very_old_tasks2.fig'));
 %% Plot movie vdFC distributions as histograms
 figure;
 nbins = 100;
@@ -396,17 +775,17 @@ saveas(gcf, fullfile(output_dir, 'vdfc_histogram_subplots_SMT.png'));
 %% raincloud plots for movie data per age group
 figure;
 % Prepare data for raincloud plot
-% age_groups = {'35-50 yrs', '35-50 yrs', '51-65 yrs', '66-88 yrs'};
-age_groups = {'18-44 yrs', '45-65 yrs', '66-88 yrs'};
+age_groups = {'35-50 yrs', '35-50 yrs', '51-65 yrs', '66-88 yrs'};
+% age_groups = {'18-44 yrs', '45-65 yrs', '66-88 yrs'};
 % all_data = {young_speeds_movie, middle_speeds_movie, old_speeds_movie, very_old_speeds_movie};
-% all_data = {young_speeds_rest, middle_speeds_rest, old_speeds_rest, very_old_speeds_rest};
+all_data = {young_speeds_rest, middle_speeds_rest, old_speeds_rest, very_old_speeds_rest};
 % all_data = {young_speeds_smt, middle_speeds_smt, old_speeds_smt, very_old_speeds_smt};
-all_data = {young_speeds_movie, middle_speeds_movie, old_speeds_movie};
+% all_data = {young_speeds_movie, middle_speeds_movie, old_speeds_movie};
 colors = [0 0.4470 0.7410; 0.8500 0.3250 0.0980; 0.9290 0.6940 0.1250; 0.4940 0.1840 0.5560]; % Blue, Red, Yellow, Purple
 
 
 % Create raincloud-style plot with vertical orientation
-for i = 1:3
+for i = 1:4
     y_pos = i;
     data = all_data{i};
 
@@ -431,18 +810,16 @@ for i = 1:3
 end
 
 % Customize plot
-set(gca, 'XTick', 1:3, 'XTickLabel', age_groups);
+set(gca, 'XTick', 1:4, 'XTickLabel', age_groups);
 ylabel('vdFC Speed');
 xlabel('Age Groups');
-title('Movie: vdFC Speed Distribution by Age Groups');
+title('Rest: vdFC Speed Distribution by Age Groups');
 % xlim([0.5, 0.5]);
-ylim([-0.05,  0.2]);
+ylim([-0.00,  0.25]);
 grid on;
 hold off;
-saveas(gcf, fullfile(output_dir, 'raincloud_movie_three_groups_vdfc.png'));
-saveas(gcf, fullfile(output_dir, 'raincloud_movie_three_groups_vdfc.fig'));
-
-
+saveas(gcf, fullfile(output_dir, 'raincloud_rest_three_groups_vdfc.png'));
+saveas(gcf, fullfile(output_dir, 'raincloud_rest_three_groups_vdfc.fig'));
 %% searching for gender based differences
 
 % Load metadata and get matching subjects
@@ -1101,3 +1478,23 @@ saveas(gcf, fullfile(output_dir, 'memory_scores_vs_age.fig'));
 % fprintf('\n=== Memory Scores vs Age ===\n');
 % fprintf('Long Memory Delayed: n=%d, r=%.3f, p=%.3e, R²=%.3f\n', sum(valid_del), r_del, p_del, r2_del);
 % fprintf('Long Memory Immediate: n=%d, r=%.3f, p=%.3e, R²=%.3f\n', sum(valid_imm), r_imm, p_imm, r2_imm);
+
+%% calculate number of subjects per age group
+% Calculate number of subjects, mean and standard deviation of age per age group
+age_group_stats = table('Size', [4, 4], 'VariableTypes', {'double', 'double', 'double', 'string'}, ...
+    'VariableNames', {'Num_Subjects', 'Mean_Age', 'Std_Age', 'Age_Group'});
+age_masks = {young_mask, middle_mask, old_mask, very_old_mask};
+
+for group_idx = 1:4
+    group_mask = age_masks{group_idx};
+    num_subjects = sum(group_mask);
+    mean_age = mean(age(group_mask));
+    std_age = std(age(group_mask));
+
+    age_group_stats(group_idx, :) = {num_subjects, mean_age, std_age, age_group_names{group_idx}};
+end
+
+% Display the age group statistics
+disp(age_group_stats);
+
+%% 
