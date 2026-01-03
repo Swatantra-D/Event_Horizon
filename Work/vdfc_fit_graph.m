@@ -420,8 +420,8 @@ saveas(gcf, fullfile(output_dir, 'age_vs_mean_vdfc_speed_movie.fig'));
 % % very_old_mask = age >= 86;
 
 % %group by age - four groups
-young_mask = age >= 18 & age <= 34;
-middle_mask = age >= 35 & age <= 50;
+young_mask = age >= 18 & age <= 35;
+middle_mask = age >= 36 & age <= 50;
 old_mask = age >= 51 & age <= 65;
 very_old_mask = age >= 66;
 
@@ -450,7 +450,8 @@ disp("Grouped speeds by age");
 
 %% single window merge
 % For single window
-window_num = 24;
+
+window_num = 4;
 
 field_name = ['W' num2str(window_num)];
 young_speeds_movie = movie_vdfc.all_speed_series_movie.(field_name)(young_mask);
@@ -498,14 +499,25 @@ SpeedsCell_smt = {young_speeds_smt, middle_speeds_smt, old_speeds_smt, very_old_
 %% Normalized histograms for each group and task
 % [HistoYoung, HistoMiddle, HistoOld, HistoVeryOld] = BuildAgeGroupHistograms(SpeedsCell_movie, 50);
 % figure;
-[HistoYoung, HistoMiddle, HistoOld, HistoVeryOld] = BuildAgeGroupHistograms(SpeedsCell_rest, 50);
+[HistoYoung, HistoMiddle, HistoOld, HistoVeryOld] = BuildAgeGroupHistograms(SpeedsCell_movie, 50);
 PlotAllAgeGroupsHistograms(HistoYoung, HistoMiddle, HistoOld, HistoVeryOld);
 % increase legand font size
-legend(Labels, 'FontSize', 28);
+% Increase line width of histogram lines
+h = findobj(gca, 'Type', 'line');
+set(h, 'LineWidth', 4.5);
+
+% Bold and increase legend font size (fixed typo: 'FotSize' -> 'FontSize')
+legend(Labels, 'FontSize', 22, 'FontWeight', 'bold');
 legend('Location', 'northeast');
-title('vdFC Distribution', 'FontSize', 25);
-xlabel('dFC Speed', 'FontSize', 22);
-ylabel('Frequency', 'FontSize', 22);
+
+title('vdFC Distribution: Resting State', 'FontSize', 25);
+xlabel('dFC Speed', 'FontSize', 30, 'FontWeight', 'bold');
+ylabel('Frequency', 'FontSize', 30, 'FontWeight', 'bold');
+ylim([-0.5 9]);
+
+% Increase x-tick and y-tick size
+set(gca, 'FontSize', 28);
+
 
 %% Plot movie vdFC distributions
 % Create histograms for movie data

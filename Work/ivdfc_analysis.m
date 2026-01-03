@@ -1,14 +1,15 @@
 %% ivdfc data plotting
-% setup
+% setup`
 clear all; close all; clc;
 % Add dFCwalk toolbox to path if not already added
 addpath('c:\Codes\Event_Horizon\dFCwalk-main\');
 %% instantiate vdfc
-movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_movie_suman.mat");
+movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_movie_suman_nisha2.mat");
 movie_vdfc_speeds = movie_vdfc.vidFC_speeds_movie{2};
-rst_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_rest_suman.mat");
-rst_vdfc_speeds = rst_vdfc.vidFC_speeds_rest{2};
-smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_smt_suman.mat");
+rst_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_rst_suman_nisha2.mat");
+rst_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_rst_suman_nisha_nanremoved.mat");
+rst_vdfc_speeds = rst_vdfc.vidFC_speeds_rst{2};
+smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_smt_suman_nisha2.mat");
 smt_vdfc_speeds = smt_vdfc.vidFC_speeds_smt{2};
 movie_raw = load("C:\Datasets\Main\camcan_preproc_data_suman\movie_sorted.mat");
 disp("loaded data");
@@ -32,19 +33,19 @@ speeds_smt = smt_vdfc_speeds;
 %% mean_speed_movie = zeros(n_subj, 1);
 
 mean_speed_rest = zeros(n_subj, 1);
-mean_speed_smt = zeros(n_subj, 1);
+mean_speed_smt = zeros(n_subj, 1);`
 
 for subj = 1:n_subj
-    mean_speed_movie(subj) = median(speeds_movie{subj});
+    mean_speed_movie(subj) = mean(speeds_movie{subj});
     rst_spd =  speeds_rest{subj};
     rst_spd = rst_spd(1:192);
-    mean_speed_rest(subj) = median(rst_spd);
+    mean_speed_rest(subj) = mean(rst_spd);
     smt_spd = speeds_smt{subj};
     smt_spd = smt_spd(1:192);
-    mean_speed_smt(subj) = median(smt_spd);
+    mean_speed_smt(subj) = mean(smt_spd);
 end
 
-disp("single window mean speeds extracted");
+disp("mean speeds extracted");
 
 %% plot age vs mean speed with fitted correlation line
 age = movie_raw.movie_sorted(:,3); % age column
@@ -101,8 +102,8 @@ figure;
 
 scatter(age, mean_speed_rest, 'DisplayName', 'Rest');
 hold on;
-% scatter(age, mean_speed_movie, 'DisplayName', 'Movie');
-% scatter(age, mean_speed_smt, 'DisplayName', 'SMT');
+scatter(age, mean_speed_movie, 'DisplayName', 'Movie');
+scatter(age, mean_speed_smt, 'DisplayName', 'SMT');
 
 % plot sd
 upper_bound_smt = age_stats_smt(:,2) + age_stats_smt(:,3);  % mean + std
@@ -141,8 +142,8 @@ mdl3 = fitlm(age, mean_speed_smt);
 
 % Plot the fitted line without confidence intervals
 plot(age, predict(mdl), 'DisplayName', 'Rest fit');
-% plot(age, predict(mdl2), 'DisplayName', 'Movie fit');
-% plot(age, predict(mdl3), 'DisplayName', 'SMT fit');
+plot(age, predict(mdl2), 'DisplayName', 'Movie fit');
+plot(age, predict(mdl3), 'DisplayName', 'SMT fit');
 
 % Get p-values and R-squared values
 p_rest = mdl.Coefficients.pValue(2); % p-value for slope
@@ -227,7 +228,7 @@ SpeedsAll_smt = {young_speeds_smt_all, middle_speeds_smt_all, old_speeds_smt_all
 %% Normalized histograms for each group and task
 % [HistoYoung, HistoMiddle, HistoOld, HistoVeryOld] = BuildAgeGroupHistograms(SpeedsCell_movie, 50);
 % figure;
-[HistoYoung, HistoMiddle, HistoOld, HistoVeryOld] = BuildAgeGroupHistograms(SpeedsCell_movie, 50);
+[HistoYoung, HistoMiddle, HistoOld, HistoVeryOld] = BuildAgeGroupHistograms(SpeedsAll_rest, 20);
 PlotAllAgeGroupsHistograms(HistoYoung, HistoMiddle, HistoOld, HistoVeryOld);
 
 %% Plot movie vdFC distributions

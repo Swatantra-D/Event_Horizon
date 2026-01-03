@@ -33,4 +33,3 @@ sd=s;
 
 save('entropy_mahal.mat','a');
 save('entropy_sd_mahal.mat','s');
-

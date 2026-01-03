@@ -2,10 +2,10 @@
 % young_mask = age >= 18 & age <= 27;
 % middle_mask = age >= 46 & age <= 55;
 % old_mask = age >= 75 & age <= 84;
-young_mask = age >= 18 & age <= 35;
-middle_mask = age >= 36 & age <= 50;
-old_mask = age >= 51 & age <= 65;
-very_old_mask = age >= 66;
+% young_mask = age >= 18 & age <= 35;
+% middle_mask = age >= 36 & age <= 50;
+% old_mask = age >= 51 & age <= 65;
+% very_old_mask = age >= 66;
 % age groups three groups
 % young_mask = age >= 18 & age <= 44;
 % middle_mask = age >= 45 & age <= 65;
@@ -49,14 +49,16 @@ group_labels_cat = categorical(group_labels, group_names, group_names);
 
 % Create grouped box chart
 boxchart(task_labels_cat, all_speeds, 'GroupByColor', group_labels_cat);
-ylabel('Median dFC Speed', 'FontSize', 27);
-title('vdFC Distribution', 'FontSize', 32);
-legend('Location', 'southeast', 'FontSize', 20);
+ylabel('Median dFC Speed', 'FontSize', 27, 'FontWeight', 'bold');
+% title('vdFC Distribution', 'FontSize', 32);
+legend('Location', 'southeast', 'FontSize', 20, 'FontWeight', 'bold');
 grid on;
 
 % Increase axis tick font size
-set(gca, 'FontSize', 27);
-
+set(gca, 'FontSize', 30);
+% Increase box line width
+h = findobj(gca, 'Type', 'BoxChart');
+set(h, 'LineWidth', 2);
 % Save
 % saveas(gcf, fullfile(output_dir, 'boxplot_vdfc_by_task_and_age.png'));
 % saveas(gcf, fullfile(output_dir, 'boxplot_vdfc_by_task_and_age.fig'));
@@ -123,13 +125,13 @@ for task = 1:2
             x2 = task_positions(task) + group_offsets(groups_compared(2));
             
             % Y position for the bracket (closer to boxes, stagger multiple comparisons)
-            y_offset = max_height + 0.002 + (comp_idx - 1) * 0.003;
+            y_offset = max_height + (comp_idx - 1) * 0.001;
             
             % Draw horizontal line connecting the two groups
             plot([x1, x2], [y_offset, y_offset], 'k-', 'LineWidth', 2.5, 'HandleVisibility', 'off');
             
             % Add significance marker text
-            text((x1 + x2) / 2, y_offset + 0.001, sig_marker, ...
+            text((x1 + x2) / 2, y_offset + 0.0001, sig_marker, ...
                 'HorizontalAlignment', 'center', 'FontSize', 17, 'FontWeight', 'bold');
         end
     end
@@ -142,7 +144,8 @@ ks_info = sprintf('*, **, *** → Significance level\nin Kolmogorov-Smirnov(KS) 
 % Add textbox at southwest position
 annotation('textbox', [0.15, 0.15, 0.2, 0.1], ...
     'String', ks_info, ...
-    'FontSize', 27, ...
+    'FontSize', 22, ...
+    'FontWeight', 'bold', ...
     'BackgroundColor', 'white', ...
     'EdgeColor', 'black', ...
     'LineWidth', 1.5, ...

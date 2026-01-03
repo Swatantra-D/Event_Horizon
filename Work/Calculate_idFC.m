@@ -3,12 +3,12 @@
 %   - Calculate the instantaneous BOLD synchronization matrix
 
 % data = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_movie_dtd.mat");
-data = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_smt_dtd.mat");
+data = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_rst_dtd_std.mat");
 addpath('C:\Codes\Event_Horizon\Work');
 
 
-TS =  data.time_series_data_smt_dtd; % TS is a cell array with the BOLD signals of each subject
-%%%%%%%%%%%% fix this before run
+TS =  data.time_series_data_rst_dtd; % TS is a cell array with the BOLD signals of each subject
+%%%%%%%%%%%%% fix this before run
 TR = 1.97; % repetition time of the fMRI acquisition
 %%%%%%%%%%%%%
 n_Subjects = length(TS); % number of subjects
@@ -30,7 +30,7 @@ for s=1:n_Subjects
         % Get the BOLD signals from this subject in this task
         BOLD = TS(s,:,:);
         BOLD = squeeze(BOLD);
-        BOLD = BOLD'; % Transpose to have areas in rows and timepoints in columns
+
         % [Tmax]=size(BOLD,2); Get Tmax here, if it changes between scans
         Phase_BOLD=zeros(N_areas,Tmax);
         
@@ -39,8 +39,9 @@ for s=1:n_Subjects
 
         % Get the BOLD phase using the Hilbert transform
         for seed=1:N_areas
-            BOLD(seed,:)=BOLD(seed,:)-mean(BOLD(seed,:));
-            signal_filt =filtfilt(bfilt,afilt,BOLD(seed,:));
+            BOLD(:,seed)=BOLD(:,seed)-mean(BOLD(:,seed));
+            signal_filt =filtfilt(bfilt,afilt,BOLD(:,seed));
+            signal_filt = signal_filt';
             Phase_BOLD(seed,:) = angle(hilbert(signal_filt));
         end
         
@@ -61,12 +62,13 @@ for s=1:n_Subjects
             end
             
             % Save iFC matrix for this timepoint
+            % remove all nans from iFC
+            iFC(isnan(iFC)) = 0;
             iFC_subject(:,:,t) = iFC;
         end
         iFC_all{s} = iFC_subject;
         disp(['Subject ' num2str(s) ' processed.']);
     end
-    
 %% plot iFC for one subject and one timepoint with slider
 % subject_to_plot = 5;
 % iFC_subject = iFC_all{subject_to_plot};
@@ -89,8 +91,8 @@ for s=1:n_Subjects
 % end
 
 %% save iFC_all
-idFC_movie = iFC_all;
-clear idFC_all;
+% idFC_movie = iFC_all;
+% clear idFC_all;
 % save('C:\Datasets\Main\sumans_data\idFC_all_movie.mat', 'idFC_movie','-v7.3');
 
 %% calculate vdFC values
@@ -109,10 +111,10 @@ for s = 1:n_Subjects
     disp(['Subject ' num2str(s) ' vdFC speed calculated.']); % display progress
 end
 
-vidFC_speeds_smt{1} = all_speeds;
-vidFC_speeds_smt{2} = all_speed_series;
+vidFC_speeds{1} = all_speeds;
+vidFC_speeds{2} = all_speed_series;
 
 %% save vdFC speeds
-save('C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_smt_suman_nisha.mat', 'vidFC_speeds_smt');
-
-%% 
+vidFC_speeds_rst = vidFC_speeds;
+save('C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_rst_suman_nisha_nanremoved.mat', 'vidFC_speeds_rst');
+%%
