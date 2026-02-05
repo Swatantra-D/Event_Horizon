@@ -128,6 +128,10 @@ age = movie_raw.movie_sorted(:,3); % age column
 % convert age to numeric
 age = cell2mat(age);
 
+% tdm upload
+TDM_rst_all_data = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\TDM_results\TDM_all_movie_angular.mat");
+TDM_rst_all_data = TDM_rst_all_data.TDM_mov_all_data; % n_Subjects x Tmax x Tmax
+
 young_mask = age >= 18 & age <= 34;
 middle_mask = age >= 35 & age <= 50;
 old_mask = age >= 51 & age <= 65;

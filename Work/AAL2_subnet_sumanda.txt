@@ -1,0 +1,118 @@
+% subnet = [9, 10, 15,16,31,32,35,36,65,66,67,68]; % DMN
+% subnet=[43:56];   % VN
+% subnet=[31:40,83,84,87,88];  % limbic
+% subnet=[41,42,71:78];  % subcort
+subnet=[7,8,13,14,59,60,61,62,65,66]; %fpn
+% subnet=[1,2,17,18,19,20,57,58,81,82]; % smn
+% subnet=[91:108]; % cerebellum
+
+
+From AAL2:
+
+DMN Regions
+9 Frontal_Inf_Tri_L 2311
+10 Frontal_Inf_Tri_R 2312
+15 Supp_Motor_Area_L 2401
+16 Supp_Motor_Area_R 2402
+31 OFC_lat_L 2831
+32 OFC_lat_R 2832
+35 Cingulate_Ant_L 4001
+36 Cingulate_Ant_R 4002
+65 Parietal_Inf_L 6201
+66 Parietal_Inf_R 6202
+67 Supra_Marginal_L 6211
+68 Supra_Marginal_R 6212
+​
+
+VN Regions
+43 Para_Hippocampal_L 4111
+44 Para_Hippocampal_R 4112
+45 Amygdala_L 4201
+46 Amygdala_R 4202
+47 Calcarine_L 5001
+48 Calcarine_R 5002
+49 Cuneus_L 5011
+50 Cuneus_R 5012
+51 Lingual_L 5021
+52 Lingual_R 5022
+53 Occipital_Sup_L 5101
+54 Occipital_Sup_R 5102
+55 Occipital_Mid_L 5201
+56 Occipital_Mid_R 5202
+​
+
+Limbic Regions
+31 OFC_lat_L 2831
+32 OFC_lat_R 2832
+33 Insula_L 3001
+34 Insula_R 3002
+35 Cingulate_Ant_L 4001
+36 Cingulate_Ant_R 4002
+37 Cingulate_Mid_L 4011
+38 Cingulate_Mid_R 4012
+39 Cingulate_Post_L 4021
+40 Cingulate_Post_R 4022
+83 Heschl_L 8101
+84 Heschl_R 8102
+87 Temporal_Pole_Sup_L 8121
+88 Temporal_Pole_Sup_R 8122
+​
+
+Subcortical Regions
+41 Hippocampus_L 4101
+42 Hippocampus_R 4102
+71 Precuneus_L 6301
+72 Precuneus_R 6302
+73 Paracentral_Lobule_L 6401
+74 Paracentral_Lobule_R 6402
+75 Caudate_L 7001
+76 Caudate_R 7002
+77 Putamen_L 7011
+78 Putamen_R 7012
+​
+
+FPN Regions
+7 Frontal_Inf_Oper_L 2301
+8 Frontal_Inf_Oper_R 2302
+13 Rolandic_Oper_L 2331
+14 Rolandic_Oper_R 2332
+59 Fusiform_L 5401
+60 Fusiform_R 5402
+61 Postcentral_L 6001
+62 Postcentral_R 6002
+65 Parietal_Inf_L 6201
+66 Parietal_Inf_R 6202
+​
+
+SMN Regions
+1 Precentral_L 2001
+2 Precentral_R 2002
+17 Olfactory_L 2501
+18 Olfactory_R 2502
+19 Frontal_Sup_Medial_L 2601
+20 Frontal_Sup_Medial_R 2602
+57 Occipital_Inf_L 5301
+58 Occipital_Inf_R 5302
+81 Thalamus_L 7101
+82 Thalamus_R 7102
+​
+
+Cerebellum Regions
+91 Temporal_Pole_Mid_L 8211
+92 Temporal_Pole_Mid_R 8212
+93 Temporal_Inf_L 8301
+94 Temporal_Inf_R 8302
+95 Cerebelum_Crus1_L 9001
+96 Cerebelum_Crus1_R 9002
+97 Cerebelum_Crus2_L 9011
+98 Cerebelum_Crus2_R 9012
+99 Cerebelum_3_L 9021
+100 Cerebelum_3_R 9022
+101 Cerebelum_45_L 9031
+102 Cerebelum_45_R 9032
+103 Cerebelum_6_L 9041
+104 Cerebelum_6_R 9042
+105 Cerebelum_7b_L 9051
+106 Cerebelum_7b_R 9052
+107 Cerebelum_8_L 9061
+108 Cerebelum_8_R 9062

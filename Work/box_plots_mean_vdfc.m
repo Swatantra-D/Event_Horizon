@@ -2,10 +2,10 @@
 % young_mask = age >= 18 & age <= 27;
 % middle_mask = age >= 46 & age <= 55;
 % old_mask = age >= 75 & age <= 84;
-% young_mask = age >= 18 & age <= 35;
-% middle_mask = age >= 36 & age <= 50;
-% old_mask = age >= 51 & age <= 65;
-% very_old_mask = age >= 66;
+young_mask = age >= 18 & age <= 35;
+middle_mask = age >= 36 & age <= 50;
+old_mask = age >= 51 & age <= 65;
+very_old_mask = age >= 66;
 % age groups three groups
 % young_mask = age >= 18 & age <= 44;
 % middle_mask = age >= 45 & age <= 65;

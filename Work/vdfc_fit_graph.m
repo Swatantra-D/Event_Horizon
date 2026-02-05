@@ -4,9 +4,14 @@ clear all; close all; clc;
 % Add dFCwalk toolbox to path if not already added
 addpath('c:\Codes\Event_Horizon\dFCwalk-main\');
 %% imports
+% movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_std_bp_run2.mat");
+% rst_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_std_bp_7_17_14457012026.mat");
+% smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_std_bp_4_60.mat");
 movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vDFC_results_suman_movie_dtd.mat");
 rst_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vDFC_results_suman_rst_dtd.mat");
 smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vDFC_results_suman_smt_dtd.mat");
+
+
 rst_raw = load("C:\Datasets\Main\camcan_preproc_data_suman\rest_sorted.mat");
 movie_raw = load("C:\Datasets\Main\camcan_preproc_data_suman\movie_sorted.mat");
 disp("loaded data");
@@ -38,10 +43,11 @@ output_dir = fullfile('C:\Datasets\Main\results', [timestamp 'ivdfc_analysis_res
 mkdir(output_dir);
 cd(output_dir);
 
+
 %% merge speed series columns per subject
 speed_series_merged_movie = struct();
 % Get the speed series data from movie_vdfc
-all_speed_data = movie_vdfc.all_speed_series_movie; % Your 645 subjects data
+all_speed_data = movie_vdfc.all_speed_series; % Your 645 subjects data
 % Get number of subjects
 n_subj = size(all_speed_data.W8, 1); % Should be 645
 % Merge all columns per subject (concatenate all windows for each subject)
@@ -64,7 +70,7 @@ disp("Speed series merging completed - all windows combined per subject");
 %% median per subject
 median_speed_movie = zeros(n_subj, 1);
 for subj = 1:n_subj
-    median_speed_movie(subj) = median(speed_series_merged_movie.all_windows{subj});
+    median_speed_movie(subj) = mean(speed_series_merged_movie.all_windows{subj});
 end
 %% plot age vs median speed with fitted correlation line
 % Extract age data from movie_raw
@@ -86,7 +92,7 @@ end
 %% merge speed series columns per subject
 speed_series_merged_rest = struct();
 % Get the speed series data from rst_vdfc
-all_speed_data = rst_vdfc.all_speed_series_movie; % Your 645 subjects data
+all_speed_data = rst_vdfc.all_speed_series; % Your 645 subjects data
 % Get number of subjects
 n_subj = size(all_speed_data.W8, 1); % Should be 645
 % Merge all columns per subject (concatenate all windows for each subject)
@@ -111,13 +117,13 @@ disp("Speed series merging completed - all windows combined per subject");
 %% median per subject
 median_speed_rest = zeros(n_subj, 1);
 for subj = 1:n_subj
-    median_speed_rest(subj) = median(speed_series_merged_rest.all_windows{subj});
+    median_speed_rest(subj) = mean(speed_series_merged_rest.all_windows{subj});
     % median_speed_rest(subj) = mean(randsample(speed_series_merged_rest.all_windows{subj}, 1288));
 end
 %% merge speed series columns per subject
 speed_series_merged_smt = struct();
 % Get the speed series data from rst_vdfc
-all_speed_data = smt_vdfc.all_speed_series_movie; % Your 645 subjects data
+all_speed_data = smt_vdfc.all_speed_series; % Your 645 subjects data
 % Get number of subjects
 n_subj = size(all_speed_data.W8, 1); % Should be 645
 % Merge all columns per subject (concatenate all windows for each subject)
@@ -140,20 +146,18 @@ disp("Speed series merging completed - all windows combined per subject");
 %% median per subject
 median_speed_smt = zeros(n_subj, 1);
 for subj = 1:n_subj
-    median_speed_smt(subj) = median(speed_series_merged_smt.all_windows{subj});
+    median_speed_smt(subj) = mean(speed_series_merged_smt.all_windows{subj});
 end
 %% median values per window
-% window = 7; % middle window
-% window_field = ['W' num2str(window)];
-% median_speed_movie = movie_vdfc.all_dfc_speeds_movie.(window_field);
-% median_speed_rest = rst_vdfc.all_dfc_speeds_movie.(window_field);
-% median_speed_smt = smt_vdfc.all_dfc_speeds_movie.(window_field);
-% disp("single window median speeds extracted");
-
-
+window = 7; % 
+window_field = ['W' num2str(window)];
+median_speed_movie = movie_vdfc.all_dfc_speeds_movie.(window_field);
+median_speed_rest = rst_vdfc.all_dfc_speeds_movie.(window_field);
+median_speed_smt = smt_vdfc.all_dfc_speeds_movie.(window_field);
+disp("single window median speeds extracted");
 %% mean values per window
 n_subj = 645;
-window = 24; % middle window
+window = 8; % middle window
 window_field = ['W' num2str(window)];
 speeds_movie = movie_vdfc.all_speed_series_movie.(window_field);
 speeds_rest = rst_vdfc.all_speed_series_movie.(window_field);
@@ -164,9 +168,9 @@ mean_speed_rest = zeros(n_subj, 1);
 mean_speed_smt = zeros(n_subj, 1);
 
 for subj = 1:n_subj
-    median_speed_movie(subj) = median(speeds_movie{subj});
-    median_speed_rest(subj) = median(speeds_rest{subj});
-    median_speed_smt(subj) = median(speeds_smt{subj});
+    median_speed_movie(subj) = mean(speeds_movie{subj});
+    median_speed_rest(subj) = mean(speeds_rest{subj});
+    median_speed_smt(subj) = mean(speeds_smt{subj});
 end
 
 disp("single window median speeds extracted");
@@ -454,7 +458,7 @@ disp("Grouped speeds by age");
 window_num = 4;
 
 field_name = ['W' num2str(window_num)];
-young_speeds_movie = movie_vdfc.all_speed_series_movie.(field_name)(young_mask);
+young_speeds_movie = movie_vdfc.all_speed_series.(field_name)(young_mask);
 middle_speeds_movie = movie_vdfc.all_speed_series_movie.(field_name)(middle_mask);
 old_speeds_movie = movie_vdfc.all_speed_series_movie.(field_name)(old_mask);
 very_old_speeds_movie = movie_vdfc.all_speed_series_movie.(field_name)(very_old_mask);
