@@ -2,7 +2,7 @@
 % This script creates two publication-quality plots:
 % 1. Scatter plot with correlation line (vdFC speed vs age)
 % 2. Violin/Box plot showing group differences with significance markers
-
+clc; clear;
 %% Load your data first
 % Ensure you have the following variables loaded:
 % - age: vector of ages
@@ -22,9 +22,6 @@ age = cell2mat(age);
 % ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_bp_dtd_140818012026.mat");
 % ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_bp_dtd_nonmean_141318012026.mat");
 % ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_bp_dtd_140818012026.mat");
-ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_6_20_94629012026.mat"); % movie
-ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_6_20_101329012026.mat"); % smt
-ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rest_dtd_bp_6_20_095929012026.mat"); % rest
 
 
 % vidfc
@@ -46,6 +43,25 @@ ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC
 
 % - young_mask, middle_mask, old_mask: logical masks for age groups
 
+%%%%%%%%%%%%%%%% final TS vdfc results
+ts_file = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_6_20_94629012026.mat"; % movie
+% ts_file = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_6_20_101329012026.mat"; % smt
+% ts_file = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rest_dtd_bp_6_20_095929012026.mat"; % rest
+
+ts_vdfc = load(ts_file); % movie
+% ts_vdfc = load(ts_file); % smt
+% ts_vdfc = load(ts_file); % rest
+
+% find which task is it
+if contains(ts_file, 'movie')
+    task_name = 'movie';
+elseif contains(ts_file, 'smt')
+    task_name = 'smt';
+elseif contains(ts_file, 'rest')
+    task_name = 'rest';
+else 
+    task_name = 'unknown';
+end
 
 
 %% Example: Define age groups if not already defined (4 groups)

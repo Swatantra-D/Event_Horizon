@@ -28,17 +28,18 @@ for i = 1:3
     set(h, 'FaceAlpha', 0.25, 'EdgeColor', 'none', 'HandleVisibility', 'off');  % More transparent
     
     % Plot main histogram line
-    plot(c, Histo.BinCounts, '-', 'Color', col, 'LineWidth', 2, ...
+    plot(c, Histo.BinCounts, '-', 'Color', col, 'LineWidth', 7, ...
          'DisplayName', age_names{i});
 end
 
 % Formatting
 box off;
-set(gca, 'FontSize', 15);
-xlabel('dFC Speed');
-ylabel('Frequency');
-legend('show', 'Location', 'best');
-grid on;
+set(gca, 'FontSize', 36, 'FontWeight', 'bold', 'LineWidth', 3);
+xlabel('vdFC', 'FontSize', 40, 'FontWeight', 'bold');
+ylabel('Frequency', 'FontSize', 40, 'FontWeight', 'bold');
+ylim([-0.5 max(ylim)*1.05]);  % 5% padding above max
+legend('show', 'Location', 'northeast');
+% grid on;
 % hold off;
 end
 

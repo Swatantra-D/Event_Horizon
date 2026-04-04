@@ -13,27 +13,26 @@ age = movie_raw.movie_sorted(:,3);
 age = cell2mat(age);
 
 % Load vdFC results
-ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_4_20_all_subnetworks_1318_29012026.mat") % smt
-ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_4_20_all_subnetworks_1113_30012026.mat") % movie
+% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_4_20_all_subnetworks_1318_29012026.mat") % smt
+% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_4_20_all_subnetworks_1113_30012026.mat") % movie
 ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_4_20_all_subnetworks_1104_30012026.mat") % rest
-
 
 
 % Define age groups
 young_mask = age >= 18 & age <= 44;
 middle_mask = age >= 45 & age <= 65;
-old_mask = age >= 66 & age <= 84;
+old_mask = age >= 66 & age <= 88;
 
 % Get all subnetwork names
 networks = fieldnames(ts_vdfc.all_subnetworks_results);
 disp(['Found ' num2str(length(networks)) ' subnetworks: ' strjoin(networks, ', ')]);
 
 % Window to analyze
-window_num = 8; % Example: window 8
+window_num = 13; % Example: window 20
 field_name = ['W' num2str(window_num)];
 
 %% Create output directory for figures
-output_dir = 'C:\Datasets\Main\results\subnet_results\smt_w8';
+output_dir = ['C:\Datasets\Main\results\subnet_results\rest_w' num2str(window_num)];
 if ~exist(output_dir, 'dir')
     mkdir(output_dir);
 end
@@ -61,7 +60,7 @@ for net_idx = 1:length(networks)
     hold on;
     
     % Add regression line
-    p = polyfit(age, median_speed_rest, 2);
+    p = polyfit(age, median_speed_rest, 1);
     yfit = polyval(p, age);
     plot(age, yfit, 'Color', [0.3 0.3 0.3], 'LineWidth', 3);
     

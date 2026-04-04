@@ -8,23 +8,25 @@ addpath("C:\Codes\Event_Horizon\dFCwalk-main");
 
 output_path = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run";
 %new data from suman saha
-rst_aal = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_rst_dtd_bp_214928012026.mat");
+% rst_aal = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_movie_dtd_bp_214928012026.mat");
+% rst_aal = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_rst_dtd_bp_214928012026.mat");
+rst_aal = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_smt_dtd_bp_214928012026.mat");
 
 %% remove region 109 cerebellum needs to be removed from subjects since its NaN
 % for i = 1:size(movie_aal.movie_sorted, 1)
-%     movie_aal.movie_sorted{i, 2}(:, 1`09) = [];
+%     movie_aal.movie_sorted{i, 2}(:, 109) = [];
 % end
 
-time_series_data = rst_aal.time_series_data_rest_dtd;
-% time_series_data = rst_aal.time_series_data_rst_dtd;
-clear rst_aal; % Free memory immediately after extraction
+time_series_data = rst_aal.time_series_data_smt_dtd;
 
+% time_series_data = rst_aal.time_series_data_movie_dtd;
+clear rst_aal; % Free memory immediately after extraction
 
 %% calculation of vdfcs
 
 n_subj = 645;
 
-window_sizes = 6:20; % 15-60 secs window roughly
+window_sizes = 3:107; % Adjust this range based on your needs (e.g., 3:90 for all window sizes from 3 to 90)
 lag = 1;
 format = '3D';
 
@@ -61,7 +63,12 @@ for w_idx = 1:length(window_sizes)
         
         % Extract this subject's time series
         subj_ts = squeeze(time_series_data(subj, :, :));
-        
+    
+        % Phase randomization (if needed, you can implement this here using the PhaseRand_surrogates function)
+        % subj_ts = PhaseRand_surrogates(subj_ts, 1); % coherent phase rand Uncomment
+        subj_ts = PhaseRand_surrogates(subj_ts, 0); % incoherent phase rand Uncomment
+        subj_ts(isnan(subj_ts)) = 0; % Handle any NaNs that may arise from phase randomization
+
         % Create dFC stream and calculate speeds
         dfc_stream = TS2dFCstream(subj_ts, W, lag, format);
         dfc_stream(isnan(dfc_stream)) = 0;
@@ -96,5 +103,6 @@ end
 
 % Export the merged structure to a .mat file
 fprintf('Saving results to file...\n');
-save(fullfile(output_path, 'vDFC_results_suman_smt_dtd_bp_6_20_101329012026.mat'), '-struct', 'merged_structure', '-v7.3');
+time = datestr(now, 'HHMMddmmyyyy');
+save(fullfile(output_path, ['vDFC_results_suman_smt_dtd_bp_phase_rand_incoherent_W3_107_' num2str(time) '.mat']), '-struct', 'merged_structure', '-v7.3');
 fprintf('Done! Results saved.\n');

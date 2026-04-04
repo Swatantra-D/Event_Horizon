@@ -2,7 +2,7 @@
 % This script creates two publication-quality plots:
 % 1. Scatter plot with correlation line (vdFC speed vs age)
 % 2. Violin/Box plot showing group differences with significance markers
-
+clc; clear; close all;
 %% Load your data first
 % Ensure you have the following variables loaded:
 % - age: vector of ages
@@ -11,50 +11,36 @@ addpath('C:\Codes\Event_Horizon\dFCwalk-main');
 age = movie_raw.movie_sorted(:,3); % age column
 % convert age to numeric
 age = cell2mat(age);
-% - mean_speed: vector of vdFC speeds (or use mean_speed_movie)
-% movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_std_bp_run2.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_std_bp_7_17_14457012026.mat");
-% smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_std_bp_4_60.mat");
-% movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vDFC_results_suman_movie_dtd.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vDFC_results_suman_rst_dtd.mat");
-% smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vDFC_results_suman_smt_dtd.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_std_bp_dtd_8_14_003618012026.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_8_14_233517012026.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_bp_dtd_140818012026.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_bp_dtd_nonmean_141318012026.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_bp_dtd_140818012026.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_4_20_all_subnetworks_2356_20012026.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_4_20_175218012026.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_7_17_233517012026.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rest_dtd_bp_6_20_101329012026.mat");
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vDFC_results_suman_rst_dtd.mat");
-
 
 %%%%%%%%%%%%%%%% final TS vdfc results
-ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_6_20_94629012026.mat"); % movie
-ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_6_20_101329012026.mat"); % smt
-ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rest_dtd_bp_6_20_095929012026.mat"); % rest
+ts_file = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_6_20_94629012026.mat"; % movie
+ts_file = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_6_20_101329012026.mat"; % smt
+ts_file = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rest_dtd_bp_6_20_095929012026.mat"; % rest
 
+ts_vdfc = load(ts_file); % movie
+ts_vdfc = load(ts_file); % smt
+ts_vdfc = load(ts_file); % rest
 
-
-
-
-% vidfc
-% movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_movie_suman.mat");
-% movie_vdfc_speeds = movie_vdfc.vidFC_speeds_movie{2};
-% ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_rest_suman.mat");
-% ts_vdfc_speeds = ts_vdfc.vidFC_speeds_rest{2};l
-% smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vidFC_smt_suman.mat");
-% smt_vdfc_speeds = smt_vdfc.vidFC_speeds_smt{2};
-% movie_raw = load("C:\Datasets\Main\camcan_preproc_data_suman\movie_sorted.mat");
+% find which task is it
+if contains(ts_file, 'movie')
+    task_name = 'movie';
+elseif contains(ts_file, 'smt')
+    task_name = 'smt';
+elseif contains(ts_file, 'rest')
+    task_name = 'rest';
+else 
+    task_name = 'unknown';
+end
 
 % mean vdfc cell 1
 % mean_speed_movie = cell2mat(movie_vdfc.vidFC_speeds_movie{1});
 % mean_speed = cell2mat(ts_vdfc.vidFC_speeds_rest{1});
 % mean_speed_smt = cell2mat(smt_vdfc.vidFC_speeds_smt{1});
 
-% mean_speed = ts_vdfc.all_dfc_speeds.W12; % example assignment
-
+timestamp = datestr(now, 'yyyymmdd_HHMMSS');
+output_dir = fullfile('C:\Datasets\Main\results', [timestamp task_name '_vdfc_bin_result']);
+mkdir(output_dir);
+cd(output_dir);
 
 % - young_mask, middle_mask, old_mask: logical masks for age groups
 
@@ -71,20 +57,41 @@ disp('Data loaded and age groups defined.');
 %% median speed for vidfc
 mean_speed = ts_vdfc.all_dfc_speeds;
 
+%% merge speed series columns per subject
+speed_series_merged = struct();
+% Get the speed series data from ts_vdfc
+all_speed_data = ts_vdfc.all_speed_series; % Your 645 subjects data
+% Get number of subjects
+n_subj = 645;
+% Merge all columns per subject (concatenate all windows for each subject)
+merged_data = cell(n_subj, 1);
+for subj = 1:n_subj
+    subject_speeds = [];
+    % Concatenate speed series from all windows (W6 to W25)
+    for w = 6:11 % specify window range here
+        field_name = ['W' num2str(w)];
+        if isfield(all_speed_data, field_name) && ~isempty(all_speed_data.(field_name){subj})
+            subject_speeds = [subject_speeds; all_speed_data.(field_name){subj}];
+            % subject_speeds = randsample([subject_speeds; all_speed_data.(field_name){subj}],1288);
+        end
+    end
+    merged_data{subj} = subject_speeds;
+    % merged_data{subj} = randsample(merged_data{subj}, 1288, false); % sample with replacement to 1288 points
+end
+% Store merged data
+speed_series_merged.all_windows = merged_data;
+disp("Speed series merging completed - all windows combined per subject");
+
+% median per subject
+mean_speed = zeros(n_subj, 1);
+for subj = 1:n_subj
+    mean_speed(subj) = mean(speed_series_merged.all_windows{subj});
+    % median_speed_rest(subj) = mean(randsample(speed_series_merged_rest.all_windows{subj}, 1288));
+end
 
 %% window:
 % speed_rest = ts_vdfc.all_speed_series.W12; % example assignment
-%% mean values per window
-n_subj = 645;
-window = 14; % middle window
-window_field = ['W' num2str(window)];
-% speeds_rest = ts_vdfc.all_speed_series.(window_field);
-speeds_rest = ts_vdfc.all_speed_series.(window_field);
-mean_speed = zeros(n_subj, 1);
 
-for subj = 1:n_subj
-    mean_speed(subj) = mean(speeds_rest{subj});
-end
 
 disp("single window median speeds extracted");
 %
@@ -93,39 +100,8 @@ disp("single window median speeds extracted");
 % Create figure with two subplots side by side
 % age = age(:);
 %
-% PLOT 1: Scatter plot with Pearson correlation
-figure('Position', [100, 100, 1800, 600]);
-subplot(1, 2, 1);
-scatter(age, mean_speed, 100, 'filled', 'MarkerFaceColor', [0.5 0.5 0.5], ...
-    'MarkerFaceAlpha', 0.6);
-hold on;
 
-% Add regression line
-p = polyfit(age, mean_speed, 2);
-yfit = polyval(p, age);
-plot(age, yfit, 'Color', [0.3 0.3 0.3], 'LineWidth', 3);
-
-
-% Calculate Pearson correlation
-[r, pval] = corr(age, mean_speed, 'Type', 'Pearson');
-
-% Labels and formatting
-xlabel('Age', 'FontSize', 24, 'FontWeight', 'bold');
-ylabel('vdFC Speed', 'FontSize', 24, 'FontWeight', 'bold');  
-% title('vdFC Speed vs Age', 'FontSize', 26, 'FontWeight', 'bold');
-xlim([min(age)-5, max(age)+5]);
-ylim([min(mean_speed)*0.95, max(mean_speed)*1.05]);
-
-% Add correlation text
-text(0.05, 0.95, sprintf('Pearson r = %.3f\np = %.2e', r, pval), ...
-    'Units', 'normalized', 'FontSize', 20, 'FontWeight', 'bold', ...
-    'VerticalAlignment', 'top');
-
-set(gca, 'FontSize', 18, 'LineWidth', 1.5);
-grid on;
-hold off;
-
-% PLOT 2: Violin/Box plot with significance markers
+% PLOT 1: Violin/Box plot with significance markers
 
 hold on;
 subplot(1, 2, 2);
@@ -246,11 +222,13 @@ xticklabels(group_names);
 xlim([0.5, 3.5]);
 ylim([min(all_data)*0.95, y_levels(2)*1.03]);
 
+
 hold off;
 
 % Save combined figure
-% saveas(gcf, 'vdfc_combined_analysis.png');
-% saveas(gcf, 'vdfc_combined_analysis.fig');
+saveas(gcf, fullfile(['vdfc_mean_vs_age'  'w6-11'   '.png']));
+saveas(gcf, fullfile(['vdfc_mean_vs_age'  'w6-11'   '.fig']));
+
 
 % Print statistics
 fprintf('\n=== Correlation Analysis ===\n');
@@ -277,12 +255,10 @@ end
 %% plot distribution 
 % For single window
 
-window_num = 8;
-field_name = ['W' num2str(window_num)];
 
-young_speeds = ts_vdfc.all_speed_series.(field_name)(young_mask);
-middle_speeds = ts_vdfc.all_speed_series.(field_name)(middle_mask);
-old_speeds = ts_vdfc.all_speed_series.(field_name)(old_mask);
+young_speeds = merged_data(young_mask);
+middle_speeds = merged_data(middle_mask);
+old_speeds = merged_data(old_mask);
 
 %
 % young_speeds = ts_vdfc.all_speed_series(young_mask);
@@ -299,44 +275,17 @@ SpeedsCell = {young_speeds, middle_speeds, old_speeds};
 
 [HistoYoung, HistoMiddle, HistoOld, ks_stat] = BuildAgeGroupHistograms_3Groups(SpeedsCell, 50);
 PlotAgeGroupsHistograms_3Groups(HistoYoung, HistoMiddle, HistoOld);
-hold on;
 
 hold off;
 disp(ks_stat);
-
-
-
-%% testing the scatter for different age groups
-figure('Position', [100, 100, 1800, 600]);
-
-age_g = age(645-179:645);
-mean_speed_g = mean_speed(645-179:645);
-
-
-scatter(age_g, mean_speed_g, 100, 'filled', 'MarkerFaceColor', [0.5 0.5 0.5], ...
-    'MarkerFaceAlpha', 0.6);
-hold on;
-
-% Add regression line
-p = polyfit(age_g, mean_speed_g, 2);
-yfit = polyval(p, age_g);
-plot(age_g, yfit, 'Color', [0.3 0.3 0.3], 'LineWidth', 3);
-
-% Calculate Pearson correlation
-[r, pval] = corr(age_g, mean_speed_g, 'Type', 'Pearson');
-
-% Labels and formatting
-xlabel('Age', 'FontSize', 24, 'FontWeight', 'bold');
-ylabel('vdFC Speed', 'FontSize', 24, 'FontWeight', 'bold');  
-% title('vdFC Speed vs Age', 'FontSize', 26, 'FontWeight', 'bold');
-xlim([min(age_g)-5, max(age_g)+5]);
-ylim([min(mean_speed_g)*0.95, max(mean_speed_g)*1.05]);
-
-% Add correlation text
-text(0.05, 0.95, sprintf('Pearson r = %.3f\np = %.2e', r, pval), ...
-    'Units', 'normalized', 'FontSize', 20, 'FontWeight', 'bold', ...
-    'VerticalAlignment', 'top');
-
-set(gca, 'FontSize', 18, 'LineWidth', 1.5);
-grid on;
-title("Movie: window " + num2str(8));
+disp(ks_stat);
+% save distribution plots
+saveas(gcf, fullfile(['vdfc_speed_distribution_'  'w6-11'   '.png']));
+saveas(gcf, fullfile(['vdfc_speed_distribution_'  'w6-11'   '.fig']));
+% save ks test results as csv
+csv_filename = fullfile(output_dir, ['ks_test_results_' task_name '_window_' '6-11' '.csv']);
+csv_data = {'Group Comparison', 'p-value'; ...
+    'Young vs Middle', ks_stat.Young_vs_Middle; ...
+    'Middle vs Old', ks_stat.Middle_vs_Old; ...
+    'Young vs Old', ks_stat.Young_vs_Old};
+writecell(csv_data, csv_filename);
