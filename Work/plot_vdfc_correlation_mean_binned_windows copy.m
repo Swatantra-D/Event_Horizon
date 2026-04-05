@@ -13,36 +13,63 @@ age = movie_raw.movie_sorted(:,3); % age column
 age = cell2mat(age);
 
 %%%%%%%%%%%%%%%% final TS vdfc results
-ts_file = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_6_20_94629012026.mat"; % movie
-ts_file = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_6_20_101329012026.mat"; % smt
-ts_file = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rest_dtd_bp_6_20_095929012026.mat"; % rest
+% ts_vdfc_e = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_6_20_94629012026.mat"; % movie
+% ts_vdfc_e = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_6_20_101329012026.mat"; % smt
+% ts_vdfc_e = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rest_dtd_bp_6_20_095929012026.mat"; % rest
+%%% vdfc for all windows
 
-ts_vdfc = load(ts_file); % movie
-ts_vdfc = load(ts_file); % smt
-ts_vdfc = load(ts_file); % rest
+% import the data
+% ts_vdfc_e = load("C:/Datasets/Main/vdfc_variables/vdfc_results/vdFC_clear_run/rest_vdfc_3_107_172228032026.mat");
+% ts_vdfc_e = load("C:/Datasets/Main/vdfc_variables/vdfc_results/vdFC_clear_run/movie_vdfc_3_90_183727032026.mat");
+ts_vdfc_e = load("C:/Datasets/Main/vdfc_variables/vdfc_results/vdFC_clear_run/smt_vdfc_3_107_172228032026.mat");
 
-% find which task is it
-if contains(ts_file, 'movie')
-    task_name = 'movie';
-elseif contains(ts_file, 'smt')
-    task_name = 'smt';
-elseif contains(ts_file, 'rest')
-    task_name = 'rest';
-else 
-    task_name = 'unknown';
-end
+ts_vdfc_pr_c = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_phase_rand_coherent_W3_107_185629032026.mat");
+ts_vdfc_pr_i = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_phase_rand_incoherent_W3_107_182530032026.mat");
+% ts_vdfc_pr_c = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_phase_rand_incoherent_W3_107_182530032026.mat");
+% ts_vdfc_pr_c = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_phase_rand_incoherent_W3_107_161930032026.mat");
+% ts_vdfc_pr_i = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_phase_rand_incoherent_W3_107_161930032026.mat");
+% ts_vdfc_pr_i = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_phase_rand_coherent_W3_107_115330032026.mat");
+% ts_vdfc_pr_i = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_phase_rand_coherent_W3_107_221729032026.mat");
+
+
+
+% ts_file = "smt";
+% ts_vdfc = ts_file_e;
+
+% % find which task is it
+% if contains(ts_file, 'movie')
+%     task_name = 'movie';
+%     short_window_range = 3:6;
+%     window_range_label = 'w3-6';
+% elseif contains(ts_file, 'smt')
+%     task_name = 'smt';
+%     short_window_range = 3:8;
+%     window_range_label = 'w3-8';
+% elseif contains(ts_file, 'rest')
+%     task_name = 'rest';
+%     short_window_range = 3:8;
+%     window_range_label = 'w3-8';
+% else 
+%     task_name = 'unknown';
+%     short_window_range = 3:8;
+%     window_range_label = 'w3-8';
+% end
 
 % mean vdfc cell 1
 % mean_speed_movie = cell2mat(movie_vdfc.vidFC_speeds_movie{1});
 % mean_speed = cell2mat(ts_vdfc.vidFC_speeds_rest{1});
 % mean_speed_smt = cell2mat(smt_vdfc.vidFC_speeds_smt{1});
 
-timestamp = datestr(now, 'yyyymmdd_HHMMSS');
-output_dir = fullfile('C:\Datasets\Main\results', [timestamp task_name '_vdfc_bin_result']);
-mkdir(output_dir);
-cd(output_dir);
+% timestamp = datestr(now, 'yyyymmdd_HHMMSS');
+% output_dir = fullfile('C:\Datasets\Main\results', [timestamp task_name '_vdfc_bin_result']);
+% mkdir(output_dir);
+% cd(output_dir);
 
-% - young_mask, middle_mask, old_mask: logical masks for age groups
+% window bins
+window_bins_smt_rst = {3:8, 8:30, 31:107}; % Define window bins 
+window_bins_movie = {3:6, 7:24, 25:85}; % Define window bins for movie condition
+window_bin_labels = {'Short', 'Medium', 'Long'}; % Corresponding labels for bins
+conditions = {'rest', 'movie', 'smt'}; % Define conditions
 
 
 
@@ -51,6 +78,68 @@ young_mask = age >= 18 & age <= 44;
 middle_mask = age >= 45 & age <= 65;
 old_mask = age >= 66 & age <= 88;
 disp('Data loaded and age groups defined.');
+
+%% Plot empirical, incoherent, and coherent distributions for short windows
+
+condition_data = {ts_file_e, ts_file_pr_i, ts_file_pr_c};
+condition_names = {'Empirical', 'Incoherent', 'Coherent'};
+age_group_masks = {young_mask, middle_mask, old_mask};
+age_group_names = {'Young (18-44)', 'Middle (45-65)', 'Old (66-88)'};
+age_group_colors = [0.2 0.4 0.8; 0.9 0.6 0.2; 0.8 0.3 0.3];
+
+figure('Color', 'w', 'Position', [80, 80, 1700, 520]);
+tiledlayout(1, 3, 'Padding', 'compact', 'TileSpacing', 'compact');
+
+for c = 1:numel(condition_data)
+    nexttile;
+    hold on;
+
+    speed_data = condition_data{c}.all_speed_series;
+    n_subj_local = numel(age);
+    subject_short_speeds = cell(n_subj_local, 1);
+
+    for subj = 1:n_subj_local
+        subj_vals = [];
+        for w = short_window_range
+            field_name = ['W' num2str(w)];
+            if isfield(speed_data, field_name) && subj <= numel(speed_data.(field_name)) && ~isempty(speed_data.(field_name){subj})
+                subj_vals = [subj_vals; speed_data.(field_name){subj}];
+            end
+        end
+        subject_short_speeds{subj} = subj_vals;
+    end
+
+    for g = 1:3
+        group_cells = subject_short_speeds(age_group_masks{g});
+        group_cells = group_cells(~cellfun(@isempty, group_cells));
+        if isempty(group_cells)
+            continue;
+        end
+
+        group_values = vertcat(group_cells{:});
+        if numel(group_values) < 2
+            continue;
+        end
+
+        [f, xi] = ksdensity(group_values);
+        plot(xi, f, 'LineWidth', 2.2, 'Color', age_group_colors(g, :));
+    end
+
+    title([condition_names{c} ' (Short: ' upper(window_range_label) ')'], 'FontSize', 14, 'FontWeight', 'bold');
+    xlabel('vdFC Speed', 'FontSize', 12, 'FontWeight', 'bold');
+    ylabel('Density', 'FontSize', 12, 'FontWeight', 'bold');
+    set(gca, 'FontSize', 11, 'LineWidth', 1.2);
+    grid on;
+
+    if c == 1
+        legend(age_group_names, 'Location', 'best', 'Box', 'off');
+    end
+end
+
+sgtitle('vdFC Distributions by Age Group for Short Windows', 'FontSize', 16, 'FontWeight', 'bold');
+saveas(gcf, fullfile(output_dir, ['vdfc_short_window_distributions_empirical_incoherent_coherent_' task_name '.png']));
+saveas(gcf, fullfile(output_dir, ['vdfc_short_window_distributions_empirical_incoherent_coherent_' task_name '.fig']));
+disp('Short-window empirical/incoherent/coherent distribution plot saved.');
 
 %% mean speed for subnetworks
 % mean_speed = ts_vdfc.all_subnetworks_results.DMN.all_dfc_speeds.W12; % example assignment
@@ -67,8 +156,8 @@ n_subj = 645;
 merged_data = cell(n_subj, 1);
 for subj = 1:n_subj
     subject_speeds = [];
-    % Concatenate speed series from all windows (W6 to W25)
-    for w = 6:11 % specify window range here
+    % Concatenate speed series from all windows for the short window range
+    for w = short_window_range
         field_name = ['W' num2str(w)];
         if isfield(all_speed_data, field_name) && ~isempty(all_speed_data.(field_name){subj})
             subject_speeds = [subject_speeds; all_speed_data.(field_name){subj}];
@@ -253,39 +342,117 @@ function marker = get_sig_marker(p)
 end
 
 %% plot distribution 
-% For single window
+% For short windows (W6-W11): empirical, incoherent, coherent
+
+dist_conditions = {ts_file_e, ts_file_pr_i, ts_file_pr_c};
+dist_names = {'empirical', 'incoherent', 'coherent'};
+age_group_names = {'young', 'middle', 'old'};
+age_group_masks = {young_mask, middle_mask, old_mask};
+age_colors = [0.20 0.45 0.85; 0.95 0.60 0.15; 0.80 0.25 0.25];
+condition_line_styles = {'-', '--', ':'};
+
+figure('Color', 'w', 'Position', [120 120 1100 650]);
+hold on;
+legend_entries = {};
+
+for d = 1:numel(dist_conditions)
+    speed_data_dist = dist_conditions{d}.all_speed_series;
+    merged_data_dist = cell(n_subj, 1);
+
+    if conditions{d} == "movie"
+        short_window_range = 3:6;
+        window_range_label = 'Short';
+    else
+        short_window_range = 3:8;
+        window_range_label = 'Short';
+    end
 
 
-young_speeds = merged_data(young_mask);
-middle_speeds = merged_data(middle_mask);
-old_speeds = merged_data(old_mask);
+    for subj = 1:n_subj
+        subj_vals = [];
+        for w = short_window_range
+            field_name = ['W' num2str(w)];
+            if isfield(speed_data_dist, field_name) && ~isempty(speed_data_dist.(field_name){subj})
+                subj_vals = [subj_vals; speed_data_dist.(field_name){subj}];
+            end
+        end
+        merged_data_dist{subj} = subj_vals;
+    end
 
-%
-% young_speeds = ts_vdfc.all_speed_series(young_mask);
-% middle_speeds = ts_vdfc.all_speed_series(middle_mask);
-% old_speeds = ts_vdfc.all_speed_series(old_mask);
+    young_speeds = merged_data_dist(young_mask);
+    middle_speeds = merged_data_dist(middle_mask);
+    old_speeds = merged_data_dist(old_mask);
+
+    % merge speeds into single arrays per group
+    young_speeds = vertcat(young_speeds{:});
+    middle_speeds = vertcat(middle_speeds{:});
+    old_speeds = vertcat(old_speeds{:});
+
+    SpeedsCell = {young_speeds, middle_speeds, old_speeds};
+
+    % for g = 1:3
+    %     group_vals = SpeedsCell{g};
+    %     if numel(group_vals) < 2
+    %         continue;
+    %     end
+    %     [f, xi] = ksdensity(group_vals);
+    %     plot(xi, f, 'Color', age_colors(g, :), 'LineStyle', condition_line_styles{d}, 'LineWidth', 2.2);
+    %     legend_entries{end+1} = [upper(dist_names{d}) ' - ' upper(age_group_names{g})]; %#ok<SAGROW>
+    % end
+
+    [Hist_young, Hist_middle, Hist_old, ks_stat] = BuildAgeGroupHistograms_3Groups(SpeedsCell, 50);
+    % plot 3 histograms in rows
+    subplot(1, 3, d);
+    PlotAgeGroupsHistograms_3Groups(Hist_young, Hist_middle, Hist_old);
+
+    % save ks test results as csv
+    csv_filename = fullfile(output_dir, ['ks_test_results_' dist_names{d} '_' task_name '_window_' window_range_label '.csv']);
+    csv_data = {'Group Comparison', 'p-value'; ...
+        'Young vs Middle', ks_stat.Young_vs_Middle; ...
+        'Middle vs Old', ks_stat.Middle_vs_Old; ...
+        'Young vs Old', ks_stat.Young_vs_Old};
+    writecell(csv_data, csv_filename);
+end
+
+% title(['vdFC Speed Distributions (' upper(window_range_label) '): Empirical, Incoherent, Coherent'], 'FontSize', 15, 'FontWeight', 'bold');
+xlabel('vdFC Speed', 'FontSize', 13, 'FontWeight', 'bold');
+ylabel('Density', 'FontSize', 13, 'FontWeight', 'bold');
+set(gca, 'FontSize', 12, 'LineWidth', 1.3);
+grid on;
+legend(legend_entries, 'Location', 'bestoutside', 'Box', 'off');
+hold off;
+
+saveas(gcf, fullfile(output_dir, ['vdfc_speed_distribution_all_conditions_' window_range_label '_' task_name '.png']));
+saveas(gcf, fullfile(output_dir, ['vdfc_speed_distribution_all_conditions_' window_range_label '_' task_name '.fig']));
 
 
-% merge speeds into single arrays per group
+
+
+%% merge speeds into single
+n_subj = 645; % example subject count
+
+speed_data_dist = ts_vdfc_e.all_speed_series; % example assignment
+% speed_data_dist = ts_vdfc_pr_i.all_speed_series; % example assignment
+% speed_data_dist = ts_vdfc_pr_c.all_speed_series; % example assignment
+short_window_range = 3:8; % example window range for merging
+% short_window_range = 3:6; % example window range for movie condition
+
+for subj = 1:n_subj
+    subj_vals = [];
+    for w = short_window_range
+        field_name = ['W' num2str(w)];
+            subj_vals = [subj_vals; speed_data_dist.(field_name){subj}];
+    end
+    merged_data_dist{subj} = subj_vals;
+end
+
 young_speeds = vertcat(young_speeds{:});
 middle_speeds = vertcat(middle_speeds{:});
 old_speeds = vertcat(old_speeds{:});
 
 SpeedsCell = {young_speeds, middle_speeds, old_speeds};
 
-[HistoYoung, HistoMiddle, HistoOld, ks_stat] = BuildAgeGroupHistograms_3Groups(SpeedsCell, 50);
+[HistoYoung, HistoMiddle, HistoOld, ks_stat] = BuildAgeGroupHistograms_3Groups(SpeedsCell, 20);
 PlotAgeGroupsHistograms_3Groups(HistoYoung, HistoMiddle, HistoOld);
 
-hold off;
 disp(ks_stat);
-disp(ks_stat);
-% save distribution plots
-saveas(gcf, fullfile(['vdfc_speed_distribution_'  'w6-11'   '.png']));
-saveas(gcf, fullfile(['vdfc_speed_distribution_'  'w6-11'   '.fig']));
-% save ks test results as csv
-csv_filename = fullfile(output_dir, ['ks_test_results_' task_name '_window_' '6-11' '.csv']);
-csv_data = {'Group Comparison', 'p-value'; ...
-    'Young vs Middle', ks_stat.Young_vs_Middle; ...
-    'Middle vs Old', ks_stat.Middle_vs_Old; ...
-    'Young vs Old', ks_stat.Young_vs_Old};
-writecell(csv_data, csv_filename);

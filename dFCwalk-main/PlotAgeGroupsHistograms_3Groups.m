@@ -34,13 +34,13 @@ end
 
 % Formatting
 box off;
-set(gca, 'FontSize', 36, 'FontWeight', 'bold', 'LineWidth', 3);
-xlabel('vdFC', 'FontSize', 40, 'FontWeight', 'bold');
-ylabel('Frequency', 'FontSize', 40, 'FontWeight', 'bold');
+set(gca, 'FontSize', 30, 'FontWeight', 'bold', 'LineWidth', 3);
+% xlabel('vdFC', 'FontSize', 40, 'FontWeight', 'bold');
+% ylabel('Frequency', 'FontSize', 40, 'FontWeight', 'bold');
 ylim([-0.5 max(ylim)*1.05]);  % 5% padding above max
-legend('show', 'Location', 'northeast');
+% legend('show', 'Location', 'northeast');
 % grid on;
-% hold off;
+hold on;
 end
 
 % Usage:

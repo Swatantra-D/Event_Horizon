@@ -110,7 +110,7 @@
 % movie_vdfc = load("C:/Datasets/Main/vdfc_variables/vdfc_results/vdFC_clear_run/movie_vdfc_3_90_183727032026.mat");
 % smt_vdfc = load("C:/Datasets/Main/vdfc_variables/vdfc_results/vdFC_clear_run/smt_vdfc_3_107_172228032026.mat");
 % phae randomization incoherent data
-rest_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_phase_rand_incoherent_W3_107_132530032026.mat");
+rest_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_phase_rand_incoherent_W3_107_161930032026.mat");
 movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_phase_rand_incoherent_W3_107_132530032026.mat");
 smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_phase_rand_incoherent_W3_107_182530032026.mat");
 % phase randomization coherent data
@@ -326,7 +326,7 @@ end
 % Convert to table
 output_table = table(all_data(:, 1), all_data(:, 2), all_data(:, 3), all_data(:, 4), ...
                      all_data(:, 5), all_data(:, 6), all_data(:, 7), all_data(:, 8), ...
-                     'VariableNames', {'participant', 'age', 'sex', 'state', 'window', ...
+                     'VariableNames', {'ID', 'age', 'sex', 'condition', 'window', ...
                                       'vdfc_mean', 'vdfc_median', 'vdfc_sd'});
 
 fprintf('\n=== CSV Output Summary ===\n');
