@@ -136,7 +136,8 @@ for task_idx = 1:n_tasks
                 bar_means(age_group) = mean(group_data);
                 bar_sems(age_group) = std(group_data) / sqrt(length(group_data));
             else
-                bar_means(age_group) = NaN;
+                bar_means(age_group) = Na
+                N;
                 bar_sems(age_group) = NaN;
             end
         end

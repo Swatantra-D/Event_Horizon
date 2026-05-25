@@ -1,0 +1,31 @@
+\begin{thebibliography}{1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi:\discretionary{}{}{}#1}\else
+  \providecommand{\doi}{doi:\discretionary{}{}{}\begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem{example}
+A.~N. {Author}, An example reference. \emph{Journal of Improbable Research} \textbf{1}, 67 (2020).
+
+\bibitem{example2}
+F.~M. {Surname}, S.~{Author}, A second example. \emph{Interesting Research Letters} \textbf{32}, 897 (2019).
+
+\bibitem{example_preprint}
+P.~{One}, P.~{Two}, P.~{Three}, {An unpublished preprint}  (2021), arXiv:2101.12345.
+
+\bibitem{methods}
+Materials and methods are available as supplementary material.
+
+\bibitem{dataset}
+F.~{Author}, An example dataset, version number, Repository name (2021), \doi{10.1000.dataset-DOI}.
+
+\bibitem{example_url}
+The title of a web page, Website name, \url{http://example.com/page}.
+
+\bibitem{sm_example}
+W.~o. Textbooks, \emph{A supplementary reference} (Imaginary publisher) (2021).
+
+\bibitem{conference_example}
+R.~One, R.~Two, A talk given at a meeting, in \emph{Proceedings of an Example Conference}, D.~Scientist, Ed., vol.~54 of \emph{Series name} (2020), p.~22.
+
+\end{thebibliography}

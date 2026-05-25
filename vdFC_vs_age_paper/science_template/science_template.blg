@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: science_template.aux
+The style file: sciencemag.bst
+Database file #1: science_template.bib
+Warning--empty journal in example_preprint
+You've used 8 entries,
+            2291 wiz_defined-function locations,
+            740 strings with 6494 characters,
+and the built_in function-call counts, 1963 in all, are:
+= -- 102
+> -- 46
+< -- 2
++ -- 23
+- -- 11
+* -- 107
+:= -- 206
+add.period$ -- 10
+call.type$ -- 8
+change.case$ -- 4
+chr.to.int$ -- 0
+cite$ -- 9
+duplicate$ -- 235
+empty$ -- 238
+format.name$ -- 14
+if$ -- 431
+int.to.chr$ -- 0
+int.to.str$ -- 8
+missing$ -- 54
+newline$ -- 31
+num.names$ -- 8
+pop$ -- 124
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 47
+stack$ -- 0
+substring$ -- 23
+swap$ -- 128
+text.length$ -- 2
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 1
+while$ -- 10
+width$ -- 9
+write$ -- 71
+(There was 1 warning)

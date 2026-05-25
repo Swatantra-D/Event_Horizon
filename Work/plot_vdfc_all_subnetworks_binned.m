@@ -14,7 +14,40 @@ age = cell2mat(age);
 % Load vdFC results
 % ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_4_20_all_subnetworks_1318_29012026.mat") % smt
 % ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_4_20_all_subnetworks_1113_30012026.mat") % movie
-ts_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_4_20_all_subnetworks_1104_30012026.mat") % rest
+ts_vdfc_file = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_4_20_all_subnetworks_1104_30012026.mat"; % change file to switch condition
+ts_vdfc = load(ts_vdfc_file);
+
+% Toggle which bin to use: 1=Short, 2=Medium, 3=Long
+active_window_bin = 1;
+window_bin_labels = {'Short', 'Medium', 'Long'};
+
+% Condition-specific window bins
+window_bins_movie = {3:6, 7:24, 25:85};
+window_bins_rest_smt = {3:8, 9:30, 31:107};
+
+% Infer condition from selected file
+if contains(lower(ts_vdfc_file), 'movie')
+    task_name = 'movie';
+    window_bins = window_bins_movie;
+elseif contains(lower(ts_vdfc_file), 'smt')
+    task_name = 'smt';
+    window_bins = window_bins_rest_smt;
+elseif contains(lower(ts_vdfc_file), 'rst') || contains(lower(ts_vdfc_file), 'rest')
+    task_name = 'rest';
+    window_bins = window_bins_rest_smt;
+else
+    task_name = 'unknown';
+    window_bins = window_bins_rest_smt;
+    warning('Could not infer condition from file name. Using rest/smt window bins.');
+end
+
+if active_window_bin < 1 || active_window_bin > numel(window_bins)
+    error('active_window_bin must be 1 (Short), 2 (Medium), or 3 (Long).');
+end
+
+window_range = window_bins{active_window_bin};
+window_label = window_bin_labels{active_window_bin};
+fprintf('Condition: %s | Window bin: %s\n', task_name, window_label);
 
 
 % Define age groups
@@ -27,7 +60,7 @@ networks = fieldnames(ts_vdfc.all_subnetworks_results);
 disp(['Found ' num2str(length(networks)) ' subnetworks: ' strjoin(networks, ', ')]);
 
 %% Create output directory for figures
-output_dir = ['C:\Datasets\Main\results\subnet_results\rest_w_bin' '6-9' datestr(now, 'yyyymmdd_HHMMSS')];
+output_dir = ['C:\Datasets\Main\results\subnet_results\' task_name '_w_bin_' lower(window_label) '_' datestr(now, 'yyyymmdd_HHMMSS')];
 if ~exist(output_dir, 'dir')
     mkdir(output_dir);
 end
@@ -50,8 +83,8 @@ for net_idx = 1:length(networks)
     merged_data = cell(n_subj, 1);
     for subj = 1:n_subj
         subject_speeds = [];
-        % Concatenate speed series from all windows (W6 to W25)
-        for w = 6:9 % specify window range here
+        % Concatenate speed series from selected bin window list
+        for w = window_range
             field_name = ['W' num2str(w)];
             if isfield(ts_vdfc.all_subnetworks_results.(network_name).all_speed_series, field_name) && ~isempty(ts_vdfc.all_subnetworks_results.(network_name).all_speed_series.(field_name){subj})
                 subject_speeds = [subject_speeds; ts_vdfc.all_subnetworks_results.(network_name).all_speed_series.(field_name){subj}];
@@ -215,7 +248,7 @@ for net_idx = 1:length(networks)
     % Labels and formatting
     ylabel('vdFC Speed', 'FontSize', 24, 'FontWeight', 'bold');
     xlabel('Age Group', 'FontSize', 24, 'FontWeight', 'bold');
-    title(sprintf('%s: vdFC Speed by Age Group', network_name), 'FontSize', 26, 'FontWeight', 'bold');
+    title(sprintf('%s: vdFC Speed by Age Group (%s)', network_name, window_label), 'FontSize', 26, 'FontWeight', 'bold');
     set(gca, 'FontSize', 20, 'LineWidth', 1.5);
     xticks(1:3);
     xticklabels(group_names);
@@ -270,10 +303,10 @@ for net_idx = 1:length(networks)
 
         disp(ks_stat);
         % save distribution plots
-        saveas(gcf, fullfile(['vdfc_speed_distribution_' network_name '_w6-9'   '.png']));
-        saveas(gcf, fullfile(['vdfc_speed_distribution_' network_name '_w6-9'   '.fig']));
+        saveas(gcf, fullfile(['vdfc_speed_distribution_' network_name '_' lower(window_label) '.png']));
+        saveas(gcf, fullfile(['vdfc_speed_distribution_' network_name '_' lower(window_label) '.fig']));
         % save ks test results as csv
-        csv_filename = fullfile(output_dir, ['ks_test_results_' task_name network_name '_window_' '6-9' '.csv']);
+        csv_filename = fullfile(output_dir, ['ks_test_results_' task_name '_' network_name '_' lower(window_label) '.csv']);
         csv_data = {'Group Comparison', 'p-value'; ...
             'Young vs Middle', ks_stat.Young_vs_Middle; ...
             'Middle vs Old', ks_stat.Middle_vs_Old; ...

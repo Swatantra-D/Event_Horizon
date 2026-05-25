@@ -8,7 +8,9 @@ addpath("C:\Codes\Event_Horizon\dFCwalk-main");
 
 output_path = "C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run";
 %new data from suman saha
-ts_aal = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_movie_dtd_bp_214928012026.mat");
+% ts_aal = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_movie_dtd_bp_214928012026.mat");
+% ts_aal = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_rst_dtd_bp_214928012026.mat");
+ts_aal = load("C:\Datasets\Main\sumans_data\timeseries_115_suman_smt_dtd_bp_214928012026.mat");
 
 %% subnetworks definition
 
@@ -25,7 +27,7 @@ subnetworks.Cerebellum = 91:108;
 subnet_names = fieldnames(subnetworks);
 
 %% get all the time series for all subjects
-time_series_data = ts_aal.time_series_data_movie_dtd;
+time_series_data = ts_aal.time_series_data_smt_dtd;
 clear ts_aal; % Free memory immediately after extraction
 
 
@@ -33,7 +35,7 @@ clear ts_aal; % Free memory immediately after extraction
 
 n_subj = 645;
 
-window_sizes = 4:20; % 15-60 secs window roughly
+window_sizes = 3:30; % 15-60 secs window roughly
 lag = 1;
 format = '3D';
 
@@ -137,7 +139,7 @@ clear time_series_data W w_idx subj field_name subnet_idx subnet_name subnet_ind
 % Save all subnetwork results to a single file
 % give time-stamped filename
 timestamp = datestr(now, 'HHMM_ddmmyyyy');
-output_filename = ['vDFC_results_suman_movie_dtd_bp_4_20_all_subnetworks_' timestamp '.mat'];
+output_filename = ['vDFC_results_suman_smt_dtd_bp_3_30_all_subnetworks_' timestamp '.mat'];
 fprintf('Saving all subnetwork results to: %s\n', output_filename);
 save(fullfile(output_path, output_filename), 'all_subnetworks_results', '-v7.3');
 fprintf('Done! All results saved.\n');
