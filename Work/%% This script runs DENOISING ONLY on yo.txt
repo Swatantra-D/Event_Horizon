@@ -1,0 +1,42 @@
+%% This script runs DENOISING ONLY on your existing batched projects
+
+addpath('/scratch/data/p24ai0201/softwares/soft25/spm');
+addpath('/scratch/data/p24ai0201/softwares/soft25/conn');
+savepath;
+
+data_folder = '/scratch/data/p24ai0201/movie_exc';
+cd(data_folder);
+cwd = pwd;
+
+% Must match the total number of batches you ran previously
+num_batches = 2; 
+
+for batch_idx = 1:num_batches
+    disp(['=== Running Denoising on Batch ', num2str(batch_idx), ' ===']);
+    
+    clear batch;
+    % 1. Point to your EXACT existing file name on disk
+    batch.filename = fullfile(cwd, sprintf('Conn_Movie_camCAN_batch_%02d.mat', batch_idx)); 
+    
+    % 2. CRITICAL: Turn OFF setup/preprocessing so it doesn't overwrite your files
+    batch.Setup.isnew = 0; % It is an existing project, not new
+    batch.Setup.done  = 0; % Skip importing files again
+    
+    % 3. CRITICAL: Turn ON Denoising
+    batch.Denoising.done      = 1; % Run denoising now
+    batch.Denoising.overwrite = 1; % Overwrite any incomplete/previous denoising attempts safely
+    
+    % Optional: Define specific denoising parameters if you want to override defaults
+    batch.Denoising.filter      = [0.008, 0.09]; % Standard band-pass filter
+    batch.Denoising.detrending  = 1;             % Linear detrending
+    batch.Denoising.despiking   = 0;             % No despiking
+    
+    % 4. Keep first-level steps turned off for now
+    batch.Analysis.done   = 0;
+    batch.Results.done    = 0;
+    
+    % Execute denoising for this specific batch project file
+    tic;
+    conn_batch(batch);
+    disp(['Batch ', num2str(batch_idx), ' denoising finished in ', num2str(toc/60), ' minutes.']);
+end

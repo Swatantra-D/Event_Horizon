@@ -110,13 +110,16 @@
 % movie_vdfc = load("C:/Datasets/Main/vdfc_variables/vdfc_results/vdFC_clear_run/movie_vdfc_3_90_183727032026.mat");
 % smt_vdfc = load("C:/Datasets/Main/vdfc_variables/vdfc_results/vdFC_clear_run/smt_vdfc_3_107_172228032026.mat");
 % phae randomization incoherent data
-rest_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_phase_rand_incoherent_W3_107_161930032026.mat");
-movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_phase_rand_incoherent_W3_107_132530032026.mat");
-smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_phase_rand_incoherent_W3_107_182530032026.mat");
+% rest_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_phase_rand_incoherent_W3_107_161930032026.mat");
+% movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_phase_rand_incoherent_W3_107_132530032026.mat");
+% smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_phase_rand_incoherent_W3_107_182530032026.mat");
 % phase randomization coherent data
 % rest_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_smt_dtd_bp_phase_rand_coherent_W3_107_185629032026.mat");
 % movie_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_movie_dtd_bp_phase_rand_coherent_W3_107_115330032026.mat");
 % smt_vdfc = load("C:\Datasets\Main\vdfc_variables\vdfc_results\vdFC_clear_run\vDFC_results_suman_rst_dtd_bp_phase_rand_coherent_W3_107_221729032026.mat");
+
+% new desikan atlas data
+
 
 %% calculate central tendency 
 
@@ -189,7 +192,7 @@ disp("Speed series binning completed - organized by condition and window type (S
 %% save the binned speed series with timestamp in the name
 timestamp = datestr(now, 'HHMMddmmyyyy');
 output_path = "C:/Datasets/Main/vdfc_variables/vdfc_results/vdFC_clear_run";
-save(fullfile(output_path, ['speed_series_binned_alltasks_PR_incoherent' timestamp '.mat']), 'speed_series_binned', '-v7.3');
+save(fullfile(output_path, ['speed_series_binned_alltasks_' timestamp '.mat']), 'speed_series_binned', '-v7.3');
 
 %% Calculate median vdFC speeds per subject for each condition and window type
 
@@ -252,13 +255,13 @@ fprintf('  - Total subjects: %d\n', n_subj);
 % Save the median speeds with timestamp
 timestamp = datestr(now, 'HHMMddmmyyyy');
 output_path = "C:/Datasets/Main/vdfc_variables/vdfc_results/vdFC_clear_run";
-save(fullfile(output_path, ['median_speeds_alltasks_PR_incoherent' timestamp '.mat']), 'median_speeds', '-v7.3');
+save(fullfile(output_path, ['median_speeds_alltasks_' timestamp '.mat']), 'median_speeds', '-v7.3');
 
 % Save the mean speeds with timestamp
-save(fullfile(output_path, ['mean_speeds_alltasks_PR_incoherent' timestamp '.mat']), 'mean_speeds', '-v7.3');
+save(fullfile(output_path, ['mean_speeds_alltasks_' timestamp '.mat']), 'mean_speeds', '-v7.3');
 
 % Save the standard deviation speeds with timestamp
-save(fullfile(output_path, ['sd_speeds_alltasks_PR_incoherent' timestamp '.mat']), 'sd_speeds', '-v7.3');
+save(fullfile(output_path, ['sd_speeds_alltasks_' timestamp '.mat']), 'sd_speeds', '-v7.3');
 
 
 
@@ -337,7 +340,7 @@ disp(head(output_table, 10));
 
 output_path = "C:/Datasets/Main/vdfc_variables/vdfc_results/vdFC_clear_run";
 timestamp = datestr(now, 'HHMMddmmyyyy');
-csv_filename = fullfile(output_path, ['vdfc_central_tendency_all_data_PR_incoherent' timestamp '.csv']);
+csv_filename = fullfile(output_path, ['vdfc_central_tendency_all_data_' timestamp '.csv']);
 
 writetable(output_table, csv_filename);
 
