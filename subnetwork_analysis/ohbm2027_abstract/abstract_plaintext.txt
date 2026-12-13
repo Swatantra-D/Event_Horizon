@@ -1,0 +1,27 @@
+Sensorimotor network reconfiguration slows most with age, while frontoparietal and visual slowing depends on cognitive state
+
+[[Authors: enter in form]]
+
+INTRODUCTION
+Whole-brain functional connectivity (FC) reconfiguration speed, the velocity of dynamic FC (vdFC), slows across the adult lifespan¹. We sought to compute this speed separately for subnetworks to test whether all networks slow at the same rate with age. Whether this pattern holds across cognitive states was also unknown. We tested whether age-related vdFC slowing differs between seven large-scale networks during rest, naturalistic movie watching and a sensorimotor task (SMT), and found significant age associated difference between subnetwork’s own reconfiguration speed.
+
+METHODS
+We analysed fMRI from 645 healthy adults aged 18–88 years from the Cam-CAN cohort² (rest, TR 1.97 s; movie “Bang! You're Dead”, TR 2.47 s; SMT, TR 1.97 s). Preprocessed data (realignment, slice-timing correction, outlier scrubbing, MNI normalisation, nuisance regression) were parcellated with the AAL atlas³ (one vermis region without signal removed), linearly detrended and high-pass filtered (0.008 Hz). Regions were grouped into seven networks of 10–18 regions: default mode (DMN), frontoparietal (FPN), sensorimotor (SMN), visual, limbic, subcortical and cerebellar. For the whole brain and each network, FC was computed in windows of 9–30 TR (18–59 s; movie 7–24 TR) sliding by one TR, and vdFC was one minus the Pearson correlation between consecutive FC patterns.¹ Each participant's median vdFC was correlated with age (Spearman ρ). A Wald test (χ², 6 df) of equal ρ across networks, with covariance from 10,000 participant-level bootstrap resamples, tested whether slowing differs between networks; task effects were tested by resampling participants jointly across tasks (FDR-corrected q). Kendall's W tested whether the network ranking agreed across tasks, and each network was compared with 100 equal-size random region sets. Analyses were repeated with short (6–16 s) and long (61–211 s) windows.
+
+RESULTS
+Whole-brain median vdFC decreased with age in every task (rest ρ = −0.21, movie ρ = −0.31, SMT ρ = −0.34; young vs old q ≤ 3.2×10^-6), and older adults' vdFC distributions shifted to lower values (Fig. 1A). Network vdFC decreased with age in 18 of 21 network–task combinations (ρ from −0.46 to 0.09; Figs. 1B, 2A), except the FPN and visual network during movie watching and the FPN during the SMT. The amount of slowing differed between networks in every task (rest χ²(6) = 26.1, p = 2.1×10^-4; movie χ²(6) = 188.0, p = 6.9×10^-38; SMT χ²(6) = 88.3, p = 6.9×10^-17). The SMN slowed most at rest (ρ = −0.36) and in the SMT (ρ = −0.46), and was tied with subcortical regions during movie watching (ρ = −0.40). The ranking was consistent across tasks (Kendall's W = 0.72, p = 0.013). Tasks changed which networks slowed (network × task: movie χ²(6) = 108.4, p = 4.5×10^-21; SMT χ²(6) = 63.7, p = 7.9×10^-12): movie watching removed the age effect in the FPN (Δρ = 0.36) and visual network (Δρ = 0.27), whereas the SMN effect did not weaken (Δρ = −0.04, q = 0.366) and grew during the SMT (Δρ = −0.10, q = 0.002). Network size did not explain this: the SMN, one of the smallest networks, slowed more than at least 98% of equal-size random region sets in every task (Fig. 2B). Short and long windows agreed (SMN mean rank 1.33 and 1.33 of 7).
+
+CONCLUSION
+Age-related slowing of network reconfiguration is widespread but network- and state-specific. Sensorimotor slowing is strongest at every window length and persists or grows when external input drives the brain, whereas frontoparietal and visual slowing disappears during naturalistic viewing, consistent with sensorimotor dynamics shaping lifespan brain state dynamics.⁴
+
+FIGURE CAPTION
+Figure 1. Age and reconfiguration speed. (A) Whole-brain vdFC distributions by age group. (B) Participants' median vdFC per network; bars, FDR-corrected rank-sum tests (* q < 0.05, ** q < 0.01, *** q < 0.001).
+
+FIGURE CAPTION
+Figure 2. (A) Spearman ρ between age and median vdFC per network and task; lines, 95% bootstrap CIs. (B) Percentage of 100 equal-size random region sets slowing more than each network; grey band, middle 95%.
+
+REFERENCES
+1. Battaglia D, Boudou T, Hansen ECA, et al. Dynamic functional connectivity between order and randomness and its evolution across the human adult lifespan. Neuroimage. 2020;222:117156.
+2. Shafto MA, Tyler LK, Dixon M, et al. The Cambridge Centre for Ageing and Neuroscience (Cam-CAN) study protocol: a cross-sectional, lifespan, multidisciplinary examination of healthy cognitive ageing. BMC Neurol. 2014;14:204.
+3. Tzourio-Mazoyer N, Landeau B, Papathanassiou D, et al. Automated anatomical labeling of activations in SPM using a macroscopic anatomical parcellation of the MNI MRI single-subject brain. Neuroimage. 2002;15(1):273-289.
+4. Sastry NC, Roy D, Banerjee A. Stability of sensorimotor network sculpts the dynamic repertoire of resting state over lifespan. Cereb Cortex. 2023;33(4):1246-1262.
