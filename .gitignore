@@ -1,3 +1,24 @@
 *.mat
 dfc_all_results.mat
 *_speed_series_MC.mat
+
+# files >1MB excluded from upload
+/Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/thesis_final_Swatantra.pdf
+/Work/Gamm_model_codes_and_presentations/vDFC GAMM Analysis (2).pptx
+/Work/Gamm_model_codes_and_presentations/vDFC_HCP GAMM Analysis.pptx
+/_audit/drafts/gamm_main_paper/gamm_main_paper_draft.pdf
+/_audit/drafts/paper2_vdfc_surrogates_subnetworks/figures/fig2_age_scatter_empirical_median_vdfc.png
+/_audit/drafts/paper2_vdfc_surrogates_subnetworks/figures/fig4_raincloud_age_groups_all_windows.png
+/_audit/drafts/paper2_vdfc_surrogates_subnetworks/paper2_draft.pdf
+/subnetwork_analysis/code/01_prepare_timeseries/detrend_data.ipynb
+/subnetwork_analysis/results/network_comparison/size_null/medians_movie.npy
+/subnetwork_analysis/results/network_comparison/size_null/medians_movie_Medium.npy
+/subnetwork_analysis/results/network_comparison/size_null/medians_rest.npy
+/subnetwork_analysis/results/network_comparison/size_null/medians_rest_Medium.npy
+/subnetwork_analysis/results/network_comparison/size_null/medians_smt.npy
+/subnetwork_analysis/results/network_comparison/size_null/medians_smt_Medium.npy
+/subnetwork_analysis/results/summary/subject_median_vdfc_all_bins.csv
+/subnetwork_analysis/results/summary/subject_median_vdfc_long.csv
+/vdfc_gamm_paper/docs/reference/thesis_final_Swatantra.pdf
+/vdfc_gamm_paper/docs/slides/vDFC_HCP GAMM Analysis.pptx
+/vdfc_gamm_paper/previous_draft_rev2/gamm_main_paper_draft.pdf
