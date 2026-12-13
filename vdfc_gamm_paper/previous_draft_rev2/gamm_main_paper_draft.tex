@@ -1,0 +1,624 @@
+% ============================================================
+%  PARTIAL DRAFT -- GAMM paper: how BOLD amplitude and age relate to vdFC
+%  (revision 2, after the author's answers N1-N5)
+%  JNeurosci-style preamble, copied from
+%    vdFC_vs_age_paper/science_template/vdFC_manuscript/vdFC_x_age_manuscript.tex
+%  (the original skeleton is untouched).
+%
+%  Red [[ ... ]] = placeholder / decision / item to verify. See draft_notes.md for the
+%  source of every statement, the missing inputs and the verification checklist.
+%
+%  Scope (author's decisions): two questions -- (1) how does BOLD amplitude affect vdFC,
+%  (2) more importantly, how does age affect vdFC after controlling for BOLD amplitude.
+%  Main text: Glasser parcellation, MEDIUM timescale. Desikan--Killiany and the short and
+%  long timescales: supplement. No subnetworks (separate paper), no structural
+%  connectivity (separate paper), no Schaefer-400 (faulty code).
+% ============================================================
+
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{lineno}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{abstract}
+\usepackage{titlesec}
+
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue}
+
+\pagestyle{fancy}
+\setlength{\headheight}{13.6pt}
+\fancyhf{}
+\fancyhead[L]{\small JNS Manuscript -- PARTIAL DRAFT (rev.\ 2)}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\doublespacing
+\renewcommand\linenumberfont{\normalfont\small\sffamily}
+
+\titleformat{\section}{\normalfont\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\bfseries\itshape}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\itshape}{\thesubsubsection.}{0.5em}{}
+
+\captionsetup{labelfont=bf, font=small, labelsep=period, justification=raggedright,
+  singlelinecheck=false}
+
+\bibliographystyle{apalike}   % replace with the JNeurosci .bst if available
+
+% red, visible placeholder
+\newcommand{\ph}[1]{\textcolor{red}{[[#1]]}}
+
+\begin{document}
+\pagenumbering{arabic}
+
+% ---------------------------------------------------------------- TITLE PAGE
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+
+    {\Large\bfseries How BOLD amplitude and age relate to the speed of functional connectivity
+      dynamics across task states in the adult lifespan}\\[0.4em]
+    \ph{working title; reword once the main claim is fixed}\\[1.5em]
+
+    {\normalsize
+    Swatantra Dhara$^{1\ast}$, Pratika Jain$^{\ph{aff.}\ast}$, \ph{further authors and order: to be
+      decided}
+    }\\[0.8em]
+
+    {\small
+    $^{1}$Department of Bioscience and Bioengineering, Indian Institute of Technology Jodhpur\\
+    $^{\ph{aff.}}$ \ph{affiliation of the co-lead author and of any further authors}
+    }\\[0.5em]
+
+    {\small $^{\ast}$ Co-lead authors \ph{confirm}.\\
+    Correspondence: \ph{corresponding author, e-mail}}\\[1em]
+
+    {\small
+    Abstract word count: \ph{000}; Number of figures: \ph{5}; Number of tables: 3 (+ supplementary
+      tables and figures)
+    }
+  \end{center}
+\end{titlepage}
+
+\linenumbers
+
+% ---------------------------------------------------------------- ABSTRACT
+\section*{Abstract}
+\begin{quote}
+  Healthy ageing is associated with slower reconfiguration of whole-brain functional connectivity,
+    but the amplitude of the BOLD signal also changes with age and may drive this relationship.
+  We asked (1) how BOLD amplitude relates to the velocity of dynamic functional connectivity (vdFC)
+    and (2), more importantly, how age relates to vdFC once BOLD amplitude is controlled.
+  We analysed fMRI data from \ph{542} healthy adults (18--88 years) of the Cam-CAN cohort acquired
+    during rest, naturalistic movie viewing and a sensorimotor task.
+  vdFC was computed in sliding windows and analysed with generalized additive mixed models that
+    include condition-specific BOLD amplitude \ph{definition}.
+  \ph{Question 1 result at the medium timescale is pending (not in the available outputs).
+  At the short timescale, the BOLD--vdFC relation differed between tasks for mean and median vdFC in
+    both parcellations (ANOVA $p<10^{-14}$ in all four comparisons).}
+  After accounting for BOLD amplitude, a smooth effect of age on vdFC was detected by the
+    smooth-term test (mean, median and SD: $p=7.6\times10^{-4}$, $1.4\times10^{-4}$,
+    $7.2\times10^{-7}$) but not by the model-comparison ANOVA ($p=0.063$, $0.172$, $0.359$).
+  The age effect differed between tasks (ANOVA $p=5.9\times10^{-8}$ for mean and $4.4\times10^{-6}$
+    for median vdFC): it was strong for movie viewing ($p<2\times10^{-16}$) and absent or marginal
+    for rest ($p=0.077$, $0.090$) and the sensorimotor task ($p=0.96$, $0.40$).
+  Once BOLD amplitude is modelled, the dependence of vdFC on age is therefore task-specific rather
+    than general, with the clearest effect during naturalistic viewing \ph{confirm this wording
+    after the BOLD-adjusted and unadjusted analyses are compared on the same participants}.
+  \ph{Final sentence (1--2 lines): what this means for studies of age-related slowing of functional
+    connectivity dynamics and for modelling BOLD amplitude in such studies.}
+\end{quote}
+
+\vspace{1em}
+\noindent\textbf{Significance Statement}\\
+The brain's functional networks continually reconfigure, and the speed of this reconfiguration is
+  thought to decline with age.
+We asked whether this decline simply reflects differences in the strength of the measured brain
+  signal.
+In a lifespan sample scanned at rest, while watching a film and during a simple motor task, signal
+  strength was related to reconfiguration speed \ph{in a task-dependent way: confirm for the medium
+  timescale}, and age was related to speed mainly during film viewing once signal strength was taken
+  into account.
+\ph{Last sentence: why this matters for how studies of brain ageing should treat signal strength.
+Keep the total at or below 120 words.}
+
+\vspace{1em}
+\noindent\textbf{Keywords:} \ph{dynamic functional connectivity; ageing; BOLD amplitude; generalized
+  additive mixed models; naturalistic viewing; Cam-CAN}
+
+% ---------------------------------------------------------------- INTRODUCTION
+\newpage
+\section*{Introduction}
+
+Brain activity is organised in time as well as in space (Fig.~\ref{fig:schematic}): functional
+  connectivity (FC) between regions is not constant over a scan, and its time-varying structure has
+  been described as the ``chronnectome'' \citep{Calhoun2014,Battaglia2020}.
+A compact way to summarise this time-varying structure is the \emph{velocity} of dynamic FC (vdFC):
+  in sliding windows the FC matrix is computed, and the speed of reconfiguration is the
+  dissimilarity between FC matrices of consecutive windows,
+  $1-\mathrm{corr}[\mathrm{FC}(t),\mathrm{FC}(t+1)]$ \citep{Battaglia2020}.
+Fast reconfigurations (``leaps'') alternate with slow, stable episodes (``knots''), and the
+  resulting speed distribution carries information beyond time-averaged FC
+  \citep{Battaglia2020,Lombardo2020}.
+
+Adult ageing is thought to slow this process.
+Older adults spend longer in stable configurations and show a reduced capacity for rapid transitions
+  at rest and during tasks \citep{Battaglia2020}, and the dynamic repertoire of the resting state
+  changes over the lifespan in a manner that depends on sensorimotor-network stability
+  \citep{Sastry2023}.
+This is in line with the processing-speed account of cognitive ageing \citep{Salthouse1996} and with
+  the reported temporal dedifferentiation of neural states with age during naturalistic viewing
+  \citep{Lugtmeijer2025}.
+The effect of age also depends on the brain state: stability differs between rest, movie watching
+  and sensorimotor tasks \citep{Sastry2023}, and older adults respond more idiosyncratically to
+  naturalistic stimuli \citep{Campbell2015,GeerligsCampbell2018}.
+\ph{Check each statement above against the cited papers; they were carried over from the thesis
+  literature review (Sections 2.1--2.2) and have not been independently verified.}
+
+A question that is rarely addressed is whether such age effects on vdFC are independent of the
+  amplitude of the BOLD signal.
+Sliding-window correlation measures are computed from the BOLD signal, whose amplitude and
+  variability themselves change with age \citep{Lalwani2025} and covary with the temporal structure
+  of spontaneous activity \citep{PonceAlvarez2025}.
+\ph{Verify that the two cited papers support this sentence; wording follows their titles only.}
+Age differences in vdFC might therefore partly reflect age differences in signal amplitude, and the
+  relation between amplitude and vdFC may itself differ between task states.
+
+Here we address two questions in the Cam-CAN lifespan cohort \citep{Shafto2014}, using rest, movie
+  viewing and a sensorimotor task.
+First, how does BOLD amplitude relate to vdFC, and does this relation depend on the task?
+Second, and more importantly, how does age relate to vdFC after BOLD amplitude is controlled, and
+  does this age effect depend on the task?
+We use generalized additive mixed models (GAMMs), which allow non-linear effects of both amplitude
+  and age, and we also report the linear age effects.
+\ph{State the hypotheses (not recorded in the repository): expected direction of each effect.}
+The main analysis uses one cortical parcellation (Glasser) at the medium timescale; the second
+  parcellation and the other timescales are reported in the Supplement.
+
+% ---------------------------------------------------------------- METHODS
+\section*{Materials and Methods}
+
+\subsection*{Participants}
+We used data from Stage~2 of the Cambridge Centre for Ageing and Neuroscience (Cam-CAN) project
+\citep{Shafto2014}.
+Eligibility criteria of the cohort included a Mini-Mental State Examination score above
+24 , no past orcurrent treatment for drug abuse and no current drug use, hearing (able to hear
+35~dB at 1000~Hz in each ear) and vision (corrected near vision better than
+20/100) above specified thresholds, and native or bilingual speaking from birth English{\citep{Shafto2014,Taylor2017}}.
+The final analysis was conducted on a cohort of 639 (mean = 54.2+-18.5) healthy adults spanning a
+lifespan of 18 to 88 years.
+
+\subsection*{Data acquisition}
+Functional MRI data were acquired on a 3~T Siemens TIM Trio scanner with a 32-channel head coil
+  during three conditions in a single MRI session of about one hour.
+\emph{Rest}: 8~min 40~s, eyes closed (261 volumes; 32 axial slices, 3.7~mm thick
+  with a 20\% gap; EPI, TR = 1970~ms, TE = 30~ms, flip angle = 78$^\circ$, voxel size
+  3$\times$3$\times$4.44~mm).
+\emph{Movie}: a black-and-white version of Alfred Hitchcock's ``Bang!
+You're Dead'' edited from its original 30~min to 8~min while maintaining the plot;
+  (193 volumes, 5 echoes, multi-echo EPI, TR = 2470~ms, TEs = 9.4, 21.2, 33, 45, 57~ms, flip angle
+  = 78$^\circ$, voxel size 3$\times$3$\times$4.44~mm).
+\emph{Sensorimotor task (SMT)}: right-index-finger button press 8~min 40~s, 261
+  volumes; button press whenever a stimulus was seen or heard: 120 bimodal (checkerboards left and
+  right of fixation with a simultaneous binaural tone of 300, 600 or 1200~Hz) and 8 unimodal trials
+  after one practice trial; same EPI parameters as rest(EPI, TR = 1970~ms, TE = 30~ms, flip angle
+  = 78$^\circ$, voxel size 3$\times$3$\times$4.44~mm).
+\citep{Shafto2014} and \citep{Taylor2017}
+
+\subsection*{Preprocessing}
+Images were preprocessed and denoised with the CONN toolbox \citep{WhitfieldGabrieli2012} (SPM25
+  engine) using the same batch settings for three tasks: removal of the first four volumes,
+  realignment and unwarping, centring, slice-timing correction (descending order), outlier detection
+  with ART (global-signal threshold 3~SD, motion threshold 0.5~mm; ``conservative'' setting),
+  structural centring, indirect segmentation and normalisation to MNI space, and smoothing (6~mm
+  FWHM).
+Denoising comprised despiking, linear detrending and band-pass filtering 0.008--0.09~Hz, 
+with white matter, CSF, realignment parameters and scrubbing regressors.
+
+\subsection*{Parcellation and time-series extraction}
+Regional time series were extracted from the denoised, normalised images with
+  nilearn's label masker without any additional standardisation or detrending.
+The main analysis used three different parcellations: the Glasser multimodal parcellation (360 regions; ``HCP\_360'') \ph{CITE:
+  Glasser et al.}; the Desikan--Killiany parcellation (``DK\_70'') \ph{cite: Desikan et al.}; 
+  and the Schaefer-400 parcellation (400 regions; ``Schaefer\_400'') \ph{cite: Schaefer et al.}.
+
+\subsection*{Velocity of dynamic functional connectivity}
+We used a window based method to calculate the velocity of dynamic functional connectivity (vdFC) for our main
+analysis\citep{Battaglia2020}. We also tested with a phase coherence based method to calculate instantaneous functional connectivity (iFC),
+ and further used these iFCs to calculate vdFC.
+For the window based analysis a large window range was kept to investigate the effect of timescale on the results.
+For each participant, task and window length $W$ (3--107 TR) we computed functional connectivity (FC) matrices though Pearson
+  correlation between all region pairs in sliding windows with a step of one TR (lag~1) and
+  vectorised their off-diagonal triangle.
+The vdFC at time $t$ was calculated as
+\begin{equation}
+  \mathrm{vdFC}(t) = 1 - \mathrm{corr}\big[\mathrm{FC}(t),\,\mathrm{FC}(t+1)\big],
+\end{equation}
+as implemented in the dFC-walk toolbox \citep{Battaglia2020}.
+The speed series of all windows within a timescale bin were pooled per participant and summarised by
+  their mean, median and standard deviation.
+Timescale bins were defined in TRs: \emph{short} 3--8 TR, \emph{medium} 8--30 TR, \emph{long}
+  31--107 TR for rest and SMT ($\approx$5.9--15.8~s, 15.8--59.1~s and 61.1--210.8~s at TR = 1.97~s)
+  and, because of the longer TR, 3--6, 7--24 and 25--85 TR for the movie ($\approx$7.4--14.8~s,
+  17.3--59.3~s and 61.8--210.0~s at TR = 2.47~s).
+The \emph{medium} timescale (rest/SMT 8--30 TR; movie 7--24 TR) is the main analysis.
+
+\subsection*{BOLD amplitude}
+\ph{Definition of the whole-brain BOLD amplitude per participant and task: to be provided by the
+  co-lead author (analysis written by her; the repository contains no script for the amplitude used
+  in the final analysis).
+Values in the final data lie between about 0.04 and 0.14 (see Supplementary Fig.~\ref{fig:distr}).}
+
+\subsection*{Statistical analysis}
+Data were analysed in R with \texttt{mgcv} \ph{versions} using Gaussian GAMMs fitted to the
+  long-format data (participants $\times$ three conditions) separately for each parcellation,
+  timescale and vdFC summary (mean, median, standard deviation).
+All models included condition and sex as parametric terms and a random intercept per participant,
+  \texttt{s(Subject, bs = "re")}, and used penalised smooths with $k=10$.
+We addressed question~1 by comparing a model with a common smooth of BOLD amplitude with a model
+  with a separate smooth per condition, and question~2 by adding a smooth of age to the model with
+  condition-specific BOLD smooths and then allowing the age smooth to differ between conditions
+  (Table~\ref{tab:models}).
+Nested models were compared with (i) the approximate chi-square test for model comparison
+  implemented in \texttt{anova.gam} (``ANOVA''; primary test), (ii) the likelihood-based comparison
+  implemented in \texttt{itsadug::compareML} \citep{vanRij2020} (secondary test) and (iii) the AIC.
+Models were fitted with maximum likelihood for these comparisons and with restricted maximum
+  likelihood for the reported smooths.
+For each smooth we also report the effective degrees of freedom and the smooth-term test of the
+  restricted-maximum-likelihood model \citep{Wood2013}, and, for age, the first derivative of the
+  smooth with its confidence band \ph{pointwise or simultaneous: confirm; the deck notes discuss
+  simultaneous intervals}.
+Linear age effects were estimated as Pearson correlations and as parametric age terms in the same
+  mixed models.
+Model diagnostics (\texttt{gam.check}, concurvity) were inspected for the age models.
+\ph{Multiple-comparison strategy across the model comparisons: not recorded; decide and describe.}
+\ph{Note for the authors: the \texttt{mgcv} documentation cautions that p-values from
+  \texttt{anova.gam} are unreliable for models that differ in terms containing penalised components,
+  such as random effects, see \citet{Wood2013}; in the present results the model-comparison ANOVA
+  and the smooth-term test disagree for the shared age effect (Table~\ref{tab:age}).}
+
+\begin{table}[ht]
+  \centering\small
+  \begin{tabular}{@{}p{0.33\textwidth}p{0.28\textwidth}p{0.34\textwidth}@{}}
+    \toprule
+    Question & Null model & Full model \\
+    \midrule
+    1. Does BOLD affect vdFC differently across tasks? & \texttt{s(BOLD)} & \texttt{s(BOLD, by = Condition)} \\
+    2a. Does age explain vdFC beyond BOLD? & \texttt{s(BOLD, by = Condition)} & \texttt{+ s(Age)} \\
+    2b. Does the age effect differ across tasks? & \texttt{s(Age) + s(BOLD, by = Condition)} & \texttt{s(Age, by = Condition) + s(BOLD, by = Condition)} \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Nested model comparisons.}
+  All models additionally contain \texttt{Condition}, sex and \texttt{s(Subject, bs = "re")}.
+  Source: GAMM scripts and analysis slides.}
+  \label{tab:models}
+\end{table}
+
+\subsection*{Code and data availability}
+Preprocessing, parcellation and vdFC extraction code:
+  \url{https://github.com/Swatantra-D/camcan-vdFC-aging}.
+\ph{GAMM scripts: to be added by the co-lead author.
+Cam-CAN data access statement.}
+
+% ---------------------------------------------------------------- RESULTS
+\section*{Results}
+All results in this section are for the Glasser parcellation at the medium timescale unless stated
+  otherwise; results for the other timescales and the Desikan--Killiany parcellation are in the
+  Supplement.
+
+\subsection*{Linear age effects on vdFC}
+\ph{PRELIMINARY (computed on the available reprocessed Glasser table with about 650 participants,
+  not on the final 542-participant set, and without BOLD amplitude; recompute on the final data;
+  source: analysis/results\_linear\_r\_glasser\_reprocessed.csv).}
+Mean vdFC decreased linearly with age in all three tasks (Pearson $r=-0.20$ for rest, $-0.26$ for
+  movie and $-0.16$ for SMT; all $p\leq3.1\times10^{-5}$), and so did median vdFC ($r=-0.17$,
+  $-0.22$, $-0.18$; all $p\leq1.0\times10^{-5}$; participants with a median of exactly zero were
+  excluded, 9--13 per task).
+The standard deviation of vdFC decreased weakly for rest and movie ($r=-0.09$, $p=0.024$; $r=-0.12$,
+  $p=0.0018$) and not for SMT ($r=-0.03$, $p=0.46$).
+In linear mixed models with a random intercept per participant
+  (analysis/results\_lmm\_lrt\_noBOLD\_glasser\_reprocessed.csv), a common linear age term improved
+  the fit of mean and median vdFC at all three timescales (medium timescale: likelihood-ratio
+  $\chi^2(1)=47.3$, $p=6\times10^{-12}$ for the mean and $41.3$, $p=1\times10^{-10}$ for the
+  median), and the age slope differed between tasks (medium: $\chi^2(2)=20.0$, $p=4.5\times10^{-5}$
+  for the mean and $8.0$, $p=0.018$ for the median).
+The slope of mean vdFC per decade of age was $-6.9\times10^{-4}$ for rest, $-1.08\times10^{-3}$ for
+  movie and $-4.5\times10^{-4}$ for SMT (all $p\leq7.2\times10^{-4}$).
+\ph{These unadjusted effects are present in all three tasks, whereas after BOLD adjustment the
+  model-comparison ANOVA for a common age effect is not significant ($p=0.063$ for the mean).
+Run the template script on the final table to obtain adjusted and unadjusted estimates for the same
+  participants; add the BOLD-adjusted linear slopes here.}
+
+\subsection*{The relation between BOLD amplitude and vdFC}
+\ph{PENDING: the BOLD $\times$ task comparison was run only for the short timescale in the available
+  outputs.
+Run it for the medium timescale (script: GAMM\_vdFC\_mean\_BOLD\_relation.R with the window changed)
+  and report it here.}
+For orientation, at the short timescale allowing a separate BOLD smooth for each task improved the
+  model of mean and median vdFC in both parcellations (Supplementary Table~\ref{tab:sbold};
+  $\Delta$AIC from $-153.0$ to $-96.7$; ANOVA $p<2\times10^{-16}$ for all but the Desikan--Killiany
+  median, $p=6.0\times10^{-15}$), whereas the evidence for the standard deviation was weak and
+  inconsistent.
+In the Glasser parcellation, predicted median vdFC rose with BOLD amplitude at low amplitudes and
+  levelled off above about 0.07, and the movie curve was offset upwards relative to rest and SMT
+  (annotated difference $+0.07$, $p<2\times10^{-16}$; Supplementary Fig.~\ref{fig:sbold}).
+\ph{The amplitude range below 0.05 is sparsely populated; discuss whether the steep low-amplitude
+  part reflects poor signal.}
+
+\subsection*{The age effect after controlling for BOLD amplitude}
+Adding a smooth of age to the model with condition-specific BOLD smooths gave a decreasing predicted
+  trajectory for mean and median vdFC and an increasing one for the standard deviation
+  (Fig.~\ref{fig:age}).
+The smooth-term test was significant for all three summaries (mean: effective degrees of freedom
+  1.97, $p=7.6\times10^{-4}$; median: 1.86, $p=1.4\times10^{-4}$; standard deviation: 2.04,
+  $p=7.2\times10^{-7}$), whereas the model-comparison ANOVA was not (Table~\ref{tab:age}; $p=0.063$,
+  $0.172$, $0.359$).
+The compareML test was significant for median and standard deviation ($p=3.1\times10^{-4}$,
+  $2.9\times10^{-7}$) and also for the mean ($p=0.002$), although the AIC of the model with age was
+  higher for the mean ($\Delta$AIC $=+1.6$).
+The age-related change was small in absolute terms (predicted mean vdFC from about 0.0312 at age 18
+  to 0.0306 at age 88) and the confidence band of its first derivative included zero at all ages
+  (Fig.~\ref{fig:agederiv}).
+\ph{Three tests give different answers for the same effect; state in the paper which test supports
+  which sentence.}
+
+\subsection*{The age effect differs between tasks}
+Allowing the age smooth to differ between tasks improved the model of mean and median vdFC (ANOVA
+  $p=5.9\times10^{-8}$ and $4.4\times10^{-6}$; $\Delta$AIC $=-47.2$ and $-35.1$) but not of the
+  standard deviation ($p=0.10$; Table~\ref{tab:agetask}).
+The task-specific smooths showed that the age effect was carried by movie viewing (mean and median
+  vdFC: effective degrees of freedom 3.21, $p<2\times10^{-16}$ for both), whereas it was marginal
+  for rest ($p=0.077$ and $0.090$) and absent for SMT ($p=0.96$ and $0.40$; Fig.~\ref{fig:agetask}).
+For the standard deviation all three tasks showed an effect (rest $p=0.011$, movie
+  $p=5.4\times10^{-7}$, SMT $p=0.0011$).
+For movie viewing, the first derivative indicated a significant decrease of mean vdFC between about
+  65.8 and 79.9 years and of median vdFC between about 69.7 and 76.4 years
+  (Fig.~\ref{fig:movieDeriv}).
+\ph{Compare with the linear effects above: without BOLD control the correlations for rest and SMT
+  were of similar size to those for movie ($r=-0.20$, $-0.16$ versus $-0.26$ for mean vdFC).
+This suggests that BOLD amplitude accounts for most of the age effect at rest and during SMT but not
+  during movie viewing.
+Verify with the adjusted and unadjusted models fitted to the same participants (template script
+  provided).}
+
+\subsection*{Robustness across timescales and parcellations (Supplement)}
+Across the two parcellations and three timescales the age effect differed between tasks for mean and
+  median vdFC in all 12 comparisons (2 parcellations $\times$ 3 timescales $\times$ 2 summaries;
+  ANOVA $p<0.05$, and $p<0.001$ in 11 of 12; Supplementary Table~\ref{tab:sagetask}).
+A common age effect beyond BOLD amplitude was detected by the model-comparison ANOVA in only 2 of 18
+  comparisons and by compareML in 16 of 18, with small AIC differences ($+1.6$ to $-14.0$;
+  Supplementary Table~\ref{tab:sage}).
+\ph{Smooth-term tests and per-task statistics for the other cells are not available in the outputs
+  and should be added.}
+
+% ---------------------------------------------------------------- DISCUSSION
+\section*{Discussion}
+
+We asked how BOLD amplitude and age relate to the speed of functional connectivity reconfiguration
+  across three task states in a lifespan cohort.
+Three observations stand out.
+
+First, \ph{Question 1, BOLD amplitude and vdFC: write one or two sentences once the medium-timescale
+  BOLD $\times$ task comparison is available.
+At the short timescale, BOLD amplitude was related to mean and median vdFC in a task-dependent way
+  (Supplementary Table~\ref{tab:sbold}), with a steep rise at low amplitudes and a plateau above
+  about 0.07 (Supplementary Fig.~\ref{fig:sbold}); state whether the low-amplitude part is better
+  explained by poor signal or by physiology.}
+
+Second, once condition-specific BOLD amplitude was modelled, the age effect on vdFC was not common
+  to the three tasks.
+It was strongly evident during movie viewing, marginal at rest and absent during the sensorimotor
+  task at the medium timescale (Fig.~\ref{fig:agetask}), and the dependence of the age effect on
+  task was present for mean and median vdFC in both parcellations and at all three timescales
+  (Supplementary Table~\ref{tab:sagetask}).
+A common age effect was detected by the smooth-term test but not by the model-comparison ANOVA
+  (Table~\ref{tab:age}), so the evidence for a task-independent age effect depends on the test, and
+  the task-specific statistics are the more informative ones here.
+\ph{State which test the authors treat as primary and justify it (the ANOVA is the pre-specified
+  primary test; the \texttt{mgcv} documentation cautions about \texttt{anova.gam} for models that
+  differ in penalised terms).}
+
+Third, \ph{unadjusted versus adjusted age effects: write after the matched analysis on the same
+  participants.
+Preliminary: without BOLD adjustment, linear age effects on vdFC were present in all three tasks
+  (Results, ``Linear age effects''), whereas the adjusted task-specific smooths remained clear only
+  for movie.
+If confirmed, a large part of the age effect on vdFC at rest and during the sensorimotor task is
+  accounted for by BOLD amplitude.
+Then write what this implies for the interpretation of age-related slowing, and what the amplitude
+  measure is likely to reflect (signal-to-noise, vascular, neural variability) once its definition
+  is fixed.}
+
+The movie-specific age effect is compatible with the view that continuous naturalistic stimulation
+  engages the brain differently from rest, and with reports that older adults respond more
+  idiosyncratically to such stimuli \citep{Campbell2015,GeerligsCampbell2018}.
+However, the movie data differ in TR, in the multi-echo acquisition and in the TR-based definition
+  of the timescale bins.
+\ph{Write which control analysis (for example windows matched in seconds, or resampling to a common
+  TR) will be used to exclude an acquisition explanation, or state that it cannot be excluded.}
+
+Earlier work reported age-related slowing of vdFC at rest and during tasks \citep{Battaglia2020},
+  state-dependent stability of the dynamic repertoire \citep{Sastry2023} and temporal
+  dedifferentiation of neural states in older adults during movie watching \citep{Lugtmeijer2025}.
+The present results agree with an age effect during movie viewing; for rest and the sensorimotor
+  task they suggest that the conclusion depends on how BOLD amplitude is handled \ph{confirm}.
+\ph{Reconcile with the authors' earlier analysis of the same cohort with a different preprocessing
+  pipeline (collaborator-supplied AAL series; different artefact thresholds, filtering and task
+  regression), in which rest showed the strongest age correlation.
+Decide how much of this belongs in the paper.}
+
+Finally, the age $\times$ task dependence was consistent across parcellations and timescales for
+  mean and median vdFC, whereas effects on the standard deviation were inconsistent.
+\ph{Write a short paragraph on why the summaries behave differently and which one should be the
+  primary outcome.}
+
+\subsection*{Conclusions}
+\ph{Two to three sentences: (i) the age effect on vdFC after controlling for BOLD amplitude is
+  task-specific; (ii) BOLD amplitude should be modelled in studies of the speed of FC dynamics and
+  ageing, if the matched analysis confirms it; (iii) next steps (structural connectivity,
+  network-level analyses: separate papers).}
+
+\subsection*{Limitations}
+This study has limitations.
+The design is cross-sectional, so age effects describe differences between people, not change within
+  people.
+The movie data were acquired with a longer TR and a multi-echo sequence, and the timescale bins were
+  defined in TRs, so the tasks are not matched in time or acquisition.
+BOLD amplitude was summarised at the whole-brain level \ph{definition}, which cannot capture
+  regional differences.
+Overlapping windows (lag~1) make successive speeds dependent, and window length is entangled with
+  the scale of vdFC.
+The conclusions depend on the test used for model comparison (see above), and the number of model
+  comparisons was large \ph{state the correction strategy}.
+All results come from one preprocessing pipeline \ph{decide whether to report the sensitivity to
+  preprocessing seen in earlier analyses}.
+Structural connectivity, network-specific and surrogate-data analyses are addressed in separate
+  papers.
+\ph{Add the final sample size and exclusions.}
+
+\section*{Acknowledgements}
+\ph{Funding.
+Thanks to the collaborators who contributed preprocessed data, scripts and computing resources (to
+  be named in the final acknowledgements, not in the author list).}
+
+\section*{Author contributions}
+\ph{One line per author (design, preprocessing and vdFC extraction, BOLD-amplitude and GAMM
+  analyses, writing).
+To be completed by the authors.}
+
+\section*{Conflict of interest}
+\ph{The authors declare no competing financial interests: confirm.}
+
+\bibliography{references}
+
+% ---------------------------------------------------------------- FIGURES AND TABLES (main)
+\newpage
+\section*{Figure legends}
+\noindent\textbf{Figure 1.}
+\textbf{Calculation of vdFC.}
+BOLD time series of all regions are cut into sliding windows of $W$ TRs; an FC matrix is computed
+  per window, and vdFC is one minus the correlation between the vectorised FC matrices of
+  consecutive windows.
+\ph{Existing schematic (also used in the thesis); regenerate with the Glasser data or label it as an
+  illustration, and consider adding a panel that shows the three GAMM comparisons of
+  Table~\ref{tab:models}.}\\[0.5em]
+\noindent\textbf{Figure 2.}
+\textbf{Predicted vdFC as a function of age given BOLD amplitude (Glasser, medium timescale).}
+Mean, median and standard deviation of vdFC; model vdFC $\sim$ s(Age) + s(BOLD $|$ Condition) +
+  Condition + sex + random subject intercept; annotations give effective degrees of freedom and the
+  smooth-term $p$-value.
+\ph{Draft panel taken from the analysis slides (dark theme); regenerate in publication
+  style.}\\[0.5em]
+\noindent\textbf{Figure 3.}
+\textbf{First derivative of the age smooth (Glasser, medium timescale).}
+The band is the confidence interval of the derivative \ph{pointwise or simultaneous}; it includes
+  zero at all ages.\\[0.5em]
+\noindent\textbf{Figure 4.}
+\textbf{Task-specific age effects on vdFC (Glasser, medium timescale).}
+Annotated values are effective degrees of freedom and smooth-term $p$-values for each task.\\[0.5em]
+\noindent\textbf{Figure 5.}
+\textbf{First derivative of the movie-specific age smooth (Glasser, medium timescale).}
+Red segments mark ages with a significant decrease: 65.8--79.9 years for mean and 69.7--76.4 years
+  for median vdFC.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/main_fig1_vdFC_schematic__from_vdFC_vs_age_paper.jpg}
+  \caption{\textbf{Calculation of vdFC.} \ph{Draft figure; see legend.}}
+  \label{fig:schematic}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/main_fig2_glasser_medium_age_effect_given_BOLD__deck2_slide37.png}
+  \caption{\textbf{Age effect given BOLD amplitude (medium).} \ph{Draft figure; see legend.}}
+  \label{fig:age}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/main_fig3_glasser_medium_age_derivative__deck2_slide38.png}
+  \caption{\textbf{Derivative of the age smooth (medium).} \ph{Draft figure; see legend.}}
+  \label{fig:agederiv}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/main_fig4_glasser_medium_age_by_task__deck2_slide67.png}
+  \caption{\textbf{Age effect by task (medium).} \ph{Draft figure; see legend.}}
+  \label{fig:agetask}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/main_fig5_glasser_medium_movie_age_derivative__deck2_slide68.png}
+  \caption{\textbf{Movie-specific age derivative (medium).} \ph{Draft figure; see legend.}}
+  \label{fig:movieDeriv}
+\end{figure}
+
+\input{tables_main.tex}
+
+% ---------------------------------------------------------------- SUPPLEMENT
+\newpage
+\section*{Supplementary material}
+\ph{Desikan--Killiany parcellation and the short and long timescales; BOLD $\times$ task analysis
+  (short timescale only so far).}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/supp_figS1a_vdFC_mean_distributions__deck2_slide9.png}\\[0.5em]
+  \includegraphics[width=0.95\textwidth]{figures/supp_figS1b_BOLD_amplitude_distributions__deck2_slide12.png}
+  \caption{\textbf{Supplementary Figure S1.
+  Distributions after outlier removal (Glasser).}
+  (a) Per-participant mean vdFC by timescale (rows) and task (columns).
+  (b) Whole-brain BOLD amplitude per task.
+  \ph{Draft panels; the movie shows higher short-timescale vdFC (mode about 0.27) than rest and SMT
+    (about 0.21), which coincides with a different TR, multi-echo acquisition and TR-defined bins.}}
+  \label{fig:distr}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/supp_figS2_glasser_short_vdFC_median_vs_BOLD_by_task__deck2_slide17.png}
+  \caption{\textbf{Supplementary Figure S2.
+  Predicted median vdFC versus BOLD amplitude by task (short timescale).}
+  Effective degrees of freedom 7.63 (rest), 6.20 (movie), 5.20 (SMT).
+  \ph{Confirm that this is the Glasser parcellation (slide order).}}
+  \label{fig:sbold}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/supp_figS3_glasser_short_age_effect_given_BOLD__deck2_slide27.png}
+  \caption{\textbf{Supplementary Figure S3.
+  Age effect given BOLD amplitude (short timescale).}
+  Smooth-term $p=0.0039$ (mean), $0.0069$ (median), $0.0217$ (SD).
+  \ph{Confirm parcellation.}}
+  \label{fig:sage}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/supp_figS4_glasser_short_age_by_task__deck2_slide57.png}
+  \caption{\textbf{Supplementary Figure S4.
+  Task-specific age effects (short timescale).}
+  Mean vdFC: rest $p=0.753$, movie $p<2\times10^{-16}$, SMT $p=0.095$; median: $0.419$,
+    $6.7\times10^{-5}$, $0.048$.
+  \ph{Confirm parcellation.}}
+  \label{fig:sagetask}
+\end{figure}
+
+\input{tables_supp.tex}
+
+\end{document}
