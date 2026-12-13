@@ -1,0 +1,4 @@
+window_bin,kendall_w,p_perm,n_perm,mean_rank_order
+Short,0.8015873015873016,0.0035999640003599965,100000,"SMN 1.33, DMN 2.67, FPN 3.00, Subcort 3.33, Limbic 5.00, VN 6.00, Cerebellum 6.67"
+Medium,0.7222222222222222,0.013049869501304988,100000,"SMN 1.33, Subcort 2.67, Limbic 2.67, DMN 4.67, Cerebellum 5.00, FPN 5.00, VN 6.67"
+Long,0.6666666666666666,0.028769712302876973,100000,"SMN 1.33, Subcort 2.33, Limbic 3.33, DMN 4.33, Cerebellum 5.00, FPN 5.33, VN 6.33"

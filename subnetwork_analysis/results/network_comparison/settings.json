@@ -1,0 +1,6 @@
+{
+  "bootstrap_resamples": 10000,
+  "seed": 20261202,
+  "n_perm_kendall": 100000,
+  "input": "results/summary/subject_median_vdfc_all_bins.csv"
+}

@@ -1,0 +1,42 @@
+{
+  "n_subjects": 645,
+  "raw_shapes": [
+    "(261, 116)"
+  ],
+  "raw_columns_with_nan_1based": [
+    109
+  ],
+  "ts115_equals_raw_minus_col109_all_subjects": true,
+  "fc_tests": [
+    {
+      "columns": "1,2 vs 57,58",
+      "mean_fc": 0.799,
+      "if_AAL116": "Precentral vs Postcentral",
+      "if_AAL2": "Precentral vs Occipital_Inf"
+    },
+    {
+      "columns": "43-46 vs 47-52",
+      "mean_fc": 0.788,
+      "if_AAL116": "Calcarine+Cuneus vs Lingual+Occipital_Sup",
+      "if_AAL2": "ParaHippocampal+Amygdala vs Calcarine+Cuneus+Lingual"
+    },
+    {
+      "columns": "67,68 vs 35,36",
+      "mean_fc": 0.602,
+      "if_AAL116": "Precuneus vs Cingulum_Post",
+      "if_AAL2": "SupraMarginal vs Cingulate_Ant"
+    },
+    {
+      "columns": "91-94 vs 95-108",
+      "mean_fc": 0.576,
+      "if_AAL116": "Cerebellum Crus1/2 vs other cerebellum",
+      "if_AAL2": "Temporal_Pole_Mid+Temporal_Inf vs cerebellum"
+    },
+    {
+      "columns": "101-108 vs 95-100",
+      "mean_fc": 0.481,
+      "if_AAL116": "cerebellum vs cerebellum (reference)",
+      "if_AAL2": "cerebellum vs cerebellum (reference)"
+    }
+  ]
+}

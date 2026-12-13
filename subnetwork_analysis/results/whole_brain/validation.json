@@ -1,0 +1,14 @@
+{
+  "rest": {
+    "thesis_bins_reproduce_binned_file": true,
+    "python_vs_matlab_W9_max_abs_diff": 7.438494264988549e-15
+  },
+  "movie": {
+    "thesis_bins_reproduce_binned_file": true,
+    "python_vs_matlab_W9_max_abs_diff": 7.327471962526033e-15
+  },
+  "smt": {
+    "thesis_bins_reproduce_binned_file": true,
+    "python_vs_matlab_W9_max_abs_diff": 7.993605777301127e-15
+  }
+}
