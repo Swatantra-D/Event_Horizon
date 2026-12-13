@@ -1,0 +1,35 @@
+% Shared JNeurosci-style preamble (copied from vdFC_vs_age_paper/.../vdfc_x_age_manuscript.tex).
+% Usage in a draft:  \documentclass[12pt]{article}  \newcommand{\drafthead}{...}  \input{../common/jn_preamble.tex}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{lineno}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{abstract}
+\usepackage{titlesec}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue}
+\pagestyle{fancy}
+\setlength{\headheight}{13.6pt}
+\fancyhf{}
+\fancyhead[L]{\small \drafthead}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\doublespacing
+\renewcommand\linenumberfont{\normalfont\small\sffamily}
+\titleformat{\section}{\normalfont\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\bfseries\itshape}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\itshape}{\thesubsubsection.}{0.5em}{}
+\captionsetup{labelfont=bf, font=small, labelsep=period, justification=raggedright, singlelinecheck=false}
+\bibliographystyle{apalike}   % replace with the JNeurosci .bst if available
+% red, visible placeholder: what should be written / decided / verified
+\newcommand{\ph}[1]{\textcolor{red}{[[#1]]}}

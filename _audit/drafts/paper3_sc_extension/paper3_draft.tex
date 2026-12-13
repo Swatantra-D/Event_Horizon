@@ -1,0 +1,201 @@
+% ============================================================
+%  SKELETON DRAFT -- Paper 3: structural connectivity added to the GAMM analysis of vDFC
+%  (author's decision: a separate, later paper; structural connectivity is NOT part of the GAMM paper).
+%
+%  STATUS: only an earlier preliminary analysis exists (deck 1: 632 participants, thesis-lineage vDFC, short
+%  window, mean vDFC; the author considers it outdated because of outliers). The structural data and its
+%  processing come from the co-lead author and are not documented in the repository. Most sections are therefore
+%  guidance for what to write. Red [[ ... ]] = what should be written / decided / verified.
+% ============================================================
+\documentclass[12pt]{article}
+\newcommand{\drafthead}{JNS Manuscript -- SKELETON DRAFT 3 (structural connectivity)}
+\input{../common/jn_preamble.tex}
+
+\begin{document}
+\pagenumbering{arabic}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    {\Large\bfseries Structural connectivity and the speed of functional connectivity dynamics
+      across the adult lifespan}\\[0.4em]
+    \ph{working title}\\[1.5em]
+    {\normalsize Swatantra Dhara$^{1\ast}$, Pratika \ph{surname}$^{\ph{aff.}\ast}$, \ph{further
+      authors and order}}\\[0.8em]
+    {\small $^{1}$School of Artificial Intelligence and Data Science, Indian Institute of Technology
+      Jodhpur; \ph{further affiliations}}\\[0.5em]
+    {\small $^{\ast}$Co-lead authors \ph{confirm}.
+    Correspondence: \ph{corresponding author, e-mail}}
+  \end{center}
+\end{titlepage}
+
+\linenumbers
+
+\section*{Abstract}
+\begin{quote}
+  \ph{Background (1--2 lines): functional connectivity dynamics are constrained by the structural
+    connectome, and both change with age.}
+  \ph{Aim (1 line): test whether global structural connectivity explains variance in the velocity of
+    dynamic functional connectivity (vDFC) beyond age, task and BOLD amplitude.}
+  \ph{Methods (2--3 lines): sample size and cohort; how structural connectivity was derived
+    (processing pipeline and atlas: to be supplied by the co-lead author); the three global
+    summaries; GAMMs with condition-specific age and BOLD terms.}
+  \ph{Results (3--4 lines): (i) lifespan trajectories of the structural summaries; (ii) added
+    explanatory power of structural connectivity for vDFC, with the test and effect size; (iii) task
+    dependence.
+  In the earlier preliminary analysis the added explanatory power was marginal (see Results); state
+    the final finding exactly as supported.}
+  \ph{Conclusion (1--2 lines).}
+\end{quote}
+
+\vspace{1em}
+\noindent\textbf{Significance Statement}\\
+\ph{$\leq$120 words, plain language.}
+
+\vspace{1em}
+\noindent\textbf{Keywords:} \ph{structural connectivity; dynamic functional connectivity; ageing;
+  generalized additive mixed models}
+
+\newpage
+\section*{Introduction}
+\ph{Paragraph 1: the structure--function relation.
+Write why the structural connectome should constrain the speed at which functional connectivity
+  reconfigures.
+A reference is needed: none on this relation is in the thesis reference list.}
+
+\ph{Paragraph 2: ageing and structure.
+Ageing is associated with reduced white matter integrity and a general slowing of processing,
+  summarised by the processing-speed theory \citep{Salthouse1996}.
+Add the specific literature on lifespan changes of structural connectivity that the structural
+  summaries used here relate to (not in the thesis reference list).}
+
+\ph{Paragraph 3: ageing and functional dynamics.
+One paragraph, adapted from the Introduction of the GAMM paper: vDFC slows with age and depends on
+  task \citep{Battaglia2020,Sastry2023}; in the companion GAMM paper the age effect after
+  controlling for BOLD amplitude was task-specific.}
+
+\ph{Paragraph 4: the gap and the aims.
+State the question exactly: does global structural connectivity explain vDFC beyond age, task and
+  BOLD amplitude, and does this depend on the task?
+Add hypotheses.}
+
+\section*{Materials and Methods}
+
+\subsection*{Participants and functional data}
+\ph{Same cohort, acquisition, preprocessing, parcellation and vDFC calculation as in the GAMM paper:
+  copy the final text from that draft once it is fixed.
+State the number of participants with structural data (the earlier analysis used 632, the final GAMM
+  analysis 542).}
+
+\subsection*{Structural connectivity}
+\ph{Source and processing: the structural connectivity matrices were supplied by the co-lead author
+  as a normalised subject-by-subject array with identifiers and ages; the repository contains no
+  description of how they were obtained.
+Write: the acquisition (diffusion data), tractography method, atlas and number of regions,
+  normalisation, quality control and exclusions.}
+
+\subsection*{Global structural summaries}
+\ph{Define the three summaries used in the analysis scripts: ``Mean\_All\_SC'' (mean connection
+  strength), ``Network\_Density'' (proportion of non-zero connections) and
+  ``Global\_Node\_Strength'' (mean node strength), including thresholding, and explain why the first
+  and third gave identical model statistics in the preliminary analysis (they may be the same
+  quantity up to scaling).
+Consider regional or network-level summaries as well.}
+
+\subsection*{Statistical analysis}
+Gaussian GAMMs in \texttt{mgcv}, as in the GAMM paper.
+Lifespan trajectories of each structural summary: summary $\sim$ s(Age) + sex.
+Added explanatory power: a baseline model, vDFC $\sim$ Condition + sex + s(Age, by = Condition) +
+  s(BOLD, by = Condition) + s(Subject, bs = ``re''), was compared (ML, ANOVA and AIC) with the same
+  model plus a smooth of each structural summary.
+\ph{State: parcellation, timescale and vDFC summary used for the main analysis; the interaction
+  models in Pratika's script that add ti(Age, SC) by condition were run but not shown in any slide:
+  decide whether to report them; correction for multiple comparisons.}
+
+\section*{Results}
+
+\ph{PRELIMINARY AND OUTDATED: the numbers and figures below come from the earlier 632-participant
+  analysis (thesis-lineage vDFC, mean vDFC, short window; the author considers it affected by
+  outliers).
+Re-run on the final 542-participant data before using any of them.
+They are given only to show what the analysis produced and which statements it can support.}
+
+\subsection*{Lifespan trajectories of structural connectivity}
+Global structural summaries varied non-linearly with age (Fig.~\ref{fig:sc}): mean structural
+  connectivity (effective degrees of freedom 4.15) and global node strength (4.15) increased with
+  age, whereas network density (2.54) decreased; all $p<0.001$.
+\ph{Report the age range of the change, effect sizes and the shape (the curves are non-monotonic for
+  mean connectivity and node strength).}
+
+\subsection*{Does structural connectivity add to vDFC beyond age and BOLD amplitude?}
+Adding a smooth of structural connectivity to the baseline model improved the AIC only marginally
+  (Fig.~\ref{fig:scaic}): $\Delta$AIC $=-0.47$ for mean structural connectivity, $-0.47$ for global
+  node strength and $-1.29$ for network density; the smooth-term $p$-values were $0.036$, $0.036$
+  and $<0.001$, while the ANOVA model comparisons gave $p=0.081$, $0.081$ and $0.128$.
+\ph{Interpretation: with $\Delta$AIC below 2 and a non-significant ANOVA the evidence for an added
+  effect is weak.
+Write the result as it stands after the re-run, and say which test is primary.}
+
+\subsection*{Relation between structural connectivity and vDFC by task}
+\ph{The raw relation between each structural summary and vDFC differed in shape across tasks
+  (Fig.~\ref{fig:scraw}; no inference was made).
+Add the task-specific tests (for example s(SC, by = Condition)) if the question is retained.}
+
+\section*{Discussion}
+\ph{Paragraph 1: summary of the main finding, stated at the strength the re-run supports.}\\
+\ph{Paragraph 2: if the added effect remains marginal, write it as a bounded null: global structural
+  summaries do not explain much of the variance in vDFC beyond age, task and BOLD amplitude; discuss
+  whether global summaries are too coarse and whether regional or network-level structural measures,
+  structure--function coupling or structural-connectivity-informed vDFC would be the right next
+  step.}\\
+\ph{Paragraph 3: relation to the processing-speed account \citep{Salthouse1996} and to the companion
+  GAMM paper's age results.}\\
+\ph{Limitations: structural data source and processing undocumented here; global summaries only;
+  cross-sectional design; the sample is a subset with structural data; differences between the
+  earlier and final sample.}
+
+\section*{Acknowledgements}
+\ph{Funding; collaborators who supplied the structural data and scripts (named here, not in the
+  author list).}
+
+\section*{Author contributions}
+\ph{One line per author.}
+
+\section*{Conflict of interest}
+\ph{Confirm.}
+
+\bibliography{../common/references_all}
+
+\newpage
+\section*{Figure legends}
+\noindent\textbf{Figure 1.}
+\textbf{Lifespan trajectories of global structural summaries.}
+Predicted values from GAMMs (summary $\sim$ s(Age) + sex) for mean structural connectivity, network
+  density and global node strength.
+\ph{PRELIMINARY panel from the 632-participant analysis (dark theme); regenerate.}\\[0.5em]
+\noindent\textbf{Figure 2.}
+\textbf{Model fit when adding structural connectivity.}
+$\Delta$AIC relative to the baseline model for each structural summary, with smooth-term and ANOVA
+  $p$-values.
+\ph{PRELIMINARY; regenerate.}\\[0.5em]
+\noindent\textbf{Figure 3.}
+\textbf{Raw relation between structural connectivity and vDFC by task.}
+\ph{PRELIMINARY; descriptive only; regenerate.}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.95\textwidth]{figures/prelim_fig1_SC_lifespan_trajectories__deck1_slide16.png}
+  \caption{\textbf{Structural summaries across the lifespan.}
+  \ph{PRELIMINARY; see legend.}}\label{fig:sc}
+\end{figure}
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.8\textwidth]{figures/prelim_fig2_SC_model_fit_dAIC__deck1_slide18.png}
+  \caption{\textbf{Model fit when adding structural connectivity.}
+  \ph{PRELIMINARY; see legend.}}\label{fig:scaic}
+\end{figure}
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.95\textwidth]{figures/prelim_fig3_raw_SC_vDFC_by_task__deck1_slide19.png}
+  \caption{\textbf{Structural connectivity versus vDFC by task.}
+  \ph{PRELIMINARY; see legend.}}\label{fig:scraw}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,384 @@
+% ============================================================
+%  PARTIAL DRAFT -- Paper 2: age-related slowing of vDFC with phase-randomised surrogates,
+%  network-resolved analysis and (planned) meta-connectivity.
+%
+%  DATA DECISION (open): this draft is built from the thesis-lineage analysis (AAL-115 series supplied by a
+%  collaborator, 645 participants). The author asked that papers use the reprocessed data
+%  (C:\Codes\camcan-vdfc-aging); surrogate and subnetwork vDFC would have to be recomputed on it.
+%  Everything below that depends on this choice is marked [[DATA: ...]].
+%
+%  Text is adapted from the author's thesis (Chapters 1-5). Check the institutional policy on reusing thesis text.
+%  Red [[ ... ]] = what should be written / decided / verified. See draft_notes.md.
+% ============================================================
+\documentclass[12pt]{article}
+\newcommand{\drafthead}{JNS Manuscript -- PARTIAL DRAFT 2 (surrogates, networks, meta-connectivity)}
+\input{../common/jn_preamble.tex}
+
+\begin{document}
+\pagenumbering{arabic}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    {\Large\bfseries Age-related slowing of functional connectivity dynamics: surrogate-controlled
+      and network-resolved evidence across rest, movie watching and a sensorimotor task}\\[0.4em]
+    \ph{working title; add ``meta-connectivity'' once those analyses exist}\\[1.5em]
+    {\normalsize Swatantra Dhara$^{1\ast}$, Suman Saha$^{2}$, \ph{further authors and order},
+      Dipanjan Roy$^{1\ast}$}\\[0.8em]
+    {\small $^{1}$School of Artificial Intelligence and Data Science, Indian Institute of Technology
+      Jodhpur\\
+    $^{2}$School of Electronics Engineering, Vellore Institute of Technology Chennai\\
+    \ph{check affiliations and author list; the existing skeleton in vdFC\_vs\_age\_paper/ lists
+      these authors and has an empty third slot}}\\[0.5em]
+    {\small $^{\ast}$Correspondence: \ph{corresponding author, e-mail}}\\[1em]
+    {\small Abstract word count: \ph{000}; Figures: 5 (+1 supplementary); Tables: 3 (+2
+      supplementary)}
+  \end{center}
+\end{titlepage}
+
+\linenumbers
+
+\section*{Abstract}
+\begin{quote}
+  The brain is a dynamic system, and cognition cannot be captured by static functional connectivity
+    alone.
+  We used the velocity of dynamic functional connectivity (vDFC) to characterise age-related changes
+    in the speed of network reconfiguration during rest, naturalistic movie watching and a
+    sensorimotor task in \ph{645 adults (18--88 years) of the Cam-CAN cohort; DATA: confirm the data
+    set}.
+  Median vDFC decreased with age in every task and at every timescale (Pearson $r$ from $-0.17$ to
+    $-0.48$), most strongly at short timescales and at rest.
+  Phase-randomised surrogates that preserve the covariance between regions (coherent) reproduced an
+    age effect of similar size, whereas surrogates that destroy it (incoherent) did not: they gave
+    negative correlations at short timescales and positive ones at medium and long timescales.
+  Within seven functional networks, differences between the young and old groups were present in
+    every network and task (all $p\leq10^{-7}$ at the short timescale), whereas differences between
+    the young and middle-aged groups were absent or weak for the visual network and the cerebellum
+    and, in the movie condition, for the frontoparietal network.
+  \ph{Sentence on meta-connectivity: state the question, the measure and the main result once the
+    analysis exists (no result exists in the repository).}
+  \ph{Final sentence: what the surrogate and network results together say about the nature of
+    age-related slowing.}
+\end{quote}
+
+\vspace{1em}
+\noindent\textbf{Significance Statement}\\
+\ph{$\leq$120 words, plain language: ageing slows how fast brain networks reconfigure; what the
+  surrogate analysis shows about whether this is a property of time-resolved dynamics or of static
+  covariance; which networks are affected.
+Write after the main message is fixed.}
+
+\vspace{1em}
+\noindent\textbf{Keywords:} \ph{dynamic functional connectivity; ageing; phase-randomised
+  surrogates; functional networks; meta-connectivity; Cam-CAN}
+
+% ---------------------------------------------------------------- INTRODUCTION
+\newpage
+\section*{Introduction}
+
+Functional connectivity (FC) summarises how strongly regions co-fluctuate over a scan, but it
+  assumes that these relations are fixed.
+Dynamic FC (dFC), computed in sliding windows, captures the time-varying structure of connectivity,
+  and the sequence of FC matrices has been described as a stochastic walk through a high-dimensional
+  space of network configurations, with slow ``knots'' and rapid ``leaps''
+  \citep{Calhoun2014,Battaglia2020}.
+The velocity of this walk, vDFC, is the dissimilarity between FC matrices of consecutive windows,
+  $1-\mathrm{corr}[\mathrm{FC}(t),\mathrm{FC}(t+1)]$, and it has been proposed as a sensitive marker
+  of how efficiently the connectome reorganises \citep{Battaglia2020}.
+Fig.~\ref{fig:schematic} illustrates the computation.
+
+Healthy ageing reduces this speed: older adults spend longer in stable dFC configurations and show
+  fewer rapid transitions at rest and during tasks \citep{Battaglia2020}.
+The effect depends on the brain state \citep{Sastry2023}, where the default mode and frontoparietal
+  control networks are reported to show persistent age-related slowing across conditions
+  \citep{Sastry2023}, and on the nature of the stimulus: during naturalistic viewing older adults
+  respond more idiosyncratically \citep{Campbell2015,GeerligsCampbell2018}, and neural states become
+  longer and less distinct with age \citep{Lugtmeijer2025}.
+These observations fit the processing-speed account of cognitive ageing \citep{Salthouse1996}.
+\ph{Check each statement against the cited papers; they were carried over from the thesis literature
+  review (Sections 2.1--2.3) and are not independently verified.}
+
+Two questions follow that the existing literature does not settle.
+First, is the age-related slowing a property of the \emph{temporal} organisation of connectivity, or
+  does it largely reflect age differences in the \emph{static} covariance structure that the metric
+  also reads?
+Phase-randomised surrogates can separate these: a coherent randomisation applies the same random
+  phases to all regions and so preserves the covariance between regions (static FC) while destroying
+  temporal dynamics, whereas an incoherent randomisation uses independent phases and destroys both.
+Second, is the slowing global, or do networks differ in their vulnerability?
+Whole-brain measures average the rate of change over all regions and can bury network-specific
+  effects, which network-resolved speed analyses can reveal \citep{Lombardo2020}.
+\ph{Add one paragraph on the third aim, meta-connectivity (what it adds beyond vDFC; what the
+  hypothesis is).
+No result exists yet.}
+
+Here we address these questions in the Cam-CAN lifespan cohort \citep{Shafto2014}, using rest, movie
+  viewing and a sensorimotor task, three timescales, coherent and incoherent surrogates, and seven
+  functional networks.
+\ph{State the hypotheses (not recorded in the repository).}
+
+% ---------------------------------------------------------------- METHODS
+\section*{Materials and Methods}
+
+\subsection*{Participants and data acquisition}
+Data came from Stage~2 of the Cam-CAN project \citep{Shafto2014}: \ph{N = 645} adults (18--88 years;
+  \textcolor{red}{the Stage~2 repository holds 656 participants aged 18--87 years, 614 with complete
+  MRI \citep{Taylor2017}; the sampling frame is stated as 18--87, but the analysed data include
+  participants aged 88 (checked in the data); confirm the source of the 645}), divided into Young
+  (18--44 years, $n=220$), Middle (45--65 years, $n=212$) and Old (66--88 years, $n=213$) groups.
+\textcolor{red}{Functional MRI was acquired on a 3~T Siemens TIM Trio scanner with a 32-channel head
+  coil. }Acquisition parameters for rest (8 min 40 s, eyes closed, TR 1970~ms\textcolor{red}{, 261
+  volumes}), movie (\textcolor{red}{8 min, 193 volumes} of ``Bang!
+You're Dead'', multi-echo, TR 2470~ms) and the sensorimotor task (TR 1970~ms\textcolor{red}{, 8 min
+  40 s, 261 volumes}) are as in the GAMM paper (\ph{copy the Methods paragraph from that draft once
+  finalised}).
+\ph{DATA: the sample size and exclusions differ between pipelines (645 in the thesis lineage; about
+  650 in the reprocessed tables; 542 in the final GAMM analysis); state which applies.}
+
+\subsection*{Preprocessing}
+\ph{DATA: describe the preprocessing that produced the time series used here.
+The thesis lineage used a collaborator-supplied AAL series; the repository does not contain its
+  preprocessing scripts.
+Documentation conflicts: the thesis states artefact thresholds of 3~SD/0.5~mm and high-pass
+  filtering at 0.008~Hz for all tasks, whereas the available movie scripts use thresholds of 5/0.9
+  and a 0.008--0.1~Hz band-pass; the series were additionally detrended and high-pass filtered in a
+  notebook.
+If the reprocessed data are used instead, copy the Preprocessing paragraph of the GAMM paper.}
+
+\subsection*{Parcellation and networks}
+Regional time series were extracted with the Automated Anatomical Labelling atlas
+  \citep{TzourioMazoyer2002}: 116 regions, of which region 109 was removed because of missing
+  values, leaving 115.
+\ph{The thesis figures call the atlas ``AAL2''; state which atlas version was used.}
+For network-resolved analyses the regions were assigned to seven networks (default mode,
+  frontoparietal, sensorimotor, visual, limbic, subcortical and cerebellar), following the
+  definition of \citet{Saha2026}.
+\ph{State the region lists in a supplementary table.
+In the analysis script several regions belong to two networks (default mode/limbic: regions 31, 32,
+  35, 36; default mode/frontoparietal: 65, 66), and the list supplied by the collaborator places the
+  parahippocampal gyrus and amygdala in the visual network and Heschl's gyrus in the limbic network;
+  confirm or correct.}
+
+\subsection*{Velocity of dynamic functional connectivity}
+For each participant, task and window length $W$ we computed Pearson FC matrices in sliding windows
+  (step of one TR) and the vDFC time series
+  $\mathrm{vDFC}(t)=1-\mathrm{corr}[\mathrm{FC}(t),\mathrm{FC}(t+1)]$ with the dFC-walk toolbox
+  \citep{Battaglia2020} \ph{CITE: Arbabyazd et al., toolbox paper}.
+The speeds of all windows within a timescale bin were pooled per participant and summarised by the
+  median.
+Bins (in TRs): short 3--8, medium 8--30, long 31--107 for rest and SMT; short 3--6, medium 7--24,
+  long 25--85 for the movie (TR 2.47~s).
+Network-resolved vDFC was computed for windows of 3--30 TR only; a long timescale is therefore not
+  available at the network level.
+
+\subsection*{Phase-randomised surrogates}
+Surrogate time series were generated by adding random phase angles to the Fourier phases of each
+  participant's regional time series and transforming back.
+For \emph{coherent} surrogates one set of random phases, conjugate-symmetric to keep the signal
+  real, was applied to all regions (preserving the covariance between regions, i.e.\ static FC, and
+  destroying temporal dynamics); for \emph{incoherent} surrogates independent random phases were
+  drawn for each region (destroying both static FC and dynamics).
+Surrogate vDFC was computed with the same pipeline.
+\ph{CITE: the source of the surrogate procedure (the toolbox header credits Hindriks et al., 2016;
+  not in the thesis reference list).}
+\ph{The surrogate was re-drawn independently for every window and participant, without a fixed
+  random seed, and only one realisation per participant exists.
+A second incoherent run changed the rest result (short timescale $-0.073$ instead of $-0.251$).
+Describe the final procedure: number of surrogate realisations, seed, and how results are summarised
+  (mean and interval over realisations).}
+
+\subsection*{Statistical analysis}
+Age effects were quantified as the Pearson correlation between age and each participant's median
+  vDFC for each task and timescale.
+Distributions were compared between the three age groups with two-sample Kolmogorov--Smirnov tests,
+  and between tasks within age groups.
+\ph{State the correction for multiple comparisons: the analysis code used Bonferroni
+  ($\alpha=0.05/27=0.001852$); the thesis text mentions both Bonferroni and Benjamini--Hochberg.}
+Network-level age-group differences were tested pairwise per network and task \ph{rank-sum tests
+  with Benjamini--Hochberg FDR in the plotting script; Kolmogorov--Smirnov in the thesis text: state
+  which, and whether the reported $p$-values are adjusted}.
+\ph{Meta-connectivity: define the measure and analysis (dFC-walk provides functions to compute it
+  from the dFC stream; extraction scripts exist but no results).}
+
+% ---------------------------------------------------------------- RESULTS
+\section*{Results}
+
+\subsection*{Median vDFC decreases with age in all tasks and timescales}
+Median vDFC was negatively correlated with age in all nine task $\times$ timescale combinations
+  (Fig.~\ref{fig:scatter}, Table~\ref{tab:r}; $r$ from $-0.173$ to $-0.479$, all $p<10^{-4}$).
+The correlation was strongest at short timescales (mean $|r|=0.43$) and weaker at medium (0.29) and
+  long (0.20) timescales.
+At the short timescale it was strongest at rest ($r=-0.479$), followed by SMT ($-0.431$) and movie
+  ($-0.373$).
+\ph{Optionally add the mean and standard deviation of vDFC (computed from the same table): the mean
+  gives $r=-0.52$, $-0.48$, $-0.39$ at the short timescale; the standard deviation behaves
+  differently at the long timescale.
+State which summary is primary.}
+
+\subsection*{Coherent surrogates reproduce the age effect, incoherent surrogates do not}
+Coherent surrogates showed negative age correlations in all nine combinations ($r$ from $-0.148$ to
+  $-0.484$), of similar magnitude to the empirical data at the short timescale (mean $|r|=0.44$
+  versus $0.43$; Fig.~\ref{fig:surr}, Table~\ref{tab:r}); for SMT and movie at the short timescale
+  and SMT at the long timescale the coherent correlation was in fact slightly stronger than the
+  empirical one.
+Incoherent surrogates gave negative correlations at the short timescale ($-0.206$ to $-0.251$) but
+  positive correlations at medium and long timescales ($+0.141$ to $+0.274$).
+\ph{The pattern is a single realisation per participant; replace the table entries by the mean and
+  interval over many surrogate realisations before drawing conclusions.
+A second incoherent run differed for rest.}
+
+\subsection*{Age-group differences in the distribution of vDFC}
+The distribution of median vDFC shifted towards lower values with increasing age in all tasks and
+  timescales (Fig.~\ref{fig:raincloud}).
+Young and old groups differed significantly in every task and timescale (Table~\ref{tab:ks}); the
+  largest difference was at rest and short timescale (KS $=0.546$), followed by SMT (0.462) and
+  movie (0.383).
+Young and middle-aged groups differed at the short timescale in all tasks, and middle-aged and old
+  groups differed at the short timescale in all tasks (KS $0.24$--$0.34$).
+Between-task differences (Supplementary Table~\ref{tab:stask}) were largest for movie versus rest or
+  SMT, while rest and SMT no longer differed in the old group at short and medium timescales (KS
+  $=0.066$ and $0.075$).
+\ph{Interpret the task differences with caution: the movie data differ in TR, acquisition and
+  TR-defined bins.}
+
+\subsection*{Age-related slowing is network-specific}
+In every network and task, the young and old groups differed (short timescale,
+  Table~\ref{tab:subnet}, Fig.~\ref{fig:subnet}; all $p\leq1.0\times10^{-7}$), and the middle-aged
+  and old groups differed (all $p\leq7.9\times10^{-4}$).
+Differences between the young and middle-aged groups were heterogeneous.
+They were significant ($p<0.001$) for the default mode, limbic, subcortical and sensorimotor
+  networks in all three tasks and for the frontoparietal network at rest and during SMT, but not for
+  the frontoparietal network during movie viewing ($p=0.256$).
+They were weak or absent for the visual network ($p=0.014$, $0.404$, $0.201$ for rest, movie, SMT)
+  and the cerebellum ($p=0.050$, $0.017$, $0.474$).
+\ph{These $p$-values do not by themselves establish a hierarchy of vulnerability: add effect sizes
+  per network (for example KS statistics or median differences with intervals), and state the result
+  for the medium timescale (Supplementary Table~\ref{tab:ssubnet}, Supplementary
+  Fig.~\ref{fig:ssubnet}).}
+
+\subsection*{Meta-connectivity}
+\ph{No result exists.
+Write: the definition of meta-connectivity from the dFC stream, the question (does the modular
+  organisation of the dFC stream change with age and task), the analysis, and the result.
+Extraction code is in Work/vidfc\_to\_MC.m and Work/vidfc\_compact\_MC.m (outputs not available).}
+
+% ---------------------------------------------------------------- DISCUSSION
+\section*{Discussion}
+
+\ph{Paragraph 1 (summary, 4--5 lines): vDFC slows with age in every task and timescale, most
+  strongly at short timescales and at rest; the effect is reproduced by covariance-preserving
+  surrogates but not by incoherent surrogates; it is present in every network, with differences
+  between young and middle-aged adults concentrated in higher-order and sensorimotor networks.}
+
+\ph{Paragraph 2 (surrogates): the coherent surrogates reproduce the age effect with similar
+  magnitude, so a large part of the age effect on median vDFC is carried by the static covariance
+  structure rather than by temporal ordering.
+Write what this means for the interpretation of ``slowing'' (processing speed \citep{Salthouse1996},
+  temporal dedifferentiation \citep{Lugtmeijer2025}) and whether the empirical data carry any
+  additional dynamic information (compare empirical and coherent correlations with an interval from
+  many surrogates).
+Explain the sign reversal of the incoherent surrogates at medium and long timescales (for example
+  how independent phase randomisation changes the estimation noise of windowed FC at different
+  window lengths).}
+
+\ph{Paragraph 3 (networks): which networks differ in the young-middle comparison and which do not,
+  with effect sizes; relate to earlier reports of persistent age-related slowing of the default mode
+  and frontoparietal control networks \citep{Sastry2023} and to the movie condition
+  (\citealp{Campbell2015,GeerligsCampbell2018}); address that network assignment overlaps in the
+  current analysis.}
+
+\ph{Paragraph 4 (tasks): rest versus SMT convergence in old age; the movie differences; cite the
+  acquisition caveat.
+Do not claim a state effect without a control for TR and bins.}
+
+\ph{Paragraph 5 (meta-connectivity): write once results exist.}
+
+\subsection*{Limitations}
+This study is cross-sectional, so age effects describe differences between people.
+The movie data differ from rest and SMT in TR, acquisition (multi-echo) and artefact thresholds, and
+  the timescale bins are defined in TRs.
+Only one atlas was used.
+Sliding windows overlap (step of one TR), so successive speeds are dependent and window length is
+  entangled with the scale of vDFC.
+Surrogate results come from a single random realisation per participant \ph{update when many
+  realisations are available}.
+The seven-network assignment contains overlapping regions \ph{fix or report}.
+\ph{DATA: add the limitation that depends on the final data set and preprocessing (the
+  thesis-lineage and reprocessed pipelines gave different age effects at rest in earlier analyses;
+  decide whether to report this sensitivity).}
+
+\section*{Acknowledgements}
+\ph{Funding.
+Thanks to the collaborators who supplied preprocessed time series, network definitions, scripts and
+  computing resources (named here, not in the author list).}
+
+\section*{Author contributions}
+\ph{One line per author.}
+
+\section*{Conflict of interest}
+\ph{The authors declare no competing financial interests: confirm.}
+
+\bibliography{../common/references_all}
+
+% ---------------------------------------------------------------- FIGURES AND TABLES
+\newpage
+\section*{Figure legends}
+\noindent\textbf{Figure 1.}
+\textbf{Calculation of vDFC.}
+Sliding windows of $W$ TRs over regional BOLD time series give FC matrices; vDFC is one minus the
+  correlation between consecutive FC matrices.
+\ph{Regenerate with the final atlas or label as an illustration.}\\[0.5em]
+\noindent\textbf{Figure 2.}
+\textbf{Median vDFC versus age.}
+Rows: rest, SMT, movie; columns: short, medium, long timescale; lines are linear fits; Pearson $r$
+  and $p$ in each panel.
+\ph{Draft panel (thesis lineage).}\\[0.5em]
+\noindent\textbf{Figure 3.}
+\textbf{Age correlations for empirical data and for coherent and incoherent surrogates.}
+\ph{The bars show Pearson correlations, but the draft figure is labelled ``Spearman'' and its colour
+  legend differs from the thesis caption: relabel.
+Add intervals over many surrogate realisations.}\\[0.5em]
+\noindent\textbf{Figure 4.}
+\textbf{Distributions of median vDFC by age group.}
+Rain-cloud plots for each task and timescale with significance markers.
+\ph{Draft panel (thesis lineage).}\\[0.5em]
+\noindent\textbf{Figure 5.}
+\textbf{Median vDFC of seven networks by age group (short timescale).}
+Violin plots with significance markers for each task.
+\ph{Draft panel (thesis lineage).}
+
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.8\textwidth]{figures/fig1_vdfc_schematic.jpg}
+  \caption{\textbf{Calculation of vDFC.} \ph{See legend.}}\label{fig:schematic}
+\end{figure}
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.95\textwidth]{figures/fig2_age_scatter_empirical_median_vdfc.png}
+  \caption{\textbf{Median vDFC versus age.} \ph{See legend.}}\label{fig:scatter}
+\end{figure}
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.95\textwidth]{figures/fig3_correlation_empirical_coherent_incoherent.png}
+  \caption{\textbf{Age correlations: empirical and surrogate data.}
+  \ph{See legend.}}\label{fig:surr}
+\end{figure}
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.95\textwidth]{figures/fig4_raincloud_age_groups_all_windows.png}
+  \caption{\textbf{Distributions by age group.} \ph{See legend.}}\label{fig:raincloud}
+\end{figure}
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.95\textwidth]{figures/fig5_subnetworks_short_median_vdfc.png}
+  \caption{\textbf{Seven networks by age group (short timescale).}
+  \ph{See legend.}}\label{fig:subnet}
+\end{figure}
+
+\input{tables_paper2.tex}
+
+\newpage
+\section*{Supplementary material}
+\begin{figure}[ht]\centering
+  \includegraphics[width=0.95\textwidth]{figures/figS1_subnetworks_medium_median_vdfc.png}
+  \caption{\textbf{Supplementary Figure.
+  Seven networks by age group (medium timescale).}
+  \ph{Draft panel (thesis lineage).}}\label{fig:ssubnet}
+\end{figure}
+
+\end{document}

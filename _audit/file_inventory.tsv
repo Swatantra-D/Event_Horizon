@@ -1,0 +1,543 @@
+path	bytes	mtime	tracked	first_commit	last_commit	last_commit_msg
+.gitignore	51	2025-10-31	Y	2025-10-31	2025-10-31	updates before pull and scripts changes
+.gitmodules	123	2025-03-07	Y	2025-03-07	2025-03-07	updates
+140391.err	320	2025-08-27	Y	2025-08-27	2025-08-27	HPC Script updates
+140391.log	294	2025-08-27	Y	2025-08-27	2025-08-27	HPC Script updates
+Event_horizon_public/.git	45	2025-03-07	N			
+Event_horizon_public/LICENSE	11357	2025-03-07	N			
+Event_horizon_public/README.md	67	2025-03-07	N			
+Event_horizon_public/conn_preproc_denoise.m	5373	2025-03-07	N			
+HPC_scripts/bash_files/Untitled-1.yaml	9905	2026-02-22	Y	2025-02-22	2026-04-04	added plotting scripts
+HPC_scripts/logs/log_notebook.txt	2445	2025-02-25	Y	2025-02-24	2025-02-24	added logs
+HPC_scripts/mat_files/Middle_age_preproc.m	5376	2025-03-11	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/mat_files/conn_all_final.m	5708	2025-03-07	Y	2025-02-22	2025-03-07	updated the last corrected version for preproc_denoise
+HPC_scripts/mat_files/conn_all_final_resting.m	5697	2025-08-27	Y	2025-08-27	2025-08-27	HPC Script updates
+HPC_scripts/mat_files/conn_all_final_resting_Jeet_server.m	5710	2025-08-27	Y	2025-08-27	2025-08-27	HPC Script updates
+HPC_scripts/mat_files/conn_allsub_preproc.m	5376	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/mat_files/conn_batch_allsub.m	2012	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/mat_files/one_sub_connbatch.m	2347	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/mat_files/script.txt	0	2025-08-27	Y	2025-08-27	2025-08-27	HPC Script updates
+HPC_scripts/mat_files/twenty_sub_connbatch.m	2721	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/py_files/boundary_evoked_psc.py	2290	2025-02-26	Y	2025-02-22	2025-02-26	updates of boundary_psc
+HPC_scripts/py_files/parcellation_PMN.py	2750	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/sh_files/conn_batch.sh	511	2025-08-27	Y	2025-02-22	2025-08-27	HPC Script updates
+HPC_scripts/sh_files/conn_batch_new_test.sh	489	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/sh_files/copy_move_middleage.sh	1042	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/sh_files/copy_sub_data.sh	1793	2025-08-27	Y	2025-08-27	2025-08-27	HPC Script updates
+HPC_scripts/sh_files/datalad_get_all.sh	0	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/sh_files/fmriprep_allsub_slurm.sh	1475	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/sh_files/fmriprep_allsub_slurm_small_mov.sh	1474	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/sh_files/fmriprep_swarm_small.sh	0	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/sh_files/one_sub_conn_batch.sh	597	2025-02-25	Y	2025-02-22	2025-02-22	organized folders
+HPC_scripts/sh_files/parcellation_python.sh	392	2025-02-25	Y	2025-02-22	2025-02-22	updated folder structure for HPC
+LEiDA_results.mat	2316319	2025-12-03	N			
+LICENSE	7048	2024-05-29	Y	2024-05-29	2024-05-29	Initial commit
+Leida/LEiDA/Aging_data.mat	15293978	2025-12-03	N			
+Leida/LEiDA/LEiDA/AAL_labels.mat	684	2025-12-03	N			
+Leida/LEiDA/LEiDA/LEiDA.m	11762	2025-12-04	N			
+Leida/LEiDA/LEiDA/LEiDA_results.mat	2316288	2025-12-03	N			
+Leida/LEiDA/LEiDA/aal_cog.txt	2950	2025-12-03	N			
+Leida/LEiDA/LEiDA/example_BOLD.mat	1209484	2025-12-03	N			
+Leida/LEiDA/LEiDA/permutation_htest2_np.m	7692	2025-12-03	N			
+Leida/LEiDA/LEiDA/plot_nodes_in_cortex.m	2068	2025-12-03	N			
+Leida/LEiDA/LEiDA_Cluster.m	1950	2025-12-03	N			
+Leida/LEiDA/LEiDA_Clusters.mat	652021	2025-12-03	N			
+Leida/LEiDA/LEiDA_Toolbox_Matlab_May2025.zip	18554967	2025-12-03	N			
+Leida/LEiDA/LEiDA_analysis.m	1871	2025-12-03	N			
+Leida/LEiDA/LEiDA_data.m	2512	2025-12-03	N			
+Leida/LEiDA/LEiDA_results.mat	2310012	2025-12-03	N			
+Leida/LEiDA/MNI152_T1_10mm_brain_mask.nii	28864	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/AAL3D.mat	42651	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/AAL_labels.mat	684	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Anatomical_Labels.fig	114989	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/BMRQ_for_analysis_Oct_exp.xlsx	8554	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/BMRQ_p_values_Switch_1206_exp.m	2009	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/BMRQ_pvalues_Dec2018_1206_exp.m	2564	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/BMRQ_scores.mat	14651	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/FCSwitching.m	4360	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/LEiDA_results_v6.mat	5474237	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/LEiDA_v6.m	11209	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/MNI152_T1_2mm_brain_mask.nii	902981	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Plot_p_values.m	5697	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s11_total90AAL.txt	538444	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s12_total90AAL.txt	538305	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s13_total90AAL.txt	538380	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s14_total90AAL.txt	538234	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s15_total90AAL.txt	538373	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s16_total90AAL.txt	538398	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s17_total90AAL.txt	538291	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s18_total90AAL.txt	538378	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s19_total90AAL.txt	538336	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s20_total90AAL.txt	538310	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s21_total90AAL.txt	538214	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s22_total90AAL.txt	538333	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s23_total90AAL.txt	538326	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s24_total90AAL.txt	538440	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s25_total90AAL.txt	538328	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s26_total90AAL.txt	538330	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/Pre_s28_total90AAL.txt	538302	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/SES_p_values_1206.m	1275	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/SwitchingData.mat	2893	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/T_paradigm.mat	212	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/VecLvsNL.mat	208	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/aal_cog.txt	2950	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/arrow3.m	35102	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/permutation_htest2_np.m	7689	2025-12-03	N			
+Leida/LEiDA/MUSIC_preadolescents/vector_learned_notlearned.xlsx	8874	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/AAL_labels.mat	684	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Bars_nodes_States.m	735	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/CaptureFigVid.asv	7331	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/CaptureFigVid.m	4797	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/CaptureFigVid_Example.m	537	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/Thumbs.db	10752	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/WellMadeVid.mp4	656075	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/WellMadeVid.png	14918	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/html/CaptureFigVid_Example.html	5536	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/html/CaptureFigVid_Example.png	3822	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/html/CaptureFigVid_Example_01.png	11821	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/html/CaptureFigVid_Example_02.png	10748	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/CaptureFigVid/html/Thumbs.db	39936	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/CaptureFigVid/license.txt	1313	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Entropy.m	2761	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/FCState_okt2018.m	19650	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/FCSwitching_probabilities_okt2018.m	10823	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/FCstate.mp4	6333780	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Figure4_okt_2018.m	7500	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Figure5_okt_2018.m	19052	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Find_switches_for_figure.m	3011	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/LEiDA_cluster.m	1881	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/LEiDA_data.m	3747	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/LR_aal.txt	2107	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/MNI152_T1_10mm_brain_mask.nii	28864	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/MNI152_T1_2mm_brain_mask.nii	902981	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/AAL_DMN_FN_SN.nii.gz	15596	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/DAN.nii.gz	97017	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/DAN_Yeo_to_LEiDA.nii.gz	53795	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/DAN_Yeo_to_LEiDA_bin.nii.gz	10502	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/DMN.nii.gz	121754	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/DMN_Yeo_to_LEiDA.nii.gz	81086	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/DMN_Yeo_to_LEiDA_bin.nii.gz	14945	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/DMN_occipital.gz	18459	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/DMN_occipital.nii.gz	18459	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/FPN.nii.gz	111173	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/FPN_Yeo_to_LEiDA.nii.gz	68834	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/FPN_Yeo_to_LEiDA_bin.nii.gz	12795	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/Occ_DMN_Yeo_to_LEiDA_bin.nii.gz	14945	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/Overlap_Yeo_DMN_LEIDA_DMN_FN_SN.nii.gz	9654	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/Overlap_Yeo_FPN_LEIDA_DMN_FN_SN.nii.gz	9172	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/Somatomotor.nii.gz	98691	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/Striatum.nii.gz	209241	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/Striatum_Yeo_to_LEiDA.nii.gz	32886	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/Striatum_Yeo_to_LEiDA_bin.nii.gz	5533	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/VAN.nii.gz	97238	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/VAN_Yeo_to_LEiDA.nii.gz	52214	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/VAN_Yeo_to_LEiDA_bin.nii.gz	9963	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/Visual.nii.gz	94197	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/lDMN_Yeo_to_LEiDA.nii.gz	81086	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/limbic.nii.gz	85021	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/limbic_Yeo_to_LEiDA.nii.gz	32868	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/limbic_Yeo_to_LEiDA_bin.nii.gz	7334	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/somatomotor_Yeo_to_LEiDA.nii.gz	54381	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/somatomotor_Yeo_to_LEiDA_bin.nii.gz	10031	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/visual_Yeo_to_LEiDA.nii.gz	47126	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Network_templates/visual_Yeo_to_LEiDA_bin.nii.gz	9522	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Plot_BOLD_ClusterBlocks.m	4063	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Supplementary_figure_6.m	1010	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/Vmake.m	87	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/aal_cog.txt	2950	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/adif.m	81	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/bandpass.m	630	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/barwitherr/barwitherr.m	6062	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/barwitherr/license.txt	1317	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/barwitherr/mult_comp_perm_t1/license.txt	1312	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/barwitherr/mult_comp_perm_t1/mult_comp_perm_t1.m	14630	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/convert_back_to_time.m	634	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/cylinder1.m	1289	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/demean.m	415	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/permutation_htest2_np.m	8435	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/permutation_htest_np_paired.m	8147	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/plot_nodes_in_cortex.m	2042	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/plot_nodes_in_cortex_new.m	3564	2025-12-03	N			
+Leida/LEiDA/Remission from Major Depression/video.m	526	2025-12-03	N			
+Leida/LEiDA/Static_FC.mat	59049	2025-12-03	N			
+Leida/LEiDA/aal_cog.txt	2950	2025-12-03	N			
+Leida/LEiDA/adif.m	81	2025-12-03	N			
+Leida/LEiDA/demean.m	415	2025-12-03	N			
+Leida/LEiDA/dunns.m	690	2025-12-03	N			
+Leida/LEiDA/plot_nodes_in_cortex.m	2042	2025-12-03	N			
+Leida/LEiDA/readme.txt	1243	2025-12-03	N			
+Leida/LEiDA/readme.txt~	994	2025-12-03	N			
+Leida/LEiDA_results.mat	2316522	2025-12-03	N			
+Log_notebooks/First_set_of_tasks_June.md	437	2024-06-28	Y	2024-05-29	2024-09-28	added all folders
+Log_notebooks/Important_brain_regions.md	20	2024-09-28	Y	2024-09-28	2024-09-28	log notebook update & addition of bold_vis notebook
+Log_notebooks/Preprocessing_logs.txt	2	2025-02-25	Y	2025-02-24	2025-02-24	added logs
+Log_notebooks/Work_list1.md	306	2024-09-28	Y	2024-09-28	2024-09-28	log notebook update & addition of bold_vis notebook
+Log_notebooks/Work_list_2.md	688	2024-12-06	Y	2024-09-28	2024-12-03	added next work list, and  fc_analysis_file
+Log_notebooks/Work_next_03122024.txt	1109	2025-02-03	Y	2024-12-03	2025-02-03	updates
+Naturalustic_Data_Analysis/Getting_started.ipynb	30998	2024-06-10	Y	2024-06-10	2024-06-10	regular update
+Naturalustic_Data_Analysis/naturalistic_dart.py	0	2024-05-30	Y	2024-09-28	2024-09-28	added new folder work
+README.md	67	2024-05-30	Y	2024-05-29	2024-05-30	added partial memolab r and py(converted) files and naturalistic empty file
+Work/%% This script runs DENOISING ONLY on yo.txt	1693	2026-06-30	Y	2026-08-24	2026-08-24	added scripts
+Work/AAL2_subnet_sumanda.txt	2533	2026-01-20	Y	2026-02-05	2026-02-05	added plotting matlab scripts
+Work/ALTERNATIVES_NO_MOTION.md	10498	2026-03-25	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/ANALYSIS_DOCUMENTATION.md	10608	2026-03-20	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/BOLD_fromK_20sub.ipynb	3541	2026-01-21	Y	2024-09-28	2026-02-05	added plotting matlab scripts
+Work/Bold_vis_diffregions.ipynb	2027059	2025-12-21	Y	2024-09-28	2025-08-11	new updates
+Work/Boundary_evoked_activity_change.ipynb	8553	2025-06-19	Y	2025-02-21	2025-06-19	dfc update
+Work/Calculate_idFC copy.m	10718	2026-01-07	Y	2026-01-03	2026-02-05	added plotting matlab scripts
+Work/Calculate_idFC.m	4618	2025-12-28	Y	2025-12-13	2026-01-03	updates before push
+Work/Data_conversion_to_matlab.ipynb	172129	2026-09-14	Y	2025-08-19	2026-08-24	added scripts
+Work/EventsBYDCopy.csv	2249	2025-02-25	Y	2025-02-22	2025-02-22	updated folder structure for HPC
+Work/FC_analysis_from_Young111_Oold98.ipynb	5799257	2025-12-21	Y	2024-12-03	2026-01-03	updates before push
+Work/FC_graph1a1.ipynb	3213024	2025-10-31	Y	2025-03-19	2025-07-31	updates
+Work/FC_testing_movie_vs_resting.ipynb	47374	2025-09-17	Y	2025-09-22	2025-09-22	updated codes and plots
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/GAMM_global_ SC_age.R	4212	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/GAMM_vdfc_BOLD_amp.R	10420	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/GAMM_vdfc_SC_age_interaction_models.R	2313	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/GAMM_vdfc_SC_age_model_comparisions.R	6233	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/GAMM_vdfc_age.R	6376	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/GAMM_vdfc_age_across_tasks.R	6760	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/GAMM_vdfc_age_across_tasks_with_post_hoc_tests.R	17008	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/thesis_final_Swatantra.pdf	3216910	2026-10-21	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/vdfc_HCP/01_vdfc_mean_histograms.png	222903	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/vdfc_HCP/01_vdfc_median_histograms.png	201361	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/vdfc_HCP/01_vdfc_sd_histograms.png	212836	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/vdfc_HCP/02_BOLD_amplitude_histograms.png	106082	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/vdfc_SC_relation_across_tasks.R	4600	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/vdfc_central_tendency_scf400_dswau_2026-09-18_11-23-36.csv	497855	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/vdfc_central_tendency_wide_format.csv	219792	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/vdfc_mean_short_with_BOLD_amp.R	1209	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/vdfc_mean_short_with_BOLD_amp.csv	70042	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/Analysis_by_Pratika/vdfc_wide_format.R	1025	2026-10-22	N			
+Work/Gamm_model_codes_and_presentations/GAMM_vDFC_Age_relation_Short_WL.R	8134	2026-10-21	N			
+Work/Gamm_model_codes_and_presentations/GAMM_vDFC_mean_BOLD_relation.R	6983	2026-10-21	N			
+Work/Gamm_model_codes_and_presentations/vDFC GAMM Analysis (2).pptx	2573190	2026-10-21	N			
+Work/Gamm_model_codes_and_presentations/vDFC_HCP GAMM Analysis.pptx	17369539	2026-10-21	N			
+Work/GetBOLD.ipynb	2552356	2024-09-28	Y	2024-09-28	2024-09-28	log notebook update & addition of bold_vis notebook
+Work/HMM_States_analysis.ipynb	120237	2025-11-08	Y	2025-06-19	2025-08-19	updates
+Work/MOVE_SCRIPT_README.md	4622	2026-06-17	Y	2026-06-25	2026-06-25	added scripts
+Work/Parcellation_TS_allroi.ipynb	1665082	2025-06-19	Y	2025-03-09	2025-06-19	dfc update
+Work/Plots_new_data copy.ipynb	6642055	2025-11-23	Y	2025-09-22	2025-12-13	vdfc calculations
+Work/Plots_new_data.ipynb	5775504	2025-09-11	Y	2025-08-19	2025-09-14	updates before pull and scripts changes
+Work/QUICK_COMPARISON.md	9533	2026-03-25	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/QUICK_START_GUIDE.md	12138	2026-03-20	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/SECTION_2_3_EXPLANATION.md	12074	2026-04-01	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/Testing_bids_camcan.ipynb	11140	2024-10-20	Y	2024-11-28	2024-11-28	Added the new codes 28/11/2024
+Work/Untitled-1.ipynb	97709	2026-04-02	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/Untitled-1.m	2401	2026-09-13	Y	2026-04-04	2026-10-22	updates before push
+Work/Untitled-3.ipynb	2281431	2026-04-04	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/V_dFC_central_tendency_output copy.m	6322	2026-08-19	Y	2026-08-24	2026-08-24	added scripts
+Work/V_dFC_central_tendency_output.m	16829	2026-06-30	Y	2026-04-04	2026-08-24	added scripts
+Work/V_dFC_central_tendency_output_single_task.m	3463	2026-09-19	Y	2026-10-22	2026-10-22	updates before push
+Work/aalign_subjects_TS.m	2629	2026-09-03	Y	2026-10-22	2026-10-22	updates before push
+Work/adif.m	87	2025-12-05	Y	2025-12-13	2025-12-13	vdfc calculations
+Work/age_wise_bar_violin_plots.m	13205	2026-05-25	Y	2026-04-04	2026-05-25	paper manuscript tex
+Work/allign_subjectTS_singletask.m	967	2026-09-18	Y	2026-10-22	2026-10-22	updates before push
+Work/amplitude_subject.m	9510	2026-05-19	Y	2026-05-25	2026-05-25	paper manuscript tex
+Work/between_group_and_task_comparisn.m	10212	2026-04-04	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/bids_convert_raw_movie.ipynb	10203	2026-07-30	Y	2025-01-03	2026-08-24	added scripts
+Work/box_plots_mean_vdfc.m	5990	2026-01-17	Y	2025-12-13	2026-02-05	added plotting matlab scripts
+Work/calculate_group_stats.m	966	2025-11-18	Y	2025-12-13	2025-12-13	vdfc calculations
+Work/combined_desikan_mask.nii.gz	49002	2025-03-09	Y	2025-03-09	2025-03-09	changes
+Work/comparism_results	1193	2025-01-26	Y	2025-01-28	2025-01-28	updates
+Work/comparisn.ipynb	2914517	2025-06-19	Y	2025-01-24	2025-06-19	dfc update
+Work/compute_roi_amplitude.m	2656	2026-05-07	Y	2026-05-25	2026-05-25	paper manuscript tex
+Work/conn_all_final_rest_group16_batch.m	4973	2026-07-29	Y	2026-08-24	2026-08-24	added scripts
+Work/conn_all_final_smt_part1_array.sh	578	2026-07-29	Y	2026-08-24	2026-08-24	added scripts
+Work/conn_all_final_smt_part1_batch.m	3887	2026-07-31	Y	2026-08-24	2026-08-24	added scripts
+Work/convert_mat_to_python.py	6278	2026-06-08	Y	2026-06-25	2026-06-25	added scripts
+Work/copy_excluded_subjects.ipynb	1239	2026-06-17	Y	2026-06-25	2026-06-25	added scripts
+Work/copy_excluded_subjects.py	4244	2026-06-17	Y	2026-06-25	2026-06-25	added scripts
+Work/copy_raw_files.ipynb	3552	2024-09-25	Y	2024-09-28	2024-09-28	added new files
+Work/copy_selected_subjects.sh	806	2026-09-13	Y	2026-10-22	2026-10-22	updates before push
+Work/copy_simple.ipynb	1910	2026-06-17	Y	2026-06-25	2026-06-25	added scripts
+Work/copy_simple.py	884	2026-06-17	Y	2026-06-25	2026-06-25	added scripts
+Work/correlate_amplitude_age.m	6938	2026-05-07	Y	2026-05-25	2026-05-25	paper manuscript tex
+Work/dFC_walk_group_analysis.m	16121	2025-06-24	Y	2025-06-30	2025-06-30	updates
+Work/data/Middle_age_PMN_time_series_final.npy	728896	2025-02-06	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/correlation_matrices_gargi.npy	25600128	2025-01-28	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/correlation_matrices_me.npy	25600128	2025-01-28	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/dynamic_fc_old_98_window10tr_stride1.npy	9031808	2024-12-03	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/dynamic_fc_young_111_window10_stride1.npy	10229888	2024-12-03	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/fc_between_boundary_middle_182.npy	1023104	2025-02-05	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/fc_between_boundary_old_5mm_98.npy	894080	2025-02-05	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/fc_between_boundary_young_5mm_111.npy	1023104	2025-02-05	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/fc_event_windows_middle_182.npy	838784	2025-02-05	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/fc_event_windows_non_boundary_middle_182.npy	1023104	2025-02-05	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/fc_event_windows_non_boundary_old_5mm_98.npy	894080	2025-02-03	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/fc_event_windows_non_boundary_young_5mm_111.npy	1023104	2025-02-03	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/fc_event_windows_old_5mm_98.npy	894080	2025-02-05	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/fc_event_windows_young_5mm_111.npy	1023104	2025-02-05	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/middle_age_dswausub_oriPMN_182_time_series.npy	1124160	2025-02-05	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/middle_subjects_age.csv	2351	2025-07-17	Y	2025-07-31	2025-07-31	updates
+Work/data/old_subjects_age.csv	2377	2025-07-17	Y	2025-07-31	2025-07-31	updates
+Work/data/participant_data_CanCANall.csv	39537	2025-08-31	Y	2025-09-22	2025-09-22	updated codes and plots
+Work/data/slurm_job_outs/82436.err	0	2025-03-10	Y	2025-03-10	2025-03-10	added more job logs
+Work/data/slurm_job_outs/82436.log	1774301	2025-03-10	Y	2025-03-10	2025-03-10	added more job logs
+Work/data/slurm_job_outs/87489.out	8871	2025-03-10	Y	2025-03-10	2025-03-10	added parcellation data and job scripts
+Work/data/slurm_job_outs/87494.err	375	2025-03-10	Y	2025-03-10	2025-03-10	added parcellation data and job scripts
+Work/data/slurm_job_outs/87869.err	375	2025-03-19	Y	2025-03-12	2025-03-12	new data
+Work/data/slurm_job_outs/87869.out	196795	2025-03-19	Y	2025-03-12	2025-03-12	new data
+Work/data/slurm_job_outs/job_out_descriptions.txt	118	2025-03-19	Y	2025-03-10	2025-03-12	new data
+Work/data/subject_ids_87494.csv	4898	2025-03-10	Y	2025-03-10	2025-03-10	added parcellation data and job scripts
+Work/data/subject_ids_87581.csv	4898	2025-03-10	Y	2025-03-10	2025-03-10	added timeseries fixed
+Work/data/subject_ids_87869.csv	4898	2025-03-19	Y	2025-03-12	2025-03-12	renames
+Work/data/subject_ids_aPHC.csv	4898	2025-06-19	Y	2025-06-19	2025-06-19	new parcellation data
+Work/data/subject_ids_amy.csv	4898	2025-06-19	Y	2025-06-19	2025-06-19	new parcellation data
+Work/data/subject_ids_desican_all.csv	4898	2025-06-19	Y	2025-06-19	2025-06-19	new parcellation data
+Work/data/subject_ids_desikan_70.csv	4898	2025-08-13	Y	2025-08-19	2025-08-19	updates
+Work/data/subject_ids_desikan_schaefer.csv	4898	2025-08-27	Y	2025-08-27	2025-08-27	HPC Script updates
+Work/data/subject_ids_pmn.csv	4898	2025-06-19	Y	2025-06-19	2025-06-19	new parcellation data
+Work/data/subject_ids_rest_desikan.csv	1127	2025-08-30	Y	2025-08-30	2025-08-30	resting state time_series young old
+Work/data/subjects_age_info.csv	10519	2025-08-21	Y	2025-08-19	2025-08-19	updates
+Work/data/subjects_resting_age_info.csv	2378	2025-08-30	Y	2025-09-10	2025-09-10	updates before pull
+Work/data/subjects_young_very_old_age_info.csv	1381	2025-08-31	Y	2025-09-10	2025-09-10	updates before pull
+Work/data/time_series_aPHC.npy	419324	2025-06-19	Y	2025-06-19	2025-06-19	new parcellation data
+Work/data/time_series_allroi_87494.npy	128	2025-03-10	Y	2025-03-10	2025-03-10	added parcellation data and job scripts
+Work/data/time_series_allroi_87581.npy	7126460	2025-03-10	Y	2025-03-10	2025-03-10	added timeseries fixed
+Work/data/time_series_allroi_87869.npy	7126460	2025-03-19	Y	2025-03-12	2025-03-12	renames
+Work/data/time_series_amy.npy	419324	2025-06-19	Y	2025-06-19	2025-06-19	new parcellation data
+Work/data/time_series_desican_all.npy	3772892	2025-06-19	Y	2025-06-19	2025-06-19	new parcellation data
+Work/data/time_series_desikan_70.npy	29343848	2025-08-12	Y	2025-08-19	2025-08-19	updates
+Work/data/time_series_old.npy	242048	2024-09-12	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/time_series_old.pkl	242080	2024-09-12	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/time_series_old_97_5mmSphereMask_standardizeFalse.npy	1173440	2024-12-07	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/time_series_old_97_5mmSphereMask_standardizePSC.npy	1173440	2024-12-07	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/time_series_old_98_2mmSphereMask.npy	1185536	2024-12-02	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/time_series_pmn.npy	3353696	2025-06-19	Y	2025-06-19	2025-06-19	new parcellation data
+Work/data/time_series_rest_desikan_all.npy	9062048	2025-08-30	Y	2025-08-30	2025-08-30	resting state time_series young old
+Work/data/time_series_young.npy	242048	2024-09-12	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/time_series_young.pkl	242080	2024-09-12	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/time_series_young_111_2mmSphereMask.npy	1342784	2024-12-02	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/time_series_young_111_5mmSphereMask_standardizeFalse.npy	1342784	2024-12-07	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/time_series_young_111_5mmSphereMask_standardizePSC.npy	1342784	2024-12-07	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/timeseries_gargi.npy	12096128	2025-01-28	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/timeseries_me.npy	12352128	2025-01-28	Y	2025-02-26	2025-02-26	rearrangement
+Work/data/vdfc_raincloud_Long_window.png	1038241	2026-04-04	Y	2026-10-22	2026-10-22	updates before push
+Work/data/vdfc_raincloud_Medium_window.png	928049	2026-04-04	Y	2026-10-22	2026-10-22	updates before push
+Work/data/vdfc_raincloud_Short_window.png	823388	2026-04-04	Y	2026-10-22	2026-10-22	updates before push
+Work/data/vdfc_raincloud_between_age_groups.png	2507566	2026-04-04	Y	2026-10-22	2026-10-22	updates before push
+Work/data/vdfc_raincloud_combined_all_windows.png	1680861	2026-04-04	Y	2026-10-22	2026-10-22	updates before push
+Work/data/vdfc_raincloud_improved_Long_window.png	568459	2026-04-04	Y	2026-10-22	2026-10-22	updates before push
+Work/data/vdfc_raincloud_improved_Medium_window.png	570476	2026-04-04	Y	2026-10-22	2026-10-22	updates before push
+Work/data/vdfc_raincloud_improved_Short_window.png	541276	2026-04-04	Y	2026-10-22	2026-10-22	updates before push
+Work/data/vdfc_raincloud_improved_between_age_groups.png	3609637	2026-04-04	Y	2026-10-22	2026-10-22	updates before push
+Work/data/vdfc_raincloud_improved_between_age_groups_20260404172750.png	3118283	2026-04-04	Y	2026-10-22	2026-10-22	updates before push
+Work/data/young_subjects_age.csv	2364	2025-07-17	Y	2025-07-31	2025-07-31	updates
+Work/detrend_data.ipynb	3265874	2026-06-29	Y	2025-11-10	2026-08-24	added scripts
+Work/dfc_get_speeds_server.m	3781	2025-11-04	Y	2025-11-10	2025-11-10	changes and addition of vdfc analysis files
+Work/dfc_speed_analysis_movie_all.m	52674	2025-10-23	Y	2025-09-22	2025-10-31	updates before pull and scripts changes
+Work/dfc_speed_analysis_movie_all_sumansdata.m	57555	2025-12-17	Y	2025-10-31	2025-11-10	changes and addition of vdfc analysis files
+Work/dfc_speed_analysis_resting_all.m	52220	2025-10-14	Y	2025-09-22	2025-10-31	updates before pull and scripts changes
+Work/dfc_speed_graph.asv	104574	2025-10-31	Y	2025-06-30	2025-09-10	updates before pull
+Work/dfc_speed_graph.m	107315	2025-10-31	Y	2025-06-30	2025-09-10	updates before pull
+Work/dfc_speed_graph_copy.m	72284	2025-08-14	Y	2025-08-19	2025-08-19	updates
+Work/dfc_speed_graph_resting.m	14777	2025-09-21	Y	2025-09-10	2025-09-22	updated codes and plots
+Work/dfc_speeds_server_extract.m	14512	2025-12-04	Y	2025-09-22	2025-09-22	updated codes and plots
+Work/dynamics_FC_and_more.ipynb	177700	2025-10-31	Y	2025-05-02	2025-08-19	updates
+Work/entropy_ttest_results.csv	5390	2025-06-04	Y	2025-06-04	2025-06-04	changes
+Work/entropy_ttest_results2.csv	410	2025-06-04	Y	2025-06-04	2025-06-04	changes
+Work/event_boundary_vdfc_speeds.ipynb	0	2026-06-03	Y	2026-06-25	2026-06-25	added scripts
+Work/event_evoked_activity_graph_a1.ipynb	15061710	2025-10-31	Y	2025-03-19	2025-07-15	vDFC_speed analysis update
+Work/event_evoked_activity_graph_a1_suman.ipynb	17235040	2025-11-23	Y	2025-12-13	2025-12-13	vdfc calculations
+Work/fft.m	2900	2026-09-13	Y	2026-10-22	2026-10-22	updates before push
+Work/fft_singletask.m	2621	2026-09-18	Y	2026-10-22	2026-10-22	updates before push
+Work/figure1.m	3222	2025-11-23	Y	2025-12-13	2025-12-13	vdfc calculations
+Work/find_excluded_subs.ipynb	12948	2026-08-18	Y	2026-06-25	2026-08-24	added scripts
+Work/get_age_groups.ipynb	2828	2026-05-07	Y	2025-02-01	2026-05-25	paper manuscript tex
+Work/getting_data_for_preproc.ipynb	975	2025-06-19	Y	2024-09-28	2025-06-19	dfc update
+Work/glm_events_between_events copy.ipynb	3222701	2025-06-19	Y	2025-05-02	2025-06-19	dfc update
+Work/glm_events_between_events.ipynb	3254467	2025-10-31	Y	2025-04-06	2025-07-31	updates
+Work/ivdfc_analysis.m	14103	2026-01-06	Y	2025-12-13	2026-02-05	added plotting matlab scripts
+Work/load_age_metadata.m	4022	2026-05-07	Y	2026-05-25	2026-05-25	paper manuscript tex
+Work/long_window_age_vs_vdfc_scatter_all_groups_scatter.png	5047	2025-09-21	Y	2025-09-22	2025-09-22	updated codes and plots
+Work/mat2py.ipynb	8024	2026-06-08	Y	2026-06-25	2026-06-25	added scripts
+Work/matlab_to_numpy.m	6644	2026-06-08	Y	2026-06-25	2026-06-25	added scripts
+Work/medium_window_age_vs_vdfc_scatter_all_groups_scatter.png	5047	2025-09-21	Y	2025-09-22	2025-09-22	updated codes and plots
+Work/merge_time_sereis_to_get_bold.m	1863	2024-10-17	Y	2024-09-28	2024-11-28	Added the new codes 28/11/2024
+Work/merged_data.pkl	23709743	2026-06-08	Y	2026-06-25	2026-06-25	added scripts
+Work/metadata_conversion.ipynb	39760	2025-11-24	Y	2025-11-10	2025-11-10	changes and addition of vdfc analysis files
+Work/missing_subjects.txt	750	2026-08-06	Y	2026-08-24	2026-08-24	added scripts
+Work/move_excluded_subjects.ipynb	8008	2026-06-17	Y	2026-06-25	2026-06-25	added scripts
+Work/move_excluded_subjects.ps1	3143	2026-06-17	Y	2026-06-25	2026-06-25	added scripts
+Work/move_excluded_subjects.py	8652	2026-06-17	Y	2026-06-25	2026-06-25	added scripts
+Work/move_excluded_subjects.sh	2826	2026-06-17	Y	2026-06-25	2026-06-25	added scripts
+Work/movie_vdfc.m	3792	2025-12-17	Y	2025-12-13	2026-01-03	updates before push
+Work/new_preprocessing_denoising.m	5113	2026-09-13	Y	2026-10-22	2026-10-22	updates before push
+Work/nilearn_image_merge_test.ipynb	17429	2024-12-06	Y	2024-11-28	2024-12-09	updated the data with 100 voxel per ROI instead of 1
+Work/nilearn_imgage_merg_alldata.ipynb	21201	2025-11-24	Y	2024-11-28	2025-12-13	vdfc calculations
+Work/normalize_amplitude.m	4800	2026-05-07	Y	2026-05-25	2026-05-25	paper manuscript tex
+Work/parcellation_PMN.py	1929	2025-06-06	Y	2025-02-13	2025-02-13	updates
+Work/parcellation_PMN_TS.ipynb	852236	2026-08-13	Y	2025-02-25	2026-08-24	added scripts
+Work/parcellation_all.py	3121	2025-03-20	Y	2025-03-10	2025-03-10	updates
+Work/parcellation_all_Resting_state.py	4259	2025-08-30	Y	2025-08-28	2025-08-30	resting state time_series young old
+Work/parcellation_all_Schefar.py	4220	2025-08-27	Y	2025-08-12	2025-08-27	HPC Script updates
+Work/parcellation_all_new.py	4743	2025-06-19	Y	2025-06-19	2025-06-19	new parcellation data
+Work/parcellation_excluding_extreme_movement_subs.py	7557	2026-09-15	Y	2026-10-22	2026-10-22	updates before push
+Work/parcellation_ranganath.ipynb	2145922	2025-10-31	Y	2025-02-26	2025-08-19	updates
+Work/parcellation_rest_multi.py	6475	2026-08-15	Y	2026-08-24	2026-08-24	added scripts
+Work/participant_gender_ext.ipynb	19506	2026-09-14	Y	2026-04-04	2026-10-22	updates before push
+Work/participant_info_merge.ipynb	10492	2026-08-31	Y	2026-10-22	2026-10-22	updates before push
+Work/plot_amplitude_vs_age.m	8231	2026-05-07	Y	2026-05-25	2026-05-25	paper manuscript tex
+Work/plot_dist_final copy.m	9933	2026-04-05	Y	2026-05-25	2026-05-25	paper manuscript tex
+Work/plot_dist_final.m	10726	2026-04-08	Y	2026-04-05	2026-05-25	paper manuscript tex
+Work/plot_subnetwork_dist.m	18638	2026-04-06	Y	2026-05-25	2026-05-25	paper manuscript tex
+Work/plot_tasks_groups_.ipynb	4053693	2026-09-14	Y	2026-05-25	2026-10-22	updates before push
+Work/plot_timeseries_first_subject.m	5574	2026-01-19	Y	2026-02-05	2026-02-05	added plotting matlab scripts
+Work/plot_vdfc_all_subnetworks.m	10717	2026-02-13	Y	2026-02-05	2026-04-04	added plotting scripts
+Work/plot_vdfc_all_subnetworks_binned.m	13845	2026-04-06	Y	2026-04-04	2026-05-25	paper manuscript tex
+Work/plot_vdfc_all_subnetworks_window_binned.m	10691	2026-02-05	Y	2026-02-05	2026-02-05	added plotting matlab scripts
+Work/plot_vdfc_between_tasks_comparisn.m	17817	2026-03-06	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/plot_vdfc_between_tasks_comparisn_new.m	17817	2026-03-06	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/plot_vdfc_correlation_and_groups.m	12212	2026-02-05	Y	2026-02-05	2026-04-04	added plotting scripts
+Work/plot_vdfc_correlation_and_three_groups copy.m	11503	2026-01-29	Y	2026-02-05	2026-02-05	added plotting matlab scripts
+Work/plot_vdfc_correlation_mean_and_three_groups.m	15008	2026-02-25	Y	2026-02-05	2026-04-04	added plotting scripts
+Work/plot_vdfc_correlation_mean_binned_windows copy.m	18087	2026-04-05	Y	2026-04-04	2026-04-05	added plotting scripts
+Work/plot_vdfc_correlation_mean_binned_windows.m	11581	2026-02-11	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/preprocessing_practice.ipynb	5263	2024-11-03	Y	2024-11-28	2024-11-28	Added the new codes 28/11/2024
+Work/recreate_figure2_angular_stability.m	9464	2026-09-15	Y	2026-10-22	2026-10-22	updates before push
+Work/rough.m	0	2026-01-17	Y	2025-12-13	2025-12-13	vdfc calculations
+Work/run_amplitude_analysis_pipeline.m	11587	2026-05-07	Y	2026-05-25	2026-05-25	paper manuscript tex
+Work/script.md	0	2026-07-01	Y	2026-08-24	2026-08-24	added scripts
+Work/short_window_age_vs_vdfc_scatter_all_groups_scatter.png	5047	2025-09-21	Y	2025-09-22	2025-09-22	updated codes and plots
+Work/subject_ids_movie_data_2026-06-25_19-34-59.csv	6472	2026-06-25	Y	2026-08-24	2026-08-24	added scripts
+Work/submit_conn_all_final_smt_part1_array.sh	572	2026-07-29	Y	2026-08-24	2026-08-24	added scripts
+Work/subplots_per_groups.m	10240	2025-11-18	Y	2025-12-13	2025-12-13	vdfc calculations
+Work/t-SNE_vdfc_movie_rest.ipynb	1102	2025-10-19	Y	2025-10-31	2025-10-31	updates before pull and scripts changes
+Work/test.ipynb	99678	2025-10-31	Y	2024-11-28	2025-08-19	updates
+Work/test_mask.ipynb	693755	2025-12-21	Y	2025-06-04	2026-01-03	updates before push
+Work/test_packages.ipynb	248793	2025-02-26	Y	2025-02-26	2025-02-26	tests with parcellation
+Work/test_scatter_fit_script.m	0	2026-01-17	Y	2026-02-05	2026-02-05	added plotting matlab scripts
+Work/time_series_movie_data_2026-06-25_19-34-59.mat	69819888	2026-06-25	N			
+Work/v_dfc_central_tendency_add_ageSex.ipynb	395343	2026-09-14	Y	2026-08-24	2026-10-22	updates before push
+Work/vd_FC_lme_swat_note.md	105	2026-03-28	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/vdfc_age_group_ks_test_summary.csv	1902	2026-04-08	Y	2026-04-04	2026-05-25	paper manuscript tex
+Work/vdfc_age_vs_median_by_window_and_file.png	1509508	2026-07-02	Y	2026-08-24	2026-08-24	added scripts
+Work/vdfc_analysis.ipynb	650597	2026-09-28	Y	2026-08-24	2026-10-22	updates before push
+Work/vdfc_analysis_single_task.ipynb	620927	2026-09-19	Y	2026-10-22	2026-10-22	updates before push
+Work/vdfc_and_MC_extraction.m	4643	2026-08-24	Y	2026-08-24	2026-08-24	added scripts
+Work/vdfc_extraction_local.m	5103	2026-08-19	Y	2026-02-05	2026-08-24	added scripts
+Work/vdfc_extraction_sub_networks.m	5794	2026-04-06	Y	2026-02-05	2026-05-25	paper manuscript tex
+Work/vdfc_extraction_v2.m	2579	2026-09-18	Y	2026-10-22	2026-10-22	updates before push
+Work/vdfc_fig4_aging_analysis.ipynb	31406	2026-04-02	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/vdfc_fit_graph.asv	64873	2025-12-08	Y	2025-12-13	2025-12-13	vdfc calculations
+Work/vdfc_fit_graph.m	67032	2026-01-29	Y	2025-11-10	2026-02-05	added plotting matlab scripts
+Work/vdfc_ks_test_summary.csv	1698	2026-04-04	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/vdfc_lme_analysis.R	11783	2026-03-20	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/vdfc_lme_analysis.m	12152	2026-03-20	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/vdfc_lme_analysis_NO_MOTION.R	11205	2026-03-25	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/vdfc_lme_analysis_NO_MOTION.m	40506	2026-04-04	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/vdfc_phase_.md	327	2026-03-27	Y	2026-04-04	2026-04-04	added plotting scripts
+Work/vdfc_valuescalculation.m	2714	2025-10-31	Y	2025-10-31	2025-10-31	updates before pull and scripts changes
+Work/vidfc_central_tendency.m	2891	2026-08-21	Y	2026-08-24	2026-08-24	added scripts
+Work/vidfc_check_age_corr.m	2380	2026-08-21	Y	2026-08-24	2026-08-24	added scripts
+Work/vidfc_compact_MC.m	5067	2026-08-24	Y	2026-10-22	2026-10-22	updates before push
+Work/vidfc_extraction copy.m	2755	2026-09-14	Y	2026-10-22	2026-10-22	updates before push
+Work/vidfc_extraction.m	2907	2026-08-24	Y	2026-08-24	2026-08-24	added scripts
+Work/vidfc_old_subjects_and_ifc_correlations.m	4589	2026-09-15	Y	2026-10-22	2026-10-22	updates before push
+Work/vidfc_server.m	2079	2026-08-20	Y	2026-08-24	2026-08-24	added scripts
+Work/vidfc_to_MC.m	3827	2026-08-24	Y	2026-10-22	2026-10-22	updates before push
+cam-cann_memolab.R	5848	2024-06-03	Y	2024-05-30	2024-06-10	regular update
+codeforproject2/AIC_plot.m	931	2024-06-20	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/README.md	18	2025-02-28	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/SD_Notes.md	190	2025-02-28	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/adif.m	81	2025-12-05	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/calc_dom_subspaces.m	2191	2024-06-20	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/calc_stochastic_charac.m	897	2025-12-21	Y	2024-09-28	2026-01-03	updates before push
+codeforproject2/calc_temp_stability.m	2872	2024-06-20	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/demean.m	391	2024-06-20	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/entropy_plot_errorbar.m	2057	2024-06-20	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/fro_ent_violin.m	1473	2024-06-20	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/frobenius_entropy_calc.m	814	2024-06-20	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/mahal1.m	1561	2026-09-15	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/readme.txt	2555	2024-06-20	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/run_temporal_dynamics.m	5046	2026-09-15	Y	2026-10-22	2026-10-22	updates before push
+codeforproject2/violin.m	9013	2024-06-20	Y	2024-09-28	2024-09-28	added new files
+codeforproject2/zscore_conversion.m	698	2024-06-20	Y	2024-09-28	2024-09-28	added new files
+copied_subjects.log	7059	2025-08-27	Y	2025-08-27	2025-08-27	HPC Script updates
+copy.err	0	2025-08-27	Y	2025-08-27	2025-08-27	HPC Script updates
+dFCwalk-main/BuildAgeGroupHistograms.m	1463	2025-12-08	Y	2025-12-13	2025-12-13	vdfc calculations
+dFCwalk-main/BuildAgeGroupHistograms_3Groups.m	1753	2026-01-21	Y	2026-02-05	2026-02-05	added plotting matlab scripts
+dFCwalk-main/BuildMultiSpeedHistogram.m	4307	2025-11-06	Y	2025-10-31	2025-10-31	updates before pull and scripts changes
+dFCwalk-main/BuildSpeedHistogram.m	1963	2025-11-12	Y	2025-06-19	2025-11-10	changes and addition of vdfc analysis files
+dFCwalk-main/DFA_fun.m	1881	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/ExtractTrimerStrengths.m	1658	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/LICENSE	7048	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/Matrix2Vec.m	448	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/Mutual_Information_Labels.m	1766	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/PhaseRand_surrogates.m	2791	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/Pick_MCModuleStream.m	1422	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/Pick_StarStream.m	1613	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/Pick_SubgraphStream.m	1589	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/PlotAgeGroupDistributions.m	2309	2025-10-08	Y	2025-10-31	2025-10-31	updates before pull and scripts changes
+dFCwalk-main/PlotAgeGroupsHistograms_3Groups.m	1618	2026-04-05	Y	2026-02-05	2026-04-05	added plotting scripts
+dFCwalk-main/PlotAllAgeGroupsHistograms.m	1499	2025-11-12	Y	2025-12-13	2025-12-13	vdfc calculations
+dFCwalk-main/PlotAllThreeAgeGroupsHistograms.m	3473	2026-01-21	Y	2026-02-05	2026-02-05	added plotting matlab scripts
+dFCwalk-main/PlotSpeedHisto.m	353	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/README.md	3022	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/TS2FC.m	934	2025-11-03	Y	2025-06-19	2025-11-10	changes and addition of vdfc analysis files
+dFCwalk-main/TS2dFCstream.m	2577	2025-11-03	Y	2025-06-19	2025-11-10	changes and addition of vdfc analysis files
+dFCwalk-main/TS2eFC.m	588	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/Which_Link_ThisMCIndex.m	520	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/Which_MCIndex_ThisLink.m	573	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/Which_StreamIndex_ThisLink.m	721	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/Which_StreamIndices_ThisMCmodule.m	2013	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/community_louvain.m	7785	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/dFC_Speeds.m	2001	2025-11-03	Y	2025-06-19	2025-11-10	changes and addition of vdfc analysis files
+dFCwalk-main/dFCstream2MC.m	4123	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/dFCstream2dFC.m	736	2025-06-18	Y	2025-06-19	2025-06-19	New changes and dFC walk codes matlab
+dFCwalk-main/reshapedFCstream.m	357	2025-06-24	Y	2025-06-30	2025-06-30	updates
+dFCwalk-main/significance.png	58065	2025-07-17	Y	2025-07-31	2025-07-31	updates
+dFCwalk-main/vDFC_speed_vs_age_all_windows.png	144437	2025-07-17	Y	2025-07-31	2025-07-31	updates
+dFCwalk-main/vDFC_speed_vs_age_combined.png	46470	2025-07-17	Y	2025-07-31	2025-07-31	updates
+dartbrain/dartbrain_project.ipynb	23381	2024-06-30	Y	2024-09-28	2024-09-28	added new files
+dfc_speeds_summary.csv	13880	2025-07-02	Y	2025-07-15	2025-07-15	vDFC_speed analysis update
+insideout/FCchronosBlock_HCP.m	2614	2026-08-28	N			
+insideout/FCchronosBlock_Monkey1.m	36589	2026-08-28	N			
+insideout/FCchronosBlock_Monkey_FCtau_Hierarchy.m	4493	2026-08-28	N			
+insideout/FCchronosBlock_SleepAAL.m	2000	2026-08-28	N			
+insideout/FCcomparisons_sig.m	831	2026-08-28	N			
+insideout/GCchronos_Monkey.m	2584	2026-08-28	N			
+insideout/LICENSE	7048	2026-08-28	N			
+insideout/README.md	594	2026-08-28	N			
+insideout/Violin.m	14363	2026-08-28	N			
+insideout/granger.m	861	2026-08-28	N			
+insideout/logdet.m	3129	2026-08-28	N			
+insideout/violinplot.m	4941	2026-08-28	N			
+missing_subjects.log	0	2025-08-27	Y	2025-08-27	2025-08-27	HPC Script updates
+plot_parcellation.ipynb	384073	2025-12-21	Y	2026-01-03	2026-01-03	updates before push
+untitled.m	299	2025-06-24	Y	2025-06-30	2025-06-30	updates
+vdFC_vs_age_paper/science_template/example_figure.eps	20442	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/example_figure.png	4909	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/example_figure.ps	20440	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/readme.txt	1519	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/scicite.sty	22015	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/science_template.aux	2520	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/science_template.bbl	1220	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/science_template.bib	1649	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/science_template.blg	969	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/science_template.fdb_latexmk	16611	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/science_template.fls	25703	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/science_template.log	42517	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/science_template.pdf	210788	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/science_template.synctex.gz	38386	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/science_template.tex	20803	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/sciencemag.bst	28804	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/figures/AgeGroupHistograms_all_tasks_medium20260405_162629.svg	53955	2026-04-05	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/figures/AgeGroupHistograms_all_tasks_short20260405_162533.svg	59871	2026-04-05	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/figures/AgeGroupHistograms_movie_long20260405_161954.svg	53395	2026-04-05	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/figures/AgeGroupHistograms_movie_short20260405_161758.svg	58341	2026-04-05	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/figures/vdfc_calc.JPG	369569	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/figures/vdfc_correlation_age_scatter_empirical_20260404175103.png	3392710	2026-04-04	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/figures/vdfc_correlation_age_scatter_empirical_20260404175117.png	3394422	2026-04-04	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/figures/vdfc_correlation_comparison_InCohEmpir_20260405124726.png	148229	2026-04-05	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/references.bib	441	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/vdfc_x_age_manuscript.aux	1306	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/vdfc_x_age_manuscript.bbl	0	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/vdfc_x_age_manuscript.fdb_latexmk	16864	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/vdfc_x_age_manuscript.fls	16477	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/vdfc_x_age_manuscript.log	25588	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/vdfc_x_age_manuscript.out	0	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/vdfc_x_age_manuscript.pdf	135555	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/vdfc_x_age_manuscript.synctex.gz	24813	2026-04-23	Y	2026-05-25	2026-05-25	paper manuscript tex
+vdFC_vs_age_paper/science_template/vdfc_manuscript/vdfc_x_age_manuscript.tex	25503	2026-06-03	Y	2026-05-25	2026-06-25	added scripts

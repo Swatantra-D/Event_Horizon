@@ -1,0 +1,79 @@
+\begin{thebibliography}{}
+
+\bibitem[Battaglia et~al., 2020]{Battaglia2020}
+Battaglia, D., Boudou, T., Hansen, E., Lombardo, D., Chettouf, S., Daffertshofer, A., McIntosh, A., Zimmermann, J., Ritter, P., and Jirsa, V. (2020).
+\newblock Dynamic functional connectivity between order and randomness and its evolution across the human adult lifespan.
+\newblock {\em NeuroImage}, 222:117156.
+
+\bibitem[Calhoun et~al., 2014]{Calhoun2014}
+Calhoun, V., Miller, R., Pearlson, G., and Adal{\i}, T. (2014).
+\newblock The chronnectome: time-varying connectivity networks as the next frontier in {fMRI} data discovery.
+\newblock {\em Neuron}, 84(2):262--274.
+
+\bibitem[Campbell et~al., 2015]{Campbell2015}
+Campbell, K., Shafto, M., Wright, P., Tsvetanov, K., Geerligs, L., Cusack, R., Tyler, L., and {Cam-CAN} (2015).
+\newblock Idiosyncratic responding during movie-watching predicted by age differences in attentional control.
+\newblock {\em Neurobiology of Aging}, 36(11):3045--3055.
+
+\bibitem[Geerligs et~al., 2018]{GeerligsCampbell2018}
+Geerligs, L., {Cam-CAN}, and Campbell, K. (2018).
+\newblock Age-related differences in information processing during movie watching.
+\newblock {\em Neurobiology of Aging}, 72:106--120.
+
+\bibitem[Lalwani et~al., 2025]{Lalwani2025}
+Lalwani, P., Polk, T., and Garrett, D. (2025).
+\newblock Modulation of brain signal variability in visual cortex reflects aging, {GABA}, and behavior.
+\newblock {\em eLife}, 14:e83865.
+
+\bibitem[Lombardo et~al., 2020]{Lombardo2020}
+Lombardo, D., Casse-Perrot, C., Ranjeva, J.-P., Le~Troter, A., Guye, M., Wirsich, J., Payoux, P., Bartres-Faz, D., Bordet, R., Richardson, J., Felician, O., Jirsa, V., Blin, O., Didic, M., and Battaglia, D. (2020).
+\newblock Modular slowing of resting-state dynamic functional connectivity as a marker of cognitive dysfunction induced by sleep deprivation.
+\newblock {\em NeuroImage}, 222:117155.
+
+\bibitem[Lugtmeijer et~al., 2025]{Lugtmeijer2025}
+Lugtmeijer, S., Oetringer, D., Geerligs, L., et~al. (2025).
+\newblock Temporal dedifferentiation of neural states with age during naturalistic viewing.
+\newblock {\em Communications Biology}, 8:1390.
+
+\bibitem[Ponce-Alvarez, 2025]{PonceAlvarez2025}
+Ponce-Alvarez, A. (2025).
+\newblock Network mechanisms underlying the regional diversity of variance and time scales of the brain's spontaneous activity fluctuations.
+\newblock {\em Journal of Neuroscience}, 45(10):e1699242024.
+
+\bibitem[Salthouse, 1996]{Salthouse1996}
+Salthouse, T. (1996).
+\newblock The processing-speed theory of adult age differences in cognition.
+\newblock {\em Psychological Review}, 103(3):403--428.
+
+\bibitem[Sastry et~al., 2023]{Sastry2023}
+Sastry, N., Roy, D., and Banerjee, A. (2023).
+\newblock Stability of sensorimotor network sculpts the dynamic repertoire of resting state over lifespan.
+\newblock {\em Cerebral Cortex}, 33(4):1246--1262.
+
+\bibitem[Shafto et~al., 2014]{Shafto2014}
+Shafto, M., Tyler, L., Dixon, M., Taylor, J., Rowe, J., Cusack, R., Calder, A., Marslen-Wilson, W., Duncan, J., Dalgleish, T., Henson, R., Brayne, C., Matthews, F., and {Cam-CAN} (2014).
+\newblock The {Cambridge Centre for Ageing and Neuroscience (Cam-CAN)} study protocol: a cross-sectional, lifespan, multidisciplinary examination of healthy cognitive ageing.
+\newblock {\em BMC Neurology}, 14:204.
+
+\bibitem[Taylor et~al., 2017]{Taylor2017}
+Taylor, J., Williams, N., Cusack, R., Auer, T., Shafto, M., Dixon, M., Tyler, L., {Cam-CAN}, and Henson, R. (2017).
+\newblock The {Cambridge Centre for Ageing and Neuroscience (Cam-CAN)} data repository: Structural and functional {MRI}, {MEG}, and cognitive data from a cross-sectional adult lifespan sample.
+\newblock {\em NeuroImage}, 144:262--269.
+
+\bibitem[van Rij et~al., 2020]{vanRij2020}
+van Rij, J., Wieling, M., Baayen, R., and van Rijn, H. (2020).
+\newblock {\em {itsadug}: Interpreting Time Series and Autocorrelated Data Using {GAMMs}}.
+\newblock R package. Year and version: [[CONFIRM]]; the deck notes cite ``2015/2020''.
+
+\bibitem[Whitfield-Gabrieli and Nieto-Castanon, 2012]{WhitfieldGabrieli2012}
+Whitfield-Gabrieli, S. and Nieto-Castanon, A. (2012).
+\newblock {CONN}: A functional connectivity toolbox for correlated and anticorrelated brain networks.
+\newblock {\em Brain Connectivity}, 2(3):125--141.
+
+\bibitem[Wood, 2013]{Wood2013}
+Wood, S. (2013).
+\newblock On p-values for smooth components of an extended generalized additive model.
+\newblock {\em Biometrika}, 100(1):221--228.
+\newblock Cited in the speaker notes of the GAMM deck (slides 26, 84).
+
+\end{thebibliography}

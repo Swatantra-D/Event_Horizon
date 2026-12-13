@@ -1,0 +1,31 @@
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllrrrcc@{}}
+\toprule
+Parcellation & Window & vDFC & AIC null & AIC full & $\Delta$AIC & $p$ (ANOVA) & $p$ (compareML) \\
+\midrule
+Glasser (HCP\_360) & Medium & mean & $-$17528.65 & $-$17527.05 & 1.60 & 0.063 & 0.002$^{\dagger}$ \\
+ &  & median & $-$17445.58 & $-$17447.80 & $-$2.22 & 0.172 & $3.117\times10^{-4}$ \\
+ &  & sd & $-$17744.45 & $-$17753.93 & $-$9.48 & 0.359 & $2.862\times10^{-7}$ \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\caption{\textbf{Age effect beyond condition-specific BOLD amplitude.} \ph{DRAFT: transcribed programmatically from the 542-subject analysis slides (Schaefer-400 excluded); verify against the R console output.} $^{\dagger}$ compareML flags the null model as favoured by AIC. }
+\label{tab:age}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllrrrcc@{}}
+\toprule
+Parcellation & Window & vDFC & AIC null & AIC full & $\Delta$AIC & $p$ (ANOVA) & $p$ (compareML) \\
+\midrule
+Glasser (HCP\_360) & Medium & mean & $-$17527.05 & $-$17574.29 & $-$47.24 & $5.851\times10^{-8}$ & $1.224\times10^{-6}$ \\
+ &  & median & $-$17447.80 & $-$17482.91 & $-$35.11 & $4.354\times10^{-6}$ & $5.103\times10^{-5}$ \\
+ &  & sd & $-$17753.93 & $-$17755.53 & $-$1.60 & 0.1045 & 0.287 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\caption{\textbf{Age effect differs across tasks.} \ph{DRAFT: transcribed programmatically from the 542-subject analysis slides (Schaefer-400 excluded); verify against the R console output.} }
+\label{tab:agetask}
+\end{table}

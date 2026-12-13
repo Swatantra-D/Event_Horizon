@@ -1,0 +1,235 @@
+% ============================================================
+%  PARTIAL DRAFT -- Paper 4: boundary-evoked activity and connectivity of the posterior-medial network across age
+%  (author's decision: a separate paper; "results are not conclusive and the analysis is not complete").
+%
+%  Sources: Log_notebooks/Work_next_03122024.txt (the research question), Work/glm_events_between_events.ipynb,
+%  Work/event_evoked_activity_graph_a1.ipynb, Work/FC_graph1a1.ipynb (numbers quoted below, all from notebook
+%  outputs; nothing was saved as a file), Work/EventsBYDCopy.csv (annotations), and the thesis literature review.
+%  Red [[ ... ]] = what should be written / decided / verified.
+% ============================================================
+\documentclass[12pt]{article}
+\newcommand{\drafthead}{JNS Manuscript -- PARTIAL DRAFT 4 (event boundaries)}
+\input{../common/jn_preamble.tex}
+
+\begin{document}
+\pagenumbering{arabic}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    {\Large\bfseries Age differences in boundary-evoked activity and connectivity of the
+      posterior-medial network during movie viewing}\\[0.4em]
+    \ph{working title}\\[1.5em]
+    {\normalsize Swatantra Dhara$^{1\ast}$, \ph{further authors and order}}\\[0.8em]
+    {\small $^{1}$School of Artificial Intelligence and Data Science, Indian Institute of Technology
+      Jodhpur; \ph{further affiliations}}\\[0.5em]
+    {\small $^{\ast}$Correspondence: \ph{corresponding author, e-mail}}
+  \end{center}
+\end{titlepage}
+
+\linenumbers
+
+\section*{Abstract}
+\begin{quote}
+  \ph{Background (2 lines): the brain segments continuous experience into events; boundary-evoked
+    activity in the hippocampus and posterior-medial (PM) network supports memory and is reduced in
+    older adults \citep{Reagh2020}.}
+  \ph{Aim (1 line): how do the PM subnetworks, and hippocampal connectivity to them, respond at
+    event boundaries across the adult lifespan?}
+  \ph{Methods (2--3 lines): movie-viewing fMRI of \textasciitilde543 Cam-CAN participants; regions
+    of interest; boundary annotation; boundary-evoked responses and functional connectivity around
+    boundaries.}
+  \ph{Results (3--4 lines): write only what survives correction for multiple comparisons after the
+    analysis is completed.
+  The preliminary notebook results are listed under Results.}
+  \ph{Conclusion (1--2 lines).}
+\end{quote}
+
+\vspace{1em}
+\noindent\textbf{Significance Statement}\\
+\ph{$\leq$120 words, plain language.}
+
+\vspace{1em}
+\noindent\textbf{Keywords:} \ph{event segmentation; posterior-medial network; hippocampus; ageing;
+  naturalistic viewing; Cam-CAN}
+
+\newpage
+\section*{Introduction}
+
+Continuous experience is parsed into discrete events.
+According to Event Segmentation Theory, a transition between events occurs when prediction error
+  rises, signalling that the current event model no longer fits the environment \citep{Zacks2007}.
+Neural states are organised in a temporal hierarchy: sensory regions show short states of a few
+  seconds, whereas higher-order association regions such as the medial prefrontal cortex show states
+  of 30 seconds or more \citep{Baldassano2017,Geerligs2021,Geerligs2022}.
+Event boundaries are accompanied by hippocampal activity that is thought to register the just-ended
+  event into episodic memory \citep{BenYakov2018,Reagh2020}, and boundaries shape the temporal
+  organisation of memory \citep{Pu2022}.
+\ph{Check each statement against the cited papers; they were carried over from the thesis literature
+  review (Section 2.2) and are not independently verified.}
+
+Ageing alters these mechanisms.
+Older adults show reduced boundary-evoked activity in the posterior hippocampus and in PM-network
+  regions such as the angular gyrus, even when the perception of event boundaries itself is
+  preserved, and this reduction predicts episodic memory for complex narratives \citep{Reagh2020};
+  behavioural evidence for age differences in segmentation is mixed \citep{Sargent2013,Reagh2020}.
+Lifespan differences have also been reported in hippocampal connectivity during movie watching
+  \citep{Fenerci2024} and in neural state changes related to memory \citep{Henderson2025}, and the
+  PMAT framework relates posterior-medial regions to memory and cognition \citep{Ritchey2015}.
+Hippocampal--cortical interactions at boundaries support the retention of narrative events
+  \citep{Barnett2024}.
+\ph{Verify the Barnett et al.\ and Fenerci et al.\ statements; wording follows their titles only.}
+
+What is missing is a description of how the \emph{dorsal and ventral subnetworks} of the PM network
+  and the hippocampus respond at boundaries across the whole adult lifespan, and whether age
+  differences are specific to boundaries or also present away from them.
+Here we ask, in a movie-watching cohort covering ages 18--88, (i) how boundary-evoked activity in
+  PM-network and medial temporal regions changes with age, (ii) how functional connectivity among
+  these regions at boundaries differs from connectivity between boundaries, and (iii) \ph{how
+  hippocampal connectivity to the PM subnetworks changes with age (planned in the lab notes; not yet
+  implemented)}.
+\ph{State hypotheses (not recorded).}
+
+\section*{Materials and Methods}
+
+\subsection*{Participants}
+Movie-viewing data of Cam-CAN \citep{Shafto2014} were available for \ph{543} participants after
+  excluding three from a table of 546 (\ph{state the reason}), forming a Young group ($n=181$), a
+  Middle group ($n=180$) and an Older group ($n=182$).
+\ph{The group age limits are 18--44, 44--65 and 65--88 years in the analysis notebook; state exact
+  limits (boundary ages are ambiguous) and whether they match those of the other papers (18--44,
+  45--65, 66--88).
+Report sex distribution and motion.}
+\ph{State how this cohort relates to the 645-participant cohort of the other papers.}
+
+\subsection*{Movie, acquisition and preprocessing}
+Participants watched an \textcolor{red}{8-min} black-and-white excerpt \textcolor{red}{(edited from
+  30~min; 193 volumes)} of Alfred Hitchcock's ``Bang!
+You're Dead'' \textcolor{red}{on a 3~T Siemens TIM Trio scanner with a 32-channel head coil,
+  }(multi-echo EPI, TR = 2470~ms\textcolor{red}{, five echoes with TE = 9.4, 21.2, 33, 45 and 57~ms,
+  flip angle 78$^\circ$, 32 axial slices, voxel size 3$	imes$3$	imes$4.44~mm}).
+Images were preprocessed with the CONN toolbox \citep{WhitfieldGabrieli2012} \ph{describe the
+  pipeline actually used for this cohort: in the available script
+  (HPC\_scripts/mat\_files/conn\_all\_final.m, March 2025) the artefact thresholds were 5 (global
+  signal) and 0.9~mm, a 0.008--0.1~Hz band-pass and 6~mm smoothing, with the first four scans
+  removed; the data were processed in groups of about 50 participants}.
+
+\subsection*{Regions of interest}
+Seventeen regions were analysed: eight PM-network regions (posterior hippocampus, precuneus,
+  posterior cingulate, medial prefrontal cortex, parahippocampal cortex, retrosplenial cortex,
+  anterior and posterior angular gyrus), the anterior parahippocampal cortex and the amygdala, and
+  left cuneus, entorhinal cortex, lingual gyrus, parahippocampal gyrus, middle temporal gyrus,
+  temporal pole and one further left region (isthmus of the cingulate or lateral occipital cortex).
+\ph{Resolve the identity of the region at index 2 of the 17-region array (the notebooks disagree),
+  cite the source of the PM-network coordinates (the lab notes name a 2021 PM-network paper, not in
+  the thesis reference list), and state the extraction method (sphere radius or label mask,
+  standardisation: percent signal change).}
+
+\subsection*{Event boundaries and windows}
+Boundaries were taken from an annotation file of the movie (19 boundaries; 18 used) \ph{state the
+  source of the annotation (published or own) and why one boundary was excluded}.
+A boundary window spanned four TRs before to eight TRs after each boundary (12 TRs).
+Eighteen non-boundary windows were chosen by hand \ph{replace by an objective rule (for example all
+  windows at a minimum distance from any boundary, or a matched random sample) and describe it}.
+
+\subsection*{Analyses}
+\emph{Boundary-evoked response.}
+For each participant and region, a regressor of boundary onsets convolved with a gamma haemodynamic
+  response function (TR = 2.47~s) was fitted by ordinary least squares; a second model used the
+  non-boundary onsets, and the difference of the two was also examined.
+Group differences were tested with $t$-tests and the age dependence with linear regression of the
+  participant-level coefficients on age.
+\emph{Connectivity around boundaries.}
+Pearson correlation matrices were computed in boundary and non-boundary windows (Fisher $z$), and
+  compared with a mixed ANOVA (Group $\times$ Condition) with Tukey post-hoc tests.
+\ph{Specify the exact model (the notebooks contain two versions of the boundary regression: a single
+  model with both regressors and two separate models), the correction for multiple comparisons
+  across 17 regions and the contrasts (none was applied in the notebooks), and drop or redo the
+  entropy and the time-course analyses (see Results caveats).}
+
+\section*{Results}
+
+\ph{PRELIMINARY: every number below was read from notebook outputs (uncorrected $p$-values; 17
+  regions; 543 participants) and is exploratory.
+Nothing was saved as a file.
+The author states that the results are not conclusive and the analysis is not complete.
+Recompute everything after fixing the issues listed in the box below, then write this section from
+  the corrected output.}
+
+\subsection*{Boundary-evoked responses}
+\ph{Within-group tests of the boundary coefficients showed large effects in visual and temporal
+  regions in all three groups (for example left cuneus $t=-17.55$, $-17.65$, $-15.65$ and
+  retrosplenial cortex $t=-8.98$, $-9.81$, $-9.52$ in the young, middle and older groups; sign
+  convention to be checked), and an age-dependent pattern in PM regions: medial prefrontal cortex
+  $t=-4.73$ ($p=4.5\times10^{-6}$), $-2.71$ ($p=0.0073$) and $-0.18$ ($p=0.85$); posterior
+  hippocampus $p=0.018$, $0.076$ and $0.94$.
+Boundary coefficients depended linearly on age in left cuneus (slope $0.204$, $p<10^{-5}$), left
+  lingual gyrus ($0.162$, $p=0.00016$) and medial prefrontal cortex ($0.106$, $p=0.0136$); the
+  slopes were similar in the earlier two-regressor version of the model.
+The contrast between boundary and non-boundary coefficients showed few differences (for example one
+  region with $p=0.009$ for young versus older), none of which would survive correction.
+Write this subsection from the corrected analysis.}
+
+\subsection*{Connectivity around boundaries}
+\ph{In the mixed ANOVA on mean connectivity the Group $\times$ Condition interaction was significant
+  ($F=6.34$, $p=0.0019$), as were Group ($F=3.75$, $p=0.024$) and Condition ($F=17.42$,
+  $p=3.5\times10^{-5}$); post-hoc, the young group exceeded the middle ($p=0.011$) and older
+  ($p=0.0056$) groups.
+The ``mean connectivity'' values (3.3--3.5) appear inflated by the diagonal of the Fisher-$z$
+  matrix: recompute with off-diagonal elements only.}
+
+\subsection*{Hippocampal connectivity and states}
+\ph{Planned in the lab notes (hippocampus-to-PM-network connectivity at boundaries; hidden Markov
+  model states).
+No implementation or result exists in the repository.
+Write only if the analyses are carried out.}
+
+\begin{center}\fbox{\parbox{0.92\textwidth}{\small\textbf{Issues to fix before any claim is made.}
+(1) Correct for multiple comparisons across 17 regions and the contrasts.
+(2) Replace the hand-picked non-boundary windows.
+(3) Spectral-entropy block returned infinite values and identical $p$-values for all regions: drop
+  or redo.
+(4) Tests on the 180 time points of group-mean dFC curves treat autocorrelated points as
+  independent: drop or redo at participant level.
+(5) Resolve the identity of region index 2 and use the same age groups as the other papers.
+(6) The extension to the 645-participant cohort (\ph{an AAL-based notebook}) is half-converted and
+  its outputs are stale.
+(7) Four \texttt{fc\_*\_middle\_182} data files are byte-identical to young-group files: check that
+  middle-aged connectivity was not analysed with young data.
+(8) Save every result as a file.}}\end{center}
+
+\section*{Discussion}
+\ph{Paragraph 1: summary of the corrected main finding, stated at the strength the data support (the
+  preliminary pattern is an age-dependent medial prefrontal and posterior-hippocampal boundary
+  response with strong boundary responses in visual regions in all groups).}\\
+\ph{Paragraph 2: relation to \citet{Reagh2020}, who reported reduced boundary-evoked activity in the
+  posterior hippocampus and PM network with age: say what the present data add (dorsal/ventral
+  subnetworks, whole lifespan, three age groups) and where they differ.}\\
+\ph{Paragraph 3: connectivity around boundaries versus away from boundaries, and what the age
+  difference means for memory (do not claim a link to memory: no behavioural data are used).}\\
+\ph{Limitations: 17 hand-chosen regions; one movie with 18 boundaries; low statistical power for
+  boundary-specific contrasts; cross-sectional design; differences in preprocessing from the other
+  papers; no behavioural measure.}
+
+\section*{Acknowledgements}
+\ph{Funding; collaborators who provided preprocessed data or annotations (named here, not in the
+  author list).}
+
+\section*{Author contributions}
+\ph{One line per author.}
+
+\section*{Conflict of interest}
+\ph{Confirm.}
+
+\bibliography{../common/references_all}
+
+\newpage
+\section*{Figure legends}
+\ph{No figure was saved for this analysis (the notebooks show inline images only).
+Planned: Fig.~1 movie and boundary-window design (event times from the annotation file, window and
+  region definitions); Fig.~2 boundary-evoked responses by region and age group; Fig.~3 age slopes
+  of the boundary coefficients with intervals; Fig.~4 connectivity in boundary and non-boundary
+  windows by group.
+Write the legends when the figures exist.}
+
+\end{document}
