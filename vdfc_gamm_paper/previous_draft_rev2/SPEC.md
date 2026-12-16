@@ -2,7 +2,8 @@
 
 Pipeline document for running the paper's analysis with Claude Code. Items marked **[DECIDE]** need the author's confirmation before use; items marked **[FILL IN]** are unknown and must be asked about, never guessed.
 
-*primary analysis* first stage analysis fixed to HCP-360, Medium window, median vDFC (check within which parcellation you see the more steeper slowing down with age); the paper is framed as ageing + mechanisms and told as a decomposition (new module M4 and figure F4); pre-specified tests listed in §2; scope limited to window-based vDFC phase-based vDFC is used as proof of concept; results modules renumbered to follow the paper
+*primary analysis* first stage analysis fixed to HCP-360, Medium window, median vDFC (check the three which parcellation you see the more steeper slowing down with age); the paper is framed as ageing + mechanisms and told as a decomposition (new module M4 and figure F4); pre-specified tests listed in §2; window-based vDFC analysis is the main, phase-based vDFC is used as proof of concept or testing of robustness; We further also do a exploratory nalysis to see which vdfc parameters explain age effects best. Additionally we also see if SD value of vdfc explain behavioural score such as fluid intelligence, emotional memory, ...
+
 
 .
 
@@ -25,14 +26,14 @@ Pipeline document for running the paper's analysis with Claude Code. Items marke
 The abstract and conclusions must report where the decomposition ends, not only the raw effect. Do not choose analysis variants to make an age effect appear or disappear.
 
 **Questions, in paper order**
-- R1. How does vDFC differ between states and window lengths?
-- R2. How does vDFC change with age in each state (raw trajectories)? Do states age differently?
+- R1. How does vdFC(median and SD) differ between states and window lengths? is the age and vdfc relation linear or nonlinear?
+- R2. How does vdFC change with age in each state (raw trajectories)? Do states age differently?
 - R3. How is head motion related to age and to vDFC, between and within people?
-- R4. How much of the age effect does each step of the decomposition account for (central result)?
+- R3. How much of the age effect does each step of the decomposition account for (central result)?
 - R5. Beyond motion, does BOLD amplitude explain individual differences in vDFC or its age effect?
 - R6. Which age effects survive, and are they state-specific?
 - R7. Are the conclusions robust?
-- (Supplement) Does vDFC relate to cognition beyond age and motion? [DECIDE: keep or drop]
+- (Supplement) Does vDFC relate to cognition beyond age and motion?
 
 **Out of scope:** phase-based vDFC and phase-coupling measures (separate later analysis); structural connectivity.
 
@@ -42,9 +43,9 @@ The abstract and conclusions must report where the decomposition ends, not only 
 
 | Item | Primary choice | Secondary / sensitivity |
 |---|---|---|
-| Pipeline | dswau, **HCP-360** | Schaefer-400, DK (replication); old pipeline (comparison) |
-| Window | **Medium (≈15–60 s)** | Short, Long (supplement) |
-| Measure | **median vDFC** | SD vDFC |
+| Pipeline | dswau, check which parcellation has the steepest age-vdFC HCP-360 | Schaefer-400, DK (replication) |
+| Window | Medium (≈15–60 s) | Short, Long (supplement) |
+| Measure | median vDFC | SD vDFC |
 | Exclusion | **`drop_runs_gt20pct`** [DECIDE: confirm] | `all_runs` (also step 1 of the decomposition), `drop_people_gt20pct` |
 | Effect size | % change in vDFC from age 20 to 80 | |
 
